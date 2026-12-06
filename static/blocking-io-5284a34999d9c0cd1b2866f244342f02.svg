@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="bio-title bio-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="bio-title">blocking read()가 스레드를 재우고 깨우는 흐름</title>
+  <desc id="bio-desc">스레드가 실행 중에 read() 시스템 콜로 커널에 들어간다. 데이터가 없으면 커널이 스레드를 대기 큐에 넣고 재운다. 자는 동안 CPU는 쓰지 않지만 스레드와 스택 메모리는 잡혀 있다. 데이터가 도착하면 커널이 스레드를 깨워 실행 큐로 옮기고, CPU를 받으면 read()가 데이터를 들고 반환된다.</desc>
+  <defs><marker id="bio-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#435f91"/></marker></defs>
+  <rect width="600" height="300" fill="#ffffff"/>
+  <text x="20" y="62" font-size="13" fill="#1e293b" font-weight="600">사용자 모드</text>
+  <text x="20" y="152" font-size="13" fill="#1e293b" font-weight="600">커널</text>
+  <line x1="100" y1="100" x2="580" y2="100" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="100" y="40" width="100" height="36" rx="5" fill="#dbe7fb" stroke="#3b6fd1" stroke-width="1.5"/>
+  <text x="150" y="63" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="600">실행 중</text>
+  <path d="M200,62 C220,62 220,135 236,135" fill="none" stroke="#435f91" stroke-width="2" marker-end="url(#bio-arrow)"/>
+  <text x="214" y="94" font-size="12" fill="#1e3a8a" text-anchor="end">read()</text>
+  <rect x="240" y="116" width="200" height="40" rx="5" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="340" y="141" font-size="13" fill="#9a3412" text-anchor="middle" font-weight="600">대기 큐에서 잠듦 (sleep)</text>
+  <path d="M440,136 C460,136 456,80 470,64" fill="none" stroke="#435f91" stroke-width="2" marker-end="url(#bio-arrow)"/>
+  <text x="452" y="176" font-size="12" fill="#1e3a8a">데이터 도착: 커널이 깨움</text>
+  <text x="452" y="192" font-size="12" fill="#1e3a8a">실행 큐로 이동</text>
+  <rect x="474" y="40" width="106" height="36" rx="5" fill="#dbe7fb" stroke="#3b6fd1" stroke-width="1.5"/>
+  <text x="527" y="63" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="600">read() 반환</text>
+  <g font-size="12">
+    <rect x="100" y="216" width="160" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="114" y="240" fill="#334155" font-weight="600">CPU</text>
+    <text x="114" y="262" fill="#334155">자는 동안 쓰지 않음</text>
+    <rect x="276" y="216" width="304" height="62" rx="6" fill="#fff4ed" stroke="#f3b38f"/>
+    <text x="290" y="240" fill="#9a3412" font-weight="600">스레드와 스택 메모리</text>
+    <text x="290" y="262" fill="#9a3412">자는 동안에도 그대로 잡혀 있음</text>
+  </g>
+</svg>
