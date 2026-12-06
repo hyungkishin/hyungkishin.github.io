@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 316" role="img" aria-labelledby="bv-title bv-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="bv-title">read()로 기다리는 스레드를 JVM과 OS에서 본 모습</title>
+  <desc id="bv-desc">데이터를 10초 뒤에 보내는 소켓에서 read()를 호출한 스레드. Thread.getState()와 jstack은 내내 RUNNABLE이다. 같은 순간 ps -M으로 본 OS 스레드 상태는 S이고 %CPU는 0.0이다. jstack이 보고한 이 스레드의 누적 CPU 시간은 2.22초에도 7.32초에도 4.32ms로 같다. 10초에 데이터가 도착하자 read()가 10012ms 만에 반환됐다. jstack은 2.22초와 7.32초, ps는 약 4초, getState는 10초 직전에 쟀고, 세 값은 같은 프로그램을 따로 실행해 잰 것이다.</desc>
+  <rect width="600" height="316" fill="#ffffff"/>
+  <g font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="170" y="34">0초</text><text x="360" y="34">5초</text><text x="550" y="34">10초</text>
+  </g>
+  <line x1="550" y1="42" x2="550" y2="236" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="20" y="72" font-size="13" fill="#1e293b" font-weight="600">JVM이 보는 상태</text>
+  <text x="20" y="89" font-size="11" fill="#64748b">Thread.getState(), jstack</text>
+  <rect x="170" y="58" width="380" height="30" rx="4" fill="#dbe7fb" stroke="#3b6fd1"/>
+  <text x="360" y="78" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="600">RUNNABLE</text>
+  <text x="20" y="128" font-size="13" fill="#1e293b" font-weight="600">OS가 보는 상태</text>
+  <text x="20" y="145" font-size="11" fill="#64748b">ps -M</text>
+  <rect x="170" y="114" width="380" height="30" rx="4" fill="#fff4ed" stroke="#c2410c"/>
+  <text x="360" y="134" font-size="13" fill="#9a3412" text-anchor="middle" font-weight="600">S (sleep), %CPU 0.0</text>
+  <text x="20" y="184" font-size="13" fill="#1e293b" font-weight="600">누적 CPU 시간</text>
+  <text x="20" y="201" font-size="11" fill="#64748b">jstack의 cpu=</text>
+  <line x1="170" y1="190" x2="550" y2="190" stroke="#cbd5e1"/>
+  <line x1="254.36" y1="190" x2="448.16" y2="190" stroke="#3b6fd1" stroke-width="2"/>
+  <circle cx="254.36" cy="190" r="5" fill="#3b6fd1"/><circle cx="448.16" cy="190" r="5" fill="#3b6fd1"/>
+  <text x="254.36" y="214" font-size="11.5" fill="#1e293b" text-anchor="middle">2.22초: 4.32ms</text>
+  <text x="448.16" y="214" font-size="11.5" fill="#1e293b" text-anchor="middle">7.32초: 4.32ms</text>
+  <text x="544" y="256" font-size="12" fill="#9a3412" text-anchor="end" font-weight="600">데이터 도착, read() 반환: 10012ms 기다림</text>
+  <text x="300" y="284" font-size="11" fill="#64748b" text-anchor="middle">측정 시점: jstack 2.22초와 7.32초, ps 약 4초, getState 10초 직전</text>
+  <text x="300" y="302" font-size="11" fill="#64748b" text-anchor="middle">세 줄은 같은 프로그램을 따로 실행해 잰 값이다</text>
+</svg>
