@@ -48,7 +48,7 @@ test("기본 서브에이전트와 프로젝트 편집 에이전트에도 같은
 
 test("원고마다 전문을 반복하지 않고 해당 체크아웃의 기준 경로와 앞뒤 문단 점검을 보낸다", () => {
   const examples = [
-    ["Edit", { file_path: "books/optimizing-java/chapter-03-jvm/index.md" }],
+    ["Edit", { file_path: "books/tailer/index.md" }],
     ["MultiEdit", { file_path: "backend/spring/spring-ai/rag/rag.md", edits: [] }],
     ["Write", { file_path: path.join(posts, "new post/index.md"), content: "본문" }],
     ["NotebookEdit", { notebook_path: "books/reading/notes.ipynb", cell_type: "markdown" }],

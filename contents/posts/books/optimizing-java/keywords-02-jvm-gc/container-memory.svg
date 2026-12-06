@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" role="img" aria-labelledby="mem-title mem-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="mem-title">컨테이너 메모리 1400m의 나눔</title>
+  <desc id="mem-desc">한 커머스 서비스의 운영 설정. 컨테이너 한도 1400m 가운데 힙이 70%인 980m이고, 남은 420m에 메타스페이스, 코드 캐시, 200개가 넘는 스레드 스택, GC 자료구조가 함께 들어간다.</desc>
+  <rect width="600" height="250" fill="#ffffff"/>
+  <text x="24" y="38" font-size="15" fill="#1e293b" font-weight="600">컨테이너 mem_limit 1400m</text>
+  <rect x="24" y="56" width="552" height="70" rx="6" fill="none" stroke="#475569" stroke-width="2"/>
+  <rect x="26" y="58" width="385" height="66" rx="4" fill="#dbe7fb"/>
+  <text x="218" y="88" font-size="16" fill="#1e3a8a" text-anchor="middle" font-weight="600">힙 980m</text>
+  <text x="218" y="108" font-size="12" fill="#1e3a8a" text-anchor="middle">컨테이너의 70%, GC 대상</text>
+  <rect x="413" y="58" width="161" height="66" rx="4" fill="#fff4ed"/>
+  <text x="493" y="88" font-size="16" fill="#9a3412" text-anchor="middle" font-weight="600">힙 밖 420m</text>
+  <text x="493" y="108" font-size="12" fill="#9a3412" text-anchor="middle">나머지 30%</text>
+  <path d="M413,132 L413,142 L574,142 L574,132" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+  <line x1="493" y1="142" x2="493" y2="156" stroke="#c2410c" stroke-width="1.5"/>
+  <g font-size="13" fill="#334155">
+    <rect x="200" y="158" width="376" height="76" rx="6" fill="#fffaf5" stroke="#f3b38f"/>
+    <text x="216" y="182">메타스페이스: 클래스 메타데이터</text>
+    <text x="216" y="202">코드 캐시: JIT이 만든 기계어</text>
+    <text x="216" y="222">스레드 스택 200개 이상, GC 자료구조</text>
+  </g>
+</svg>

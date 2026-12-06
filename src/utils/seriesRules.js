@@ -11,9 +11,14 @@ const SERIES_RULES = [
   {
     id: "optimizing-java",
     name: "자바 최적화를 읽으며",
-    tagline: "『자바 최적화』 3장부터 7장까지의 독서 기록",
+    tagline: "『자바 최적화』 3장부터 7장까지의 독서 기록과, 1장부터 7장까지의 키워드를 면접 꼬리질문으로 다시 읽은 방어집",
     indexSlug: "/books/optimizing-java/",
-    slugs: ["/books/optimizing-java/chapter-03-jvm/"],
+    slugs: [
+      "/books/optimizing-java/chapter-03-jvm/",
+      "/books/optimizing-java/keywords-01-performance/",
+      "/books/optimizing-java/keywords-02-jvm-gc/",
+      "/books/optimizing-java/keywords-03-jit-hardware/",
+    ],
   },
   {
     id: "transfer-performance",
