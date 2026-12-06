@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img" aria-labelledby="gen-title gen-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="gen-title">Eden에서 Survivor를 거쳐 Old로</title>
+  <desc id="gen-desc">Young 영역은 Eden과 Survivor 두 개가 8:1:1이다. 객체는 Eden에 할당된다. Young GC 때 Eden과 사용 중인 Survivor의 산 객체가 빈 Survivor로 복사되고 age가 1 늘어난다. 원래 공간은 통째로 비워진다. age가 임계값(최대 15)에 닿거나 Survivor가 넘치면 Old로 승격된다. 움직이는 그림에서는 파란 객체 하나가 Young GC마다 Eden에서 S0, S1, 다시 S0으로 옮겨 가며 age가 1, 2, 3으로 늘고, 여러 번의 GC 뒤 age 15에서 Old로 옮겨 간다. GC 때마다 Eden의 죽은 객체는 사라지고 새 객체가 다시 할당된다.</desc>
+  <defs><marker id="gen-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#435f91"/></marker></defs>
+  <rect width="600" height="330" fill="#ffffff"/>
+  <style>
+    .motion { display: none; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .motion { display: inline; }
+      .still { display: none; }
+      .tracker { animation: gen-move 14s ease-in-out infinite both; }
+      .dead { animation: gen-sweep 14s steps(1, end) infinite both; }
+      .age1 { animation: gen-age1 14s steps(1, end) infinite both; }
+      .age2 { animation: gen-age2 14s steps(1, end) infinite both; }
+      .age3 { animation: gen-age3 14s steps(1, end) infinite both; }
+      .age15 { animation: gen-age15 14s steps(1, end) infinite both; }
+      .gc-flash { animation: gen-flash 14s steps(1, end) infinite both; }
+      .later { animation: gen-later 14s steps(1, end) infinite both; }
+      @keyframes gen-move {
+        0%, 10% { transform: translate(0, 0); }
+        16%, 30% { transform: translate(187px, -8px); }
+        36%, 50% { transform: translate(263px, -8px); }
+        56%, 72% { transform: translate(187px, -8px); }
+        80%, 100% { transform: translate(381px, -14px); }
+      }
+      @keyframes gen-sweep { 0% { opacity: 1; } 11% { opacity: 0; } 20% { opacity: 1; } 31% { opacity: 0; } 40% { opacity: 1; } 51% { opacity: 0; } 60% { opacity: 1; } }
+      @keyframes gen-age1 { 0% { opacity: 0; } 13% { opacity: 1; } 33% { opacity: 0; } }
+      @keyframes gen-age2 { 0% { opacity: 0; } 33% { opacity: 1; } 53% { opacity: 0; } }
+      @keyframes gen-age3 { 0% { opacity: 0; } 53% { opacity: 1; } 66% { opacity: 0; } }
+      @keyframes gen-age15 { 0% { opacity: 0; } 66% { opacity: 1; } }
+      @keyframes gen-flash { 0% { opacity: 0; } 10% { opacity: 1; } 17% { opacity: 0; } 30% { opacity: 1; } 37% { opacity: 0; } 50% { opacity: 1; } 57% { opacity: 0; } 72% { opacity: 1; } 80% { opacity: 0; } }
+      @keyframes gen-later { 0% { opacity: 0; } 58% { opacity: 1; } 72% { opacity: 0; } }
+    }
+  </style>
+  <text x="24" y="34" font-size="14" fill="#1e293b" font-weight="600">Young (SurvivorRatio=8)</text>
+  <text x="446" y="34" font-size="14" fill="#1e293b" font-weight="600">Old (Tenured)</text>
+  <rect x="24" y="48" width="240" height="96" rx="6" fill="#dbe7fb" stroke="#6187d2" stroke-width="1.5"/>
+  <text x="144" y="72" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="600">Eden (8)</text>
+  <text x="144" y="92" font-size="12" fill="#1e3a8a" text-anchor="middle">new 객체는 여기 할당</text>
+  <g class="dead" fill="#ffffff" stroke="#6187d2" stroke-width="1.2"><circle cx="70" cy="118" r="9"/><circle cx="100" cy="118" r="9"/><circle cx="160" cy="118" r="9"/><circle cx="190" cy="118" r="9"/><circle cx="220" cy="118" r="9"/></g>
+  <rect x="284" y="48" width="66" height="96" rx="6" fill="#eef4ff" stroke="#6187d2" stroke-width="1.5"/>
+  <text x="317" y="72" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="600">S0 (1)</text>
+  <rect x="360" y="48" width="66" height="96" rx="6" fill="#ffffff" stroke="#6187d2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="393" y="72" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="600">S1 (1)</text>
+  <rect x="446" y="48" width="130" height="96" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+
+  <g class="still">
+    <circle cx="130" cy="118" r="9" fill="#3b6fd1"/>
+    <circle cx="317" cy="110" r="9" fill="#3b6fd1"/>
+    <text x="317" y="114" font-size="10" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="393" y="112" font-size="11" fill="#64748b" text-anchor="middle">비어 있음</text>
+    <circle cx="511" cy="104" r="9" fill="#3b6fd1"/>
+    <text x="511" y="108" font-size="10" fill="#ffffff" text-anchor="middle">15</text>
+  </g>
+
+  <g class="motion" aria-hidden="true">
+    <g class="tracker">
+      <circle cx="130" cy="118" r="10" fill="#3b6fd1"/>
+      <g font-size="10" fill="#ffffff" text-anchor="middle">
+        <text class="age1" x="130" y="122">1</text>
+        <text class="age2" x="130" y="122">2</text>
+        <text class="age3" x="130" y="122">3</text>
+        <text class="age15" x="130" y="122">15</text>
+      </g>
+    </g>
+    <text class="gc-flash" x="300" y="204" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="600">Young GC: 산 객체만 복사, 나머지는 비움</text>
+    <text class="later" x="300" y="204" font-size="12" fill="#334155" text-anchor="middle">Young GC를 여러 번 더 살아남아 age 15</text>
+  </g>
+
+  <path d="M130,150 C130,185 300,190 317,152" fill="none" stroke="#435f91" stroke-width="2" marker-end="url(#gen-arrow)"/>
+  <path d="M325,150 C330,180 385,180 390,152" fill="none" stroke="#435f91" stroke-width="2" marker-end="url(#gen-arrow)"/>
+  <path d="M400,150 C410,190 500,190 509,152" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#gen-arrow)"/>
+  <g font-size="13" fill="#334155">
+    <text x="24" y="222" font-weight="600" fill="#1e3a8a">1. Young GC</text>
+    <text x="120" y="222">Eden에서 살아남은 객체를 빈 Survivor로 복사, age 1</text>
+    <text x="24" y="248" font-weight="600" fill="#1e3a8a">2. 다음 Young GC</text>
+    <text x="150" y="248">S0과 S1이 역할을 바꾸며 복사될 때마다 age + 1</text>
+    <text x="24" y="274" font-weight="600" fill="#9a3412">3. 승격</text>
+    <text x="84" y="274">age가 임계값(MaxTenuringThreshold=15)에 닿으면 Old로</text>
+    <text x="84" y="298">Survivor가 넘치면 age와 무관하게 일찍 승격</text>
+  </g>
+  <text x="576" y="322" font-size="11" fill="#64748b" text-anchor="end">복사가 끝난 공간은 통째로 비운다</text>
+</svg>
