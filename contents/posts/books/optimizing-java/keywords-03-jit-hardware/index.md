@@ -235,7 +235,7 @@ JIT까지 답한 지원자에게 면접관이 마지막 장을 열었다. 지원
 
 방지법은 패딩이다. `@jdk.internal.vm.annotation.Contended`가 변수 앞뒤에 빈 공간을 넣어 다른 라인으로 떼어 놓는다. 다만 JDK 내부용이라 사용자 코드에서는 `-XX:-RestrictContended`가 필요하다. 로컬 기본값은 `RestrictContended=true`, `ContendedPaddingWidth=128`이다. 효과는 JMH로 패딩 전후 처리량을 비교해서 확인한다. 패딩은 메모리를 더 쓰니 쓰기가 많은 변수에만 쓴다.
 
-꼬리질문: "패딩 폭이 64가 아니라 128인 이유는요?" 인접 라인 프리페치에 대비한 값으로 알려져 있지만 직접 확인하지는 못했다.
+꼬리질문: "패딩 폭이 64가 아니라 128인 이유는요?" 인접 라인 프리페치에 대비한 값으로 알려져 있지만 직접 확인하지는 못했다. 간격을 바꿔 가며 직접 잰 결과는 [4편](/books/optimizing-java/keywords-04-deep-dive/)에 있다.
 
 ### TLB와 TLAB
 
@@ -301,7 +301,7 @@ JMM을 지키는 코드(volatile, synchronized)는 JVM이 CPU별로 필요한 �
 
 `vmstat`의 `b`(I/O 대기로 막힌 프로세스)와 `wa`를 본다. 스레드 덤프에서는 `RUNNABLE` 상태인데 `socketRead0`에 머문 스레드가 이 경우다.
 
-꼬리질문: "스레드 덤프에서 소켓 read 중인 스레드가 RUNNABLE로 보이는 이유는요?"
+꼬리질문: "스레드 덤프에서 소켓 read 중인 스레드가 RUNNABLE로 보이는 이유는요?" [4편](/books/optimizing-java/keywords-04-deep-dive/)에서 소켓을 10초 동안 재워 놓고 JVM과 OS 양쪽에서 확인했다.
 
 ### vmstat
 
@@ -369,6 +369,8 @@ JMM을 지키는 코드(volatile, synchronized)는 JVM이 CPU별로 필요한 �
 > 면접관: "ALU는 어떤 연산을 해요?"
 
 **산술(덧셈, 뺄셈, 곱셈), 논리(AND, OR, XOR, NOT), 시프트, 비교 연산을 하는 CPU 내부 연산 장치입니다.**
+
+자바 코드 한 줄이 어떤 기계어 명령이 되어 ALU로 가는지는 [4편](/books/optimizing-java/keywords-04-deep-dive/)에서 JIT 출력을 풀어 확인했다.
 
 ### 무어의 법칙
 

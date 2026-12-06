@@ -18,6 +18,7 @@ const SERIES_RULES = [
       "/books/optimizing-java/keywords-01-performance/",
       "/books/optimizing-java/keywords-02-jvm-gc/",
       "/books/optimizing-java/keywords-03-jit-hardware/",
+      "/books/optimizing-java/keywords-04-deep-dive/",
     ],
   },
   {
