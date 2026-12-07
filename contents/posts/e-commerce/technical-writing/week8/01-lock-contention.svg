@@ -1,5 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 580" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif">
-  <defs>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .w8n1-s0 { animation: w8n1-s0 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-s0 { 0% { opacity: 0.14; } 5.62% { opacity: 1; } 93.75% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n1-s1 { animation: w8n1-s1 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-s1 { 0% { opacity: 0.14; } 12.5% { opacity: 0.14; } 18.12% { opacity: 1; } 93.75% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n1-s2 { animation: w8n1-s2 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-s2 { 0% { opacity: 0.14; } 25% { opacity: 0.14; } 30.63% { opacity: 1; } 93.75% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n1-s3 { animation: w8n1-s3 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-s3 { 0% { opacity: 0.14; } 37.5% { opacity: 0.14; } 43.12% { opacity: 1; } 93.75% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n1-s4 { animation: w8n1-s4 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-s4 { 0% { opacity: 0.14; } 50% { opacity: 0.14; } 55.62% { opacity: 1; } 93.75% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n1-t0 { offset-path: path('M230 94 L230 120'); offset-rotate: 0deg; animation: w8n1-t0 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-t0 { 0%, 12.5% { opacity: 0; offset-distance: 0%; } 13% { opacity: 1; offset-distance: 0%; } 20.62% { opacity: 1; offset-distance: 100%; } 22.62%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n1-t1 { offset-path: path('M230 172 L230 198'); offset-rotate: 0deg; animation: w8n1-t1 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-t1 { 0%, 25% { opacity: 0; offset-distance: 0%; } 25.5% { opacity: 1; offset-distance: 0%; } 33.12% { opacity: 1; offset-distance: 100%; } 35.12%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n1-t2 { offset-path: path('M230 258 L230 284'); offset-rotate: 0deg; animation: w8n1-t2 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-t2 { 0%, 37.5% { opacity: 0; offset-distance: 0%; } 38% { opacity: 1; offset-distance: 0%; } 45.62% { opacity: 1; offset-distance: 100%; } 47.62%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n1-t3 { offset-path: path('M230 344 L230 370'); offset-rotate: 0deg; animation: w8n1-t3 8.00s ease-in-out infinite both; }
+      @keyframes w8n1-t3 { 0%, 50% { opacity: 0; offset-distance: 0%; } 50.5% { opacity: 1; offset-distance: 0%; } 58.12% { opacity: 1; offset-distance: 100%; } 60.12%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<defs>
     <filter id="shadow">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
     </filter>
@@ -12,50 +34,54 @@
   <rect width="460" height="580" rx="12" fill="#ffffff"/>
 
   <!-- Title -->
-  <text x="230" y="28" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">FOR UPDATE 락 경합이 서비스 전체로 장애가 전파되는 과정</text>
+  <text x="230" y="28" text-anchor="middle" fill="#374151" font-size="13" font-weight="700" class="w8n1-s0">FOR UPDATE 락 경합이 서비스 전체로 장애가 전파되는 과정</text>
 
   <!-- Node 1: 1만 명 동시 요청 -->
-  <rect x="130" y="46" width="200" height="48" rx="8" fill="#1a1a2e" filter="url(#shadow)"/>
-  <text x="230" y="74" text-anchor="middle" fill="#e0e0e0" font-size="14" font-weight="600">👥 1만 명 동시 주문</text>
+  <rect x="130" y="46" width="200" height="48" rx="8" fill="#1a1a2e" filter="url(#shadow)" class="w8n1-s0"/>
+  <text x="230" y="74" text-anchor="middle" fill="#e0e0e0" font-size="14" font-weight="600" class="w8n1-s0">👥 1만 명 동시 주문</text>
 
-  <line x1="230" y1="94" x2="230" y2="120" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="230" y1="94" x2="230" y2="120" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n1-s1"/>
 
   <!-- Node 2: FOR UPDATE 경합 -->
-  <rect x="100" y="124" width="260" height="48" rx="8" fill="#16213e" filter="url(#shadow)"/>
-  <text x="230" y="152" text-anchor="middle" fill="#e0e0e0" font-size="14" font-weight="600">🔒 SELECT FOR UPDATE 경합</text>
+  <rect x="100" y="124" width="260" height="48" rx="8" fill="#16213e" filter="url(#shadow)" class="w8n1-s1"/>
+  <text x="230" y="152" text-anchor="middle" fill="#e0e0e0" font-size="14" font-weight="600" class="w8n1-s1">🔒 SELECT FOR UPDATE 경합</text>
 
-  <line x1="230" y1="172" x2="230" y2="198" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="230" y1="172" x2="230" y2="198" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n1-s2"/>
 
   <!-- Node 3: 50개 커넥션이 같은 재고 행에 묶인 예 -->
-  <rect x="80" y="202" width="300" height="56" rx="8" fill="#0f3460" filter="url(#shadow)"/>
-  <text x="230" y="226" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">⏳ 커넥션 1개가 락 보유, 49개 대기</text>
-  <text x="230" y="246" text-anchor="middle" fill="#8b95a5" font-size="11">한 행을 200ms 잠그면 초당 약 5건</text>
+  <rect x="80" y="202" width="300" height="56" rx="8" fill="#0f3460" filter="url(#shadow)" class="w8n1-s2"/>
+  <text x="230" y="226" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n1-s2">⏳ 커넥션 1개가 락 보유, 49개 대기</text>
+  <text x="230" y="246" text-anchor="middle" fill="#8b95a5" font-size="11" class="w8n1-s2">한 행을 200ms 잠그면 초당 약 5건</text>
 
-  <line x1="230" y1="258" x2="230" y2="284" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="230" y1="258" x2="230" y2="284" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n1-s3"/>
 
   <!-- Node 4: 51번째 요청부터 connectionTimeout -->
-  <rect x="65" y="288" width="330" height="56" rx="8" fill="#533483" filter="url(#shadow)"/>
-  <text x="230" y="312" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">💀 51번째 요청부터 풀 밖 대기</text>
-  <text x="230" y="332" text-anchor="middle" fill="#8b95a5" font-size="11">HikariCP connectionTimeout 30초 후 예외</text>
+  <rect x="65" y="288" width="330" height="56" rx="8" fill="#533483" filter="url(#shadow)" class="w8n1-s3"/>
+  <text x="230" y="312" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n1-s3">💀 51번째 요청부터 풀 밖 대기</text>
+  <text x="230" y="332" text-anchor="middle" fill="#8b95a5" font-size="11" class="w8n1-s3">HikariCP connectionTimeout 30초 후 예외</text>
 
-  <line x1="230" y1="344" x2="230" y2="370" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="230" y1="344" x2="230" y2="370" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n1-s4"/>
 
   <!-- Node 5: 장애 전파 -->
-  <rect x="50" y="374" width="360" height="64" rx="8" fill="#e94560" filter="url(#shadow)"/>
-  <text x="230" y="400" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">🔥 상품 조회, 브랜드 목록, 쿠폰 발급</text>
-  <text x="230" y="422" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">락과 무관한 API까지 전부 마비</text>
+  <rect x="50" y="374" width="360" height="64" rx="8" fill="#e94560" filter="url(#shadow)" class="w8n1-s4"/>
+  <text x="230" y="400" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" class="w8n1-s4">🔥 상품 조회, 브랜드 목록, 쿠폰 발급</text>
+  <text x="230" y="422" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" class="w8n1-s4">락과 무관한 API까지 전부 마비</text>
 
   <!-- 하단 비교 박스 -->
-  <rect x="30" y="464" width="185" height="80" rx="8" fill="#2d6a4f" filter="url(#shadow)"/>
-  <text x="122" y="490" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">✅ 정합성</text>
-  <text x="122" y="510" text-anchor="middle" fill="#c6e0d0" font-size="11">재고 음수 안 됨</text>
-  <text x="122" y="526" text-anchor="middle" fill="#c6e0d0" font-size="11">쿠폰 이중 사용 안 됨</text>
+  <rect x="30" y="464" width="185" height="80" rx="8" fill="#2d6a4f" filter="url(#shadow)" class="w8n1-s4"/>
+  <text x="122" y="490" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600" class="w8n1-s4">✅ 정합성</text>
+  <text x="122" y="510" text-anchor="middle" fill="#c6e0d0" font-size="11" class="w8n1-s4">재고 음수 안 됨</text>
+  <text x="122" y="526" text-anchor="middle" fill="#c6e0d0" font-size="11" class="w8n1-s4">쿠폰 이중 사용 안 됨</text>
 
-  <rect x="245" y="464" width="185" height="80" rx="8" fill="#e94560" filter="url(#shadow)"/>
-  <text x="337" y="490" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">❌ 가용성</text>
-  <text x="337" y="510" text-anchor="middle" fill="#ffd0d0" font-size="11">커넥션 풀 고갈</text>
-  <text x="337" y="526" text-anchor="middle" fill="#ffd0d0" font-size="11">전체 서비스 마비</text>
+  <rect x="245" y="464" width="185" height="80" rx="8" fill="#e94560" filter="url(#shadow)" class="w8n1-s4"/>
+  <text x="337" y="490" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600" class="w8n1-s4">❌ 가용성</text>
+  <text x="337" y="510" text-anchor="middle" fill="#ffd0d0" font-size="11" class="w8n1-s4">커넥션 풀 고갈</text>
+  <text x="337" y="526" text-anchor="middle" fill="#ffd0d0" font-size="11" class="w8n1-s4">전체 서비스 마비</text>
 
   <!-- Caption -->
-  <text x="230" y="568" text-anchor="middle" fill="#6b7280" font-size="11">정합성은 지켜지지만, 서비스가 죽으면 의미가 없다</text>
+  <text x="230" y="568" text-anchor="middle" fill="#6b7280" font-size="11" class="w8n1-s4">정합성은 지켜지지만, 서비스가 죽으면 의미가 없다</text>
+  <circle class="w8n1-t0" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n1-t1" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n1-t2" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n1-t3" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>

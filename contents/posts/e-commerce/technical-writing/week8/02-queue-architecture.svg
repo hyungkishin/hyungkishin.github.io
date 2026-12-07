@@ -1,5 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif">
-  <defs>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .w8n2-s0 { animation: w8n2-s0 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s0 { 0% { opacity: 0.14; } 3.21% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s1 { animation: w8n2-s1 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s1 { 0% { opacity: 0.14; } 7.14% { opacity: 0.14; } 10.36% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s2 { animation: w8n2-s2 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s2 { 0% { opacity: 0.14; } 14.29% { opacity: 0.14; } 17.5% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s3 { animation: w8n2-s3 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s3 { 0% { opacity: 0.14; } 21.43% { opacity: 0.14; } 24.64% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s4 { animation: w8n2-s4 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s4 { 0% { opacity: 0.14; } 28.57% { opacity: 0.14; } 31.79% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s5 { animation: w8n2-s5 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s5 { 0% { opacity: 0.14; } 35.71% { opacity: 0.14; } 38.93% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s6 { animation: w8n2-s6 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s6 { 0% { opacity: 0.14; } 42.86% { opacity: 0.14; } 46.07% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s7 { animation: w8n2-s7 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s7 { 0% { opacity: 0.14; } 50% { opacity: 0.14; } 53.21% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s8 { animation: w8n2-s8 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s8 { 0% { opacity: 0.14; } 57.14% { opacity: 0.14; } 60.36% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s9 { animation: w8n2-s9 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s9 { 0% { opacity: 0.14; } 64.29% { opacity: 0.14; } 67.5% { opacity: 1; } 96.43% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w8n2-s10 { animation: w8n2-s10 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-s10 { 0% { opacity: 0.14; } 71.43% { opacity: 0.14; } 74.64% { opacity: 0.15; } 96.43% { opacity: 0.15; } 100% { opacity: 0.14; } }
+      .w8n2-t0 { offset-path: path('M240 42 L240 380'); offset-rotate: 0deg; animation: w8n2-t0 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t0 { 0%, 7.14% { opacity: 0; offset-distance: 0%; } 7.64% { opacity: 1; offset-distance: 0%; } 11.79% { opacity: 1; offset-distance: 100%; } 13.79%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t1 { offset-path: path('M460 42 L460 380'); offset-rotate: 0deg; animation: w8n2-t1 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t1 { 0%, 14.29% { opacity: 0; offset-distance: 0%; } 14.79% { opacity: 1; offset-distance: 0%; } 18.93% { opacity: 1; offset-distance: 100%; } 20.93%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t2 { offset-path: path('M120 116 L120 146'); offset-rotate: 0deg; animation: w8n2-t2 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t2 { 0%, 21.43% { opacity: 0; offset-distance: 0%; } 21.93% { opacity: 1; offset-distance: 0%; } 26.07% { opacity: 1; offset-distance: 100%; } 28.07%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t3 { offset-path: path('M352 116 L352 146'); offset-rotate: 0deg; animation: w8n2-t3 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t3 { 0%, 28.57% { opacity: 0; offset-distance: 0%; } 29.07% { opacity: 1; offset-distance: 0%; } 33.21% { opacity: 1; offset-distance: 100%; } 35.21%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t4 { offset-path: path('M352 194 L352 224'); offset-rotate: 0deg; animation: w8n2-t4 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t4 { 0%, 35.71% { opacity: 0; offset-distance: 0%; } 36.21% { opacity: 1; offset-distance: 0%; } 40.36% { opacity: 1; offset-distance: 100%; } 42.36%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t5 { offset-path: path('M220 172 L262 172'); offset-rotate: 0deg; animation: w8n2-t5 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t5 { 0%, 42.86% { opacity: 0; offset-distance: 0%; } 43.36% { opacity: 1; offset-distance: 0%; } 47.5% { opacity: 1; offset-distance: 100%; } 49.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t6 { offset-path: path('M577 116 L577 146'); offset-rotate: 0deg; animation: w8n2-t6 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t6 { 0%, 50% { opacity: 0; offset-distance: 0%; } 50.5% { opacity: 1; offset-distance: 0%; } 54.64% { opacity: 1; offset-distance: 100%; } 56.64%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t7 { offset-path: path('M577 194 L577 224'); offset-rotate: 0deg; animation: w8n2-t7 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t7 { 0%, 57.14% { opacity: 0; offset-distance: 0%; } 57.64% { opacity: 1; offset-distance: 0%; } 61.79% { opacity: 1; offset-distance: 100%; } 63.79%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t8 { offset-path: path('M577 284 L577 314'); offset-rotate: 0deg; animation: w8n2-t8 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t8 { 0%, 64.29% { opacity: 0; offset-distance: 0%; } 64.79% { opacity: 1; offset-distance: 0%; } 68.93% { opacity: 1; offset-distance: 100%; } 70.93%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w8n2-t9 { offset-path: path('M442 256 L482 256'); offset-rotate: 0deg; animation: w8n2-t9 14.00s ease-in-out infinite both; }
+      @keyframes w8n2-t9 { 0%, 71.43% { opacity: 0; offset-distance: 0%; } 71.93% { opacity: 1; offset-distance: 0%; } 76.07% { opacity: 1; offset-distance: 100%; } 78.07%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<defs>
     <filter id="shadow">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
     </filter>
@@ -15,78 +61,88 @@
   <rect width="700" height="420" rx="12" fill="#ffffff"/>
 
   <!-- Title -->
-  <text x="350" y="28" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">Redis 대기열 + 입장 토큰 구조</text>
+  <text x="350" y="28" text-anchor="middle" fill="#374151" font-size="13" font-weight="700" class="w8n2-s0">Redis 대기열 + 입장 토큰 구조</text>
 
   <!-- Phase labels -->
-  <text x="130" y="56" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="600">대기열 진입</text>
-  <text x="350" y="56" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="600">토큰 발급 (스케줄러)</text>
-  <text x="575" y="56" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="600">주문 처리</text>
+  <text x="130" y="56" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="600" class="w8n2-s0">대기열 진입</text>
+  <text x="350" y="56" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="600" class="w8n2-s0">토큰 발급 (스케줄러)</text>
+  <text x="575" y="56" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="600" class="w8n2-s0">주문 처리</text>
 
   <!-- Vertical dividers -->
-  <line x1="240" y1="42" x2="240" y2="380" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,4"/>
-  <line x1="460" y1="42" x2="460" y2="380" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="240" y1="42" x2="240" y2="380" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,4" class="w8n2-s1"/>
+  <line x1="460" y1="42" x2="460" y2="380" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,4" class="w8n2-s2"/>
 
   <!-- Phase 1: Queue Entry -->
-  <rect x="30" y="72" width="180" height="44" rx="8" fill="#1a1a2e" filter="url(#shadow)"/>
-  <text x="120" y="98" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">👥 1만 명 요청</text>
+  <rect x="30" y="72" width="180" height="44" rx="8" fill="#1a1a2e" filter="url(#shadow)" class="w8n2-s2"/>
+  <text x="120" y="98" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s2">👥 1만 명 요청</text>
 
-  <line x1="120" y1="116" x2="120" y2="146" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="120" y1="116" x2="120" y2="146" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s3"/>
 
-  <rect x="20" y="150" width="200" height="44" rx="8" fill="#16213e" filter="url(#shadow)"/>
-  <text x="120" y="176" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">🔴 Redis Sorted Set</text>
+  <rect x="20" y="150" width="200" height="44" rx="8" fill="#16213e" filter="url(#shadow)" class="w8n2-s3"/>
+  <text x="120" y="176" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s3">🔴 Redis Sorted Set</text>
 
-  <rect x="20" y="206" width="200" height="80" rx="6" fill="#f8f9fa" stroke="#d1d5db" stroke-width="1"/>
-  <text x="120" y="226" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">ZADD NX (중복 방지)</text>
-  <text x="120" y="244" text-anchor="middle" fill="#6b7280" font-size="10">score = timestamp</text>
-  <text x="120" y="262" text-anchor="middle" fill="#6b7280" font-size="10">밀리초 단위 도착순</text>
-  <text x="120" y="278" text-anchor="middle" fill="#6b7280" font-size="10">경합 없음 (싱글 스레드)</text>
+  <rect x="20" y="206" width="200" height="80" rx="6" fill="#f8f9fa" stroke="#d1d5db" stroke-width="1" class="w8n2-s3"/>
+  <text x="120" y="226" text-anchor="middle" fill="#374151" font-size="11" font-weight="600" class="w8n2-s3">ZADD NX (중복 방지)</text>
+  <text x="120" y="244" text-anchor="middle" fill="#6b7280" font-size="10" class="w8n2-s3">score = timestamp</text>
+  <text x="120" y="262" text-anchor="middle" fill="#6b7280" font-size="10" class="w8n2-s3">밀리초 단위 도착순</text>
+  <text x="120" y="278" text-anchor="middle" fill="#6b7280" font-size="10" class="w8n2-s3">경합 없음 (싱글 스레드)</text>
 
   <!-- Phase 2: Scheduler -->
-  <rect x="262" y="72" width="180" height="44" rx="8" fill="#0f3460" filter="url(#shadow)"/>
-  <text x="352" y="98" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">⏰ 실행 후 100ms 대기</text>
+  <rect x="262" y="72" width="180" height="44" rx="8" fill="#0f3460" filter="url(#shadow)" class="w8n2-s3"/>
+  <text x="352" y="98" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s3">⏰ 실행 후 100ms 대기</text>
 
-  <line x1="352" y1="116" x2="352" y2="146" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="352" y1="116" x2="352" y2="146" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s4"/>
 
-  <rect x="262" y="150" width="180" height="44" rx="8" fill="#533483" filter="url(#shadow)"/>
-  <text x="352" y="176" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">📤 ZPOPMIN 18명</text>
+  <rect x="262" y="150" width="180" height="44" rx="8" fill="#533483" filter="url(#shadow)" class="w8n2-s4"/>
+  <text x="352" y="176" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s4">📤 ZPOPMIN 18명</text>
 
-  <line x1="352" y1="194" x2="352" y2="224" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="352" y1="194" x2="352" y2="224" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s5"/>
 
-  <rect x="262" y="228" width="180" height="56" rx="8" fill="#16213e" filter="url(#shadow)"/>
-  <text x="352" y="252" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">🎟️ UUID 토큰 발급</text>
-  <text x="352" y="272" text-anchor="middle" fill="#8b95a5" font-size="10">SET token:{userId} TTL 300s</text>
+  <rect x="262" y="228" width="180" height="56" rx="8" fill="#16213e" filter="url(#shadow)" class="w8n2-s5"/>
+  <text x="352" y="252" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s5">🎟️ UUID 토큰 발급</text>
+  <text x="352" y="272" text-anchor="middle" fill="#8b95a5" font-size="10" class="w8n2-s5">SET token:{userId} TTL 300s</text>
 
   <!-- Arrow from Phase 1 to Phase 2 -->
-  <line x1="220" y1="172" x2="262" y2="172" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="172" x2="262" y2="172" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s6"/>
 
   <!-- Phase 3: Order -->
-  <rect x="482" y="72" width="190" height="44" rx="8" fill="#1a1a2e" filter="url(#shadow)"/>
-  <text x="577" y="98" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">🧑 토큰 보유 사용자</text>
+  <rect x="482" y="72" width="190" height="44" rx="8" fill="#1a1a2e" filter="url(#shadow)" class="w8n2-s6"/>
+  <text x="577" y="98" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s6">🧑 토큰 보유 사용자</text>
 
-  <line x1="577" y1="116" x2="577" y2="146" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="577" y1="116" x2="577" y2="146" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s7"/>
 
-  <rect x="482" y="150" width="190" height="44" rx="8" fill="#0f3460" filter="url(#shadow)"/>
-  <text x="577" y="176" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">🔑 토큰 검증 (hasToken)</text>
+  <rect x="482" y="150" width="190" height="44" rx="8" fill="#0f3460" filter="url(#shadow)" class="w8n2-s7"/>
+  <text x="577" y="176" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s7">🔑 토큰 검증 (hasToken)</text>
 
-  <line x1="577" y1="194" x2="577" y2="224" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="577" y1="194" x2="577" y2="224" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s8"/>
 
-  <rect x="482" y="228" width="190" height="56" rx="8" fill="#16213e" filter="url(#shadow)"/>
-  <text x="577" y="252" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600">🗄️ FOR UPDATE + 재고 차감</text>
-  <text x="577" y="272" text-anchor="middle" fill="#8b95a5" font-size="10">입장한 회원끼리 재고 행 경쟁</text>
+  <rect x="482" y="228" width="190" height="56" rx="8" fill="#16213e" filter="url(#shadow)" class="w8n2-s8"/>
+  <text x="577" y="252" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="600" class="w8n2-s8">🗄️ FOR UPDATE + 재고 차감</text>
+  <text x="577" y="272" text-anchor="middle" fill="#8b95a5" font-size="10" class="w8n2-s8">입장한 회원끼리 재고 행 경쟁</text>
 
-  <line x1="577" y1="284" x2="577" y2="314" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="577" y1="284" x2="577" y2="314" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arrow-green)" class="w8n2-s9"/>
 
-  <rect x="482" y="318" width="190" height="44" rx="8" fill="#2d6a4f" filter="url(#shadow)"/>
-  <text x="577" y="344" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">✅ 주문 완료 + 토큰 삭제</text>
+  <rect x="482" y="318" width="190" height="44" rx="8" fill="#2d6a4f" filter="url(#shadow)" class="w8n2-s9"/>
+  <text x="577" y="344" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600" class="w8n2-s9">✅ 주문 완료 + 토큰 삭제</text>
 
   <!-- Arrow from Phase 2 to Phase 3 -->
-  <line x1="442" y1="256" x2="482" y2="256" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="442" y1="256" x2="482" y2="256" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)" class="w8n2-s10"/>
 
   <!-- Bottom summary -->
-  <rect x="30" y="310" width="200" height="56" rx="8" fill="#b8860b" opacity="0.15" stroke="#b8860b" stroke-width="1"/>
-  <text x="130" y="334" text-anchor="middle" fill="#92650a" font-size="11" font-weight="600">⚠️ 대기열 앞단에서 흡수</text>
-  <text x="130" y="352" text-anchor="middle" fill="#92650a" font-size="10">1만 명이 와도 Redis가 버퍼 역할</text>
+  <rect x="30" y="310" width="200" height="56" rx="8" fill="#b8860b" opacity="0.15" stroke="#b8860b" stroke-width="1" class="w8n2-s10"/>
+  <text x="130" y="334" text-anchor="middle" fill="#92650a" font-size="11" font-weight="600" class="w8n2-s10">⚠️ 대기열 앞단에서 흡수</text>
+  <text x="130" y="352" text-anchor="middle" fill="#92650a" font-size="10" class="w8n2-s10">1만 명이 와도 Redis가 버퍼 역할</text>
 
   <!-- Caption -->
-  <text x="350" y="404" text-anchor="middle" fill="#6b7280" font-size="11">DB에는 입장 토큰을 받은 회원의 주문만 도달한다</text>
+  <text x="350" y="404" text-anchor="middle" fill="#6b7280" font-size="11" class="w8n2-s10">DB에는 입장 토큰을 받은 회원의 주문만 도달한다</text>
+  <circle class="w8n2-t0" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t1" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t2" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t3" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t4" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t5" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t6" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t7" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t8" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w8n2-t9" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
