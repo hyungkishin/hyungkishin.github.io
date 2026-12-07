@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .ri-1 { animation: ri-1 12s linear infinite both; }
+      @keyframes ri-1 { 0% { opacity: 1; } 42% { opacity: 1; } 48% { opacity: 0; } 94% { opacity: 0; } 100% { opacity: 1; } }
+      .ri-2 { animation: ri-2 12s linear infinite both; }
+      @keyframes ri-2 { 0% { opacity: 0; } 48% { opacity: 0; } 54% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+      .ri-3 { animation: ri-3 12s linear infinite both; }
+      @keyframes ri-3 { 0% { opacity: 1; } 42% { opacity: 1; } 48% { opacity: 0; } 94% { opacity: 0; } 100% { opacity: 1; } }
+      .ri-4 { offset-path: path('M 548 182 L 668 182'); offset-rotate: 0deg; animation: ri-4 12s linear infinite both; }
+      @keyframes ri-4 { 0% { opacity: 0; offset-distance: 0%; } 8% { opacity: 1; offset-distance: 0%; } 18% { opacity: 1; offset-distance: 100%; } 20% { opacity: 0; } 100% { opacity: 0; offset-distance: 100%; } }
+      .ri-5 { offset-path: path('M 548 274 L 668 274'); offset-rotate: 0deg; animation: ri-5 12s linear infinite both; }
+      @keyframes ri-5 { 0% { opacity: 0; offset-distance: 0%; } 22% { opacity: 0; offset-distance: 0%; } 24% { opacity: 1; } 32% { opacity: 1; offset-distance: 100%; } 34% { opacity: 0; } 100% { opacity: 0; offset-distance: 100%; } }
+      .ri-6 { animation: ri-6 12s linear infinite both; }
+      @keyframes ri-6 { 0% { opacity: 0; } 14% { opacity: 0; } 20% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-7 { animation: ri-7 12s linear infinite both; }
+      @keyframes ri-7 { 0% { opacity: 0; } 14% { opacity: 0; } 20% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-8 { animation: ri-8 12s linear infinite both; }
+      @keyframes ri-8 { 0% { opacity: 0; } 14% { opacity: 0; } 20% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-9 { animation: ri-9 12s linear infinite both; }
+      @keyframes ri-9 { 0% { opacity: 0; } 28% { opacity: 0; } 34% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-10 { animation: ri-10 12s linear infinite both; }
+      @keyframes ri-10 { 0% { opacity: 0; } 28% { opacity: 0; } 34% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-11 { animation: ri-11 12s linear infinite both; }
+      @keyframes ri-11 { 0% { opacity: 0; } 28% { opacity: 0; } 34% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-12 { animation: ri-12 12s linear infinite both; }
+      @keyframes ri-12 { 0% { opacity: 0; } 34% { opacity: 0; } 38% { opacity: 1; } 42% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-13 { animation: ri-13 12s linear infinite both; }
+      @keyframes ri-13 { 0% { opacity: 0; } 48% { opacity: 0; } 54% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+      .ri-14 { animation: ri-14 12s linear infinite both; }
+      @keyframes ri-14 { 0% { opacity: 0; } 58% { opacity: 0; } 64% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-15 { animation: ri-15 12s linear infinite both; }
+      @keyframes ri-15 { 0% { opacity: 0; } 58% { opacity: 0; } 64% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-16 { animation: ri-16 12s linear infinite both; }
+      @keyframes ri-16 { 0% { opacity: 0; } 58% { opacity: 0; } 64% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 1; } }
+      .ri-17 { animation: ri-17 12s linear infinite both; }
+      @keyframes ri-17 { 0% { opacity: 0; } 70% { opacity: 0; } 74% { opacity: 1; } 86% { opacity: 1; } 90% { opacity: 0; } 100% { opacity: 0; } }
+      .ri-18 { animation: ri-18 12s linear infinite both; }
+      @keyframes ri-18 { 0% { opacity: 0; } 76% { opacity: 0; } 80% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 1; } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="idbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="idglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="900" height="440" rx="20" fill="url(#idbg)"/>
+  <text x="40" y="52" font-size="22" font-weight="700" fill="#1e293b">Set이 묻는 것은 모양이 아니라 주소다</text>
+  <!-- 장면 1 자막 -->
+  <text x="40" y="80" font-size="14" fill="#64748b" opacity="1" class="ri-1">
+    리터럴을 두 번 쓰면 객체도 두 개다. 내용이 같아도 서로 다른 참조다.
+  </text>
+  <!-- 장면 2 자막 -->
+  <text x="40" y="80" font-size="14" fill="#64748b" opacity="0" class="ri-2">
+    같은 변수를 두 번 넣으면 참조가 하나다. 두 번째는 자리를 차지하지 않는다.
+  </text>
+  <!-- 열 제목 -->
+  <text x="150" y="130" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="monospace">입력</text>
+  <text x="450" y="130" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="monospace">힙</text>
+  <text x="750" y="130" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="monospace">Set</text>
+  <!-- ── 장면 1: 리터럴 두 개 ── -->
+  <g opacity="1" class="ri-3">
+    <rect x="60" y="160" width="180" height="44" rx="12" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.45"/>
+    <text x="150" y="188" font-size="14" fill="#0e7490" text-anchor="middle" font-family="monospace">{ id: 1 }</text>
+    <rect x="60" y="252" width="180" height="44" rx="12" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.45"/>
+    <text x="150" y="280" font-size="14" fill="#0e7490" text-anchor="middle" font-family="monospace">{ id: 1 }</text>
+    <line x1="248" y1="182" x2="352" y2="182" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <line x1="248" y1="274" x2="352" y2="274" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect x="360" y="160" width="180" height="44" rx="12" fill="#a855f7" fill-opacity="0.10" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="450" y="188" font-size="14" fill="#7e22ce" text-anchor="middle" font-family="monospace">참조 A</text>
+    <rect x="360" y="252" width="180" height="44" rx="12" fill="#a855f7" fill-opacity="0.10" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="450" y="280" font-size="14" fill="#7e22ce" text-anchor="middle" font-family="monospace">참조 B</text>
+    <!-- 힙에서 Set 으로 넘어가는 점 -->
+    <circle r="6" fill="#059669" filter="url(#idglow)" opacity="0" class="ri-4">
+    </circle>
+    <circle r="6" fill="#059669" filter="url(#idglow)" opacity="0" class="ri-5">
+    </circle>
+    <rect x="676" y="152" width="164" height="60" rx="14" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.55" opacity="1" class="ri-6">
+    </rect>
+    <text x="758" y="178" font-size="13" fill="#047857" text-anchor="middle" font-family="monospace" opacity="1" class="ri-7">
+      참조 A 저장
+    </text>
+    <text x="758" y="198" font-size="12" fill="#059669" text-anchor="middle" opacity="1" class="ri-8">
+      기존 참조와 일치 없음
+    </text>
+    <rect x="676" y="244" width="164" height="60" rx="14" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.55" opacity="1" class="ri-9">
+    </rect>
+    <text x="758" y="270" font-size="13" fill="#047857" text-anchor="middle" font-family="monospace" opacity="1" class="ri-10">
+      참조 B 저장
+    </text>
+    <text x="758" y="290" font-size="12" fill="#059669" text-anchor="middle" opacity="1" class="ri-11">
+      A와 다른 참조
+    </text>
+    <text x="758" y="356" font-size="26" fill="#0f172a" text-anchor="middle" font-family="monospace" font-weight="700" opacity="1" class="ri-12">
+      size 2
+    </text>
+  </g>
+  <!-- ── 장면 2: 같은 참조 두 번 ── -->
+  <g opacity="0" class="ri-13">
+    <rect x="60" y="160" width="180" height="44" rx="12" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.45"/>
+    <text x="150" y="188" font-size="14" fill="#0e7490" text-anchor="middle" font-family="monospace">one</text>
+    <rect x="60" y="252" width="180" height="44" rx="12" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.45"/>
+    <text x="150" y="280" font-size="14" fill="#0e7490" text-anchor="middle" font-family="monospace">one</text>
+    <path d="M 248 182 L 300 182 L 300 228 L 352 228" fill="none" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <path d="M 248 274 L 300 274 L 300 228 L 352 228" fill="none" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect x="360" y="206" width="180" height="44" rx="12" fill="#a855f7" fill-opacity="0.10" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="450" y="234" font-size="14" fill="#7e22ce" text-anchor="middle" font-family="monospace">참조 A</text>
+    <rect x="676" y="198" width="164" height="60" rx="14" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.55" opacity="0" class="ri-14">
+    </rect>
+    <text x="758" y="224" font-size="13" fill="#047857" text-anchor="middle" font-family="monospace" opacity="0" class="ri-15">
+      참조 A 저장
+    </text>
+    <text x="758" y="244" font-size="12" fill="#059669" text-anchor="middle" opacity="0" class="ri-16">
+      첫 번째만 자리를 얻는다
+    </text>
+    <g opacity="0" class="ri-17">
+      <rect x="676" y="278" width="164" height="46" rx="14" fill="#fb7185" fill-opacity="0.12" stroke="#fb7185" stroke-opacity="0.7"/>
+      <text x="758" y="306" font-size="13" fill="#be123c" text-anchor="middle" font-family="monospace">두 번째 무시</text>
+    </g>
+    <text x="758" y="380" font-size="26" fill="#0f172a" text-anchor="middle" font-family="monospace" font-weight="700" opacity="0" class="ri-18">
+      size 1
+    </text>
+  </g>
+</svg>
