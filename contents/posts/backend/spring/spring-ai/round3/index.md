@@ -69,12 +69,7 @@ MessageChatMemoryAdvisor messageChatMemoryAdvisor(ChatMemory chatMemory) {
 }
 ```
 
-```mermaid
-flowchart TD
-    A["ChatMemoryRepository : 어디에 저장하나"] --> B["MessageWindowChatMemory : 몇 개를 넣나"]
-    B --> C["MessageChatMemoryAdvisor : order 10"]
-    C --> D["ChatClient 호출에 과거 대화 삽입"]
-```
+![저장소와 보관 개수를 정한 메모리가 order 10 Advisor를 거쳐 호출에 들어간다.](./01-memory-chain.svg)
 
 `order(10)`으로 설정한 Memory Advisor는 토큰을 기록하는 Advisor(order 100)보다 먼저 대화 이력을 추가한다. 저장소는 프로파일에서, 보관 개수는 설정값에서 각각 바꿨다.
 
