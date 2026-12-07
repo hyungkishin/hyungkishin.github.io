@@ -40,25 +40,7 @@ consumer마다 필요한 메시지가 다르다는 점은 나중에야 드러난
 
 ### 흔한 구현: 일단 다 파싱하고 필터링
 
-```mermaid
-flowchart TD
-    start(["메시지 수신<br/>(모든 서비스 메시지)"])
-    readTree["readTree() → treeToValue()<br/>전체 파싱 + 역직렬화 시도"]
-    success{"역직렬화<br/>성공?"}
-    isMine{"내 서비스?"}
-    logError["log.error(message.value())<br/>본문 전체 로그 출력<br/>9,990건"]
-    process["SMS 대체 발송<br/>10건"]
-    ack["ack.acknowledge()"]
-
-    start --> readTree --> success
-    success -->|"실패 (99%)"| logError --> ack
-    success -->|"성공"| isMine
-    isMine -->|"아님"| ack
-    isMine -->|"맞음 (0.1%)"| process --> ack
-
-    style readTree fill:#e94560,color:#ffffff
-    style logError fill:#e94560,color:#ffffff
-```
+![모든 메시지를 먼저 파싱하고 나서야 내 서비스 메시지인지 거른다. 실패한 9,990건은 본문 전체를 로그로 남긴다.](./02-parse-all-flow.svg)
 
 왜 느린지 하나씩 뜯어보겠습니다.
 
@@ -96,21 +78,7 @@ error로 찍힌 9,990건은 전부 다른 서비스의 메시지입니다. 우�
 
 ### 트래픽이 늘면 어떻게 되나요?
 
-```mermaid
-flowchart LR
-    input["토픽 유입<br/>10,000건/분"]
-    parse["readTree + treeToValue<br/>10,000건 전부 파싱"]
-    fail["역직렬화 실패 9,990건<br/>+ log.error 9,990회"]
-    ok["정상 처리<br/>10건"]
-    lag["consumer lag 누적<br/>SMS 발송 수분 지연"]
-
-    input --> parse
-    parse -->|"99.9%"| fail --> lag
-    parse -->|"0.1%"| ok
-
-    style fail fill:#e94560,color:#ffffff
-    style lag fill:#e94560,color:#ffffff
-```
+![분당 10,000건 중 9,990건이 파싱 실패와 로그로 끝나고, 그 비용이 consumer lag로 쌓인다.](./03-traffic-growth.svg)
 
 10건 처리하려고 10,000건을 풀 파싱하고, 9,990번 예외 만들고, 9,990번 로그 찍는 구조입니다.  
 
@@ -138,28 +106,7 @@ Jackson의 **Streaming API (JsonParser)** 는 토큰 단위로 JSON을 순차 �
 
 ### 변경 후에는 어떤 흐름이 되나요?
 
-```mermaid
-flowchart TD
-    start(["메시지 수신"])
-    streaming["Jackson Streaming Parser<br/>message_source 필드만 탐색"]
-    isMine{"내 서비스<br/>메시지?"}
-    skipAck["즉시 ack + skip"]
-    parseTree["readTree() + treeToValue()<br/>풀 파싱 + 역직렬화"]
-    handle["handle() → SMS 발송"]
-    ack["ack (finally)"]
-
-    start --> streaming
-    streaming --> isMine
-
-    isMine -->|"아님 (99.9%)"| skipAck
-    isMine -->|"맞음 (0.1%)"| parseTree
-
-    parseTree --> handle --> ack
-
-    style streaming fill:#0f3460,color:#e0e0e0
-    style skipAck fill:#2d6a4f,color:#ffffff
-    style isMine fill:#2d6a4f,color:#ffffff
-```
+![Streaming Parser가 message_source만 읽고 99.9%를 바로 건너뛴다. 풀 파싱은 내 메시지에만 한다.](./04-streaming-filter.svg)
 
 **99.9%가 Streaming 단계에서 끝난다**는 점이 중요합니다.
 나머지 0.1%만 풀 파싱을 거칩니다.
@@ -277,22 +224,7 @@ ack 없이 정상 반환하면 컨테이너는 다음 레코드를 넘겨줍니�
 
 `concurrency=1`에서 이 경로를 타면 재시도하는 동안 같은 partition의 뒤 메시지는 기다립니다. 외부 API 장애가 길어지고 재시도 횟수에 상한이 없으면 그 partition은 장애가 끝날 때까지 멈춥니다. partition stall입니다.
 
-```mermaid
-flowchart LR
-    subgraph stall["재시도 중인 partition"]
-        direction TB
-        msg1["실패 메시지<br/>(nack 또는 예외 후 seek)"]
-        msg2["정상 메시지 1<br/>(대기)"]
-        msg3["정상 메시지 2<br/>(대기)"]
-        msg4["정상 메시지 3<br/>(대기)"]
-        msg1 -.->|"재시도하는 동안 대기"| msg2 -.-> msg3 -.-> msg4
-    end
-
-    style msg1 fill:#e94560,color:#ffffff
-    style msg2 fill:#f1f5f9,color:#334155
-    style msg3 fill:#f1f5f9,color:#334155
-    style msg4 fill:#f1f5f9,color:#334155
-```
+![실패 메시지를 재시도하는 동안 같은 partition의 정상 메시지는 차례를 기다린다.](./05-partition-stall.svg)
 
 이 토픽에는 다른 서비스 메시지까지 분당 1만 건이 들어오니, 재시도가 길어지는 만큼 그 뒤가 전부 밀립니다.
 이 서비스에서는 단건 유실보다 이 지연 전파가 더 위험했습니다.
