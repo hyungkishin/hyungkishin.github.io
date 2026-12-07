@@ -161,8 +161,13 @@ function renderHub(posts, rule) {
   const diagram = featured?.article.preview;
   const preview = diagram ? `<section class="series-preview" aria-label="JVM 실행 그림">
     ${diagram.html}<a class="preview-link" href="${featured.slug}#${escapeHtml(diagram.id)}">피연산자 스택 설명 읽기 ${icon(FiArrowRight)}</a></section>` : '';
-  const content = `<main id="main" class="reader series-index"><div class="series-overview"><header class="article-header"><a class="series-position" href="/#series">시리즈 목록</a><h1>${escapeHtml(rule.name)}</h1><p class="series-introduction">${escapeHtml(rule.tagline)}</p><a class="collection-count" href="#series-contents">연재 ${posts.length}편 목차 ${icon(FiArrowRight)}</a></header>
-${preview}</div><section aria-labelledby="series-contents"><h2 id="series-contents">시리즈 목차</h2><ol class="chapter-list">${posts.map((post, index) => `<li><span class="chapter-number">${index + 1}</span><div><h3><a href="${post.slug}">${escapeHtml(post.title)}</a></h3><p>${escapeHtml(post.excerpt)}</p></div></li>`).join('')}</ol></section></main>`;
+  // 마크업과 스타일(journal.css의 시리즈 목차 규칙)은 Gatsby의 SeriesDetail과 같다.
+  const chapters = posts.map((post, index) => {
+    const date = post.frontmatter.isoDate || '';
+    return `<li><a href="${post.slug}"><span class="series-chapter-number" aria-hidden="true">${index + 1}</span><div><h2>${escapeHtml(post.title)}</h2><p>${escapeHtml(post.excerpt)}</p><time datetime="${escapeHtml(date)}">${escapeHtml(post.frontmatter.date || date.slice(0, 10))}</time></div></a></li>`;
+  }).join('');
+  const content = `<main id="main" class="reader series-page"><div class="series-page-column"><header class="series-page-header"><a href="/#series">시리즈 목록</a><h1>${escapeHtml(rule.name)}</h1><p>${escapeHtml(rule.tagline)}</p><p class="series-count">연재 ${posts.length}편</p></header>
+${preview}<ol class="series-chapters" aria-label="연재 목차">${chapters}</ol></div></main>`;
   return pageShell({ title: rule.name, description: rule.tagline, slug: rule.indexSlug, content, rule });
 }
 

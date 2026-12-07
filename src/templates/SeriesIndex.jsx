@@ -13,14 +13,14 @@ const SeriesIndexPage = ({ pageContext, data }) => {
 
   if (!rule) {
     return (
-      <Layout wide>
+      <Layout article>
         <p>시리즈를 찾을 수 없습니다.</p>
       </Layout>
     )
   }
 
   return (
-    <Layout wide>
+    <Layout article>
       <SEO
         title={`${rule.name} 시리즈`}
         description={rule.tagline || description}

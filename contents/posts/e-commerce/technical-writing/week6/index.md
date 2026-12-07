@@ -2,7 +2,7 @@
 title: "PG 응답 지연이 다른 API로 전파되는 문제"                                                                                                                                                                                                                                                             
 description: "PG 응답이 늦어 기다리기를 멈췄는데 결제는 이미 승인됐을 수 있다. 요청을 빨리 끝내면서도 결제 상태를 다시 확인하는 방법이 필요했다."
 date: 2026-03-20                                                                                                                                                                                                                                                                                                   
-update: 2026-11-15
+update: 2026-12-07
 tags:                                                                                                                                                                                                                                                                                                              
 - Resilience4j                                          
 - Timeout
@@ -29,7 +29,7 @@ flowchart TD
     A["⏳ PG 응답 지연 3초+"] --> B["🧵 thread 블로킹"]
     B --> C["🔗 thread가 DB 커넥션 점유 중"]
     C --> D["📈 요청 누적"]
-    D --> E["💀 커넥션풀 고갈\nHikariCP 10~20개"]
+    D --> E["💀 커넥션풀 고갈<br/>HikariCP 10~20개"]
     E --> F["상품 조회 대기"]
     E --> G["주문 목록 대기"]
     E --> H["쿠폰 발급 대기"]
@@ -66,9 +66,9 @@ PG 정상 응답이 100~500ms인 상황에서, read-timeout을 어디에 놓을�
 
 ```mermaid
 flowchart LR
-    T1["⏱️ 1초"] -->|"PG 부하 시 700ms~1초 구간\n정상 요청도 잘림"| R1["❌ 멀쩡한 결제가 실패"]
-    T3["⏱️ 3초"] -->|"정상 응답 500ms의 6배\n안 오면 비정상 판단"| R3["✅ 채택"]
-    T10["⏱️ 10초"] -->|"200 threads 전부 블로킹\n10초간 서버 먹통"| R10["❌ 서버가 먼저 죽음"]
+    T1["⏱️ 1초"] -->|"PG 부하 시 700ms~1초 구간<br/>정상 요청도 잘림"| R1["❌ 멀쩡한 결제가 실패"]
+    T3["⏱️ 3초"] -->|"정상 응답 500ms의 6배<br/>안 오면 비정상 판단"| R3["✅ 채택"]
+    T10["⏱️ 10초"] -->|"200 threads 전부 블로킹<br/>10초간 서버 먹통"| R10["❌ 서버가 먼저 죽음"]
 
     style T1 fill:#1a1a2e,color:#e0e0e0
     style T3 fill:#1a1a2e,color:#e0e0e0
@@ -110,10 +110,10 @@ flowchart LR
 flowchart TD
     A["PG 호출 실패"] --> B{어떤 호출인가?}
 
-    B -->|"POST 결제 요청"| C["💳 PG가 멱등하지 않음\n같은 orderId로 2건 생성"]
-    C --> D["❌ Retry 적용하면\n중복 결제 발생"]
+    B -->|"POST 결제 요청"| C["💳 PG가 멱등하지 않음<br/>같은 orderId로 2건 생성"]
+    C --> D["❌ Retry 적용하면<br/>중복 결제 발생"]
 
-    B -->|"GET 상태 조회"| E["🔍 부작용 없는 조회\n몇 번 호출해도 안전"]
+    B -->|"GET 상태 조회"| E["🔍 부작용 없는 조회<br/>몇 번 호출해도 안전"]
     E --> F["✅ Retry 적용 가능"]
 
     style A fill:#1a1a2e,color:#e0e0e0
@@ -181,11 +181,11 @@ resilience4j.circuitbreaker.instances:
 ```mermaid
 flowchart LR
     subgraph "pgRequest 서킷 (OPEN)"
-        A["POST 결제 요청"] --> B["🚫 차단\n즉시 fallback"]
+        A["POST 결제 요청"] --> B["🚫 차단<br/>즉시 fallback"]
     end
 
     subgraph "pgQuery 서킷 (CLOSED)"
-        C["GET 상태 조회"] --> D["✅ 통과\n복구 스케줄러 동작"]
+        C["GET 상태 조회"] --> D["✅ 통과<br/>복구 스케줄러 동작"]
     end
 
     style A fill:#1a1a2e,color:#e0e0e0
@@ -201,14 +201,14 @@ stateDiagram-v2
     direction LR
     [*] --> CLOSED
 
-    CLOSED --> OPEN: 최근 10건 중 실패 70%+\n또는 3초 초과 호출 60% 이상
+    CLOSED --> OPEN: 최근 10건 중 실패 70%+<br/>또는 3초 초과 호출 60% 이상
     OPEN --> HALF_OPEN: 10초 경과 (자동 전이)
-    HALF_OPEN --> CLOSED: 시험 3건 실패율 70% 미만\n이고 느린 호출 60% 미만
-    HALF_OPEN --> OPEN: 시험 3건 실패율 70%+\n또는 느린 호출 60%+
+    HALF_OPEN --> CLOSED: 시험 3건 실패율 70% 미만<br/>이고 느린 호출 60% 미만
+    HALF_OPEN --> OPEN: 시험 3건 실패율 70%+<br/>또는 느린 호출 60%+
 
-    note right of CLOSED: ✅ 정상 운영\nPG 호출 허용
-    note right of OPEN: 🚫 차단\nPG 호출 없이 즉시 fallback\nPG 응답 대기 없음
-    note right of HALF_OPEN: 🔎 탐색\n3건만 PG로 보내서\n복구 여부 확인
+    note right of CLOSED: ✅ 정상 운영<br/>PG 호출 허용
+    note right of OPEN: 🚫 차단<br/>PG 호출 없이 즉시 fallback<br/>PG 응답 대기 없음
+    note right of HALF_OPEN: 🔎 탐색<br/>3건만 PG로 보내서<br/>복구 여부 확인
 ```
 
 HALF_OPEN에서도 시험 3건을 모두 받은 뒤 같은 기준으로 판정합니다. 3건 중 1건만 실패하고 세 호출 모두 3초 안에 끝났다면, 실패율은 약 33%이고 느린 호출은 없어서 서킷이 닫혀요. 실패율로 다시 열리려면 3건이 모두 실패해야 합니다. 느린 호출은 2건(67%)이면 다시 열립니다.
@@ -254,9 +254,9 @@ timeout이 발생했을 때, 실제 결과는 세 가지 중 하나입니다.
 
 ```mermaid
 flowchart LR
-    T["⏳ timeout 발생"] --> A["PG가 요청을\n받기 전에 끊김"]
-    T --> B["PG가 받았지만\n아직 처리 중"]
-    T --> C["PG가 처리 완료했지만\n응답만 못 보냄"]
+    T["⏳ timeout 발생"] --> A["PG가 요청을<br/>받기 전에 끊김"]
+    T --> B["PG가 받았지만<br/>아직 처리 중"]
+    T --> C["PG가 처리 완료했지만<br/>응답만 못 보냄"]
 
     A --> R1["✅ 결제 안 됨"]
     B --> R2["⚠️ 결제 될 수도 있음"]
@@ -287,15 +287,15 @@ PG에서 뒤늦게 콜백이 와도 Payment가 이미 FAILED(최종 상태)이�
 flowchart TD
     A["PG 호출 실패/timeout"] --> B{PG가 결과를 줬는가?}
 
-    B -->|"CB OPEN / 로컬 검증 실패\nPG에 안 보냄이 확실"| C["Payment → PENDING 유지\n복구 스케줄러에 위임"]
+    B -->|"CB OPEN / 로컬 검증 실패<br/>PG에 안 보냄이 확실"| C["Payment → PENDING 유지<br/>복구 스케줄러에 위임"]
 
-    B -->|"timeout / 네트워크 예외\n보냈을 수도 있지만 결과 모름"| C
+    B -->|"timeout / 네트워크 예외<br/>보냈을 수도 있지만 결과 모름"| C
 
-    C --> E["🕐 복구 스케줄러가\norderId로 PG 조회"]
+    C --> E["🕐 복구 스케줄러가<br/>orderId로 PG 조회"]
 
     E --> F{"PG에 거래 있나?"}
-    F -->|"있음"| G["✅ txKey 받아서\n결과 반영"]
-    F -->|"없음"| H["FAILED 전이\n사용자 재시도 가능"]
+    F -->|"있음"| G["✅ txKey 받아서<br/>결과 반영"]
+    F -->|"없음"| H["FAILED 전이<br/>사용자 재시도 가능"]
 
     style A fill:#1a1a2e,color:#e0e0e0
     style B fill:#0f3460,color:#e0e0e0
@@ -391,10 +391,10 @@ PG는 비동기로 결제를 처리한 뒤 콜백으로 결과를 보내주는�
 
 ```mermaid
 flowchart TD
-    PG["🏦 PG가 결과 확정"] --> CB["📨 콜백 전송\n수초 내"]
+    PG["🏦 PG가 결과 확정"] --> CB["📨 콜백 전송<br/>수초 내"]
     PG -.->|"콜백 유실 시"| MISS["❓ 결과를 모르는 상태"]
 
-    MISS --> SCH["🕐 복구 스케줄러 1분 주기\nPENDING/REQUESTED + 5분 경과 건"]
+    MISS --> SCH["🕐 복구 스케줄러 1분 주기<br/>PENDING/REQUESTED + 5분 경과 건"]
     SCH --> QUERY["🔎 PG에 직접 상태 조회"]
 
     CB --> LOCK["🔒 SELECT FOR UPDATE"]

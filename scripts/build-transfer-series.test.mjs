@@ -69,7 +69,7 @@ test('빌더가 등록된 시리즈 경로를 모두 만들고 기존 출력 경
   assert.equal(result.status, 0, result.stderr);
 
   const hub = await page(paths, '/backend/transfer-performance/');
-  assert.deepEqual([...hub.querySelectorAll('.chapter-list a')].map(a => a.getAttribute('href')), slugs);
+  assert.deepEqual([...hub.querySelectorAll('.series-chapters a')].map(a => a.getAttribute('href')), slugs);
   for (const slug of slugs) assert.equal((await page(paths, slug)).querySelectorAll('h1').length, 1);
   assert.equal(await readFile(path.join(paths.outputDir, 'existing/keep.txt'), 'utf8'), '기존 배포 파일');
   assert.deepEqual((await readdir(path.join(paths.outputDir, 'backend/transfer-performance'))).sort(), [

@@ -93,7 +93,8 @@ module.exports = {
           {
             resolve: `gatsby-remark-images`,
             options: {
-              maxWidth: 760,
+              // 글 칼럼의 그림 폭(1000px)과 같다. 원본이 더 작으면 원본 폭에서 멈춘다.
+              maxWidth: 1000,
               loading: "lazy",
               wrapperStyle: "margin-bottom: 1rem;",
               quality: 100,

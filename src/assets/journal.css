@@ -139,3 +139,26 @@
   /* 글 칼럼 1000px과 오른쪽 목차 232px이 들어가는 폭 */
   .journal-bar, .journal-main.wide, .journal-footer, .journal-main.article { width: min(1240px, calc(100% - 80px)); }
 }
+
+/* 시리즈 목차 페이지: Gatsby(SeriesDetail)와 송금 시리즈 정적 리더가 같은 마크업과 이 규칙을 쓴다.
+   칼럼은 글 화면의 본문 칼럼과 같다. 목차는 읽어 내려가는 목록이라 머리말, 미리보기 그림, 목록 모두
+   본문 문단과 같은 810px에서 끊는다. */
+.series-page-column { min-width: 0; margin: clamp(18px, 4vw, 46px) 0 64px; word-break: keep-all; overflow-wrap: anywhere; }
+.series-page-column > * { max-width: 810px; }
+@media (min-width: 1200px) { .series-page-column { width: min(calc(100% - 240px), 1000px); } }
+.series-page-header { padding-bottom: 23px; border-bottom: 1px solid var(--line); }
+.series-page-header > a { color: var(--accent); font-size: 14px; font-weight: 650; line-height: 1.5; text-underline-offset: 3px; }
+.series-page-header h1 { margin: 12px 0 14px; color: var(--ink); font: 700 clamp(30px, 4vw, 46px)/1.37 "AppleMyungjo", "Nanum Myeongjo", "Noto Serif CJK KR", "Batang", serif; letter-spacing: -.038em; text-wrap: balance; }
+.series-page-header p { margin: 0; color: var(--body); font-size: 17px; line-height: 1.75; }
+.series-page-header .series-count { margin-top: 15px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.series-chapters { margin: 0; padding: 0; list-style: none; }
+.series-chapters li { border-bottom: 1px solid var(--line); }
+.series-chapters a { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 16px; padding: 21px 0; color: var(--ink); text-decoration: none; }
+.series-chapters .series-chapter-number { padding-top: 4px; color: var(--accent); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.series-chapters h2 { margin: 0; color: var(--ink); font-size: clamp(18px, 2.1vw, 23px); font-weight: 680; line-height: 1.45; letter-spacing: -.035em; }
+.series-chapters a:hover h2 { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.series-chapters p { margin: 6px 0 0; color: var(--body); font-size: 15px; line-height: 1.7; }
+.series-chapters time { display: block; margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .series-chapters a { grid-template-columns: 1.6rem minmax(0, 1fr); gap: 8px; padding: 20px 0; }
+}
