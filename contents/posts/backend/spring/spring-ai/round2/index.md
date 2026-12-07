@@ -87,16 +87,7 @@ public record CancelOrderResult(String orderId, Outcome outcome, String message)
 
 이름도 신경 썼다. `STATUS_1`이 아니라 `ALREADY_CANCELED`처럼 그대로 읽으면 뜻이 되는 이름이어야 모델이 값을 문장으로 옮기기만 하면 된다. `UNKNOWN`과 `FAILED`는 일부러 뺐다. "실패"라는 단어가 섞이는 순간 모델이 "취소 실패"로 잘못 옮길 위험이 생기기 때문이다.
 
-```mermaid
-flowchart TD
-    A["cancelOrder(orderId, reason)"] --> B{"주문이 존재하나"}
-    B -- 아니오 --> C["NOT_FOUND"]
-    B -- 예 --> D{"이미 CANCELED 인가"}
-    D -- 예 --> E["ALREADY_CANCELED : 첫 취소 사유 그대로"]
-    D -- 아니오 --> F{"CREATED / ACCEPTED 인가"}
-    F -- 아니오 --> G["NOT_CANCELABLE : 상담원 안내"]
-    F -- 예 --> H["CANCELED : 상태 변경은 여기서만"]
-```
+![cancelOrder는 세 번 묻고, 상태를 CANCELED로 바꾸는 길은 마지막 하나뿐이다.](./01-cancel-branches.svg)
 
 그렇다면 이 분기들이 정말 각자 일을 하고 있을까? 확인하는 가장 확실한 방법은 하나씩 지워보는 것이다.
 
