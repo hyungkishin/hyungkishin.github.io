@@ -189,13 +189,7 @@ public Flux<String> chatStream(@Valid @RequestBody ChatRequest req) {
 
 `Flux<String>`을 반환한다고 해서 WebFlux로 갈아타는 것은 아니다. Spring MVC 위에서 `ReactiveTypeHandler`가 서블릿 3.0 async로 처리해준다. 대신 `produces = text/event-stream`을 명시해야 한다. 빼먹으면 Jackson이 Flux를 기다렸다가 배열 하나로 통째 직렬화해버려서, 스트리밍을 붙이고도 스트리밍이 아니게 된다.
 
-```mermaid
-flowchart TD
-    A["클라이언트 curl -N"] --> B["Spring MVC 컨트롤러"]
-    B --> C["Flux 반환 : stream().content()"]
-    C --> D["ReactiveTypeHandler : 서블릿 3.0 async"]
-    D --> E["SSE data: 청크 186개 / 4.58초"]
-```
+![curl -N 요청은 Spring MVC 컨트롤러가 반환한 Flux를 지나 SSE 청크로 흘러나온다.](./01-sse-flow.svg)
 
 `curl -N`으로 두드리니 4.58초 동안 186개의 청크가 흘러나왔다. 여기까지는 성공이다. 문제는 내용물이었다. 트리아지용 시스템 프롬프트를 그대로 물려놓은 탓에, 흘러나오는 것이 JSON이었다.
 
