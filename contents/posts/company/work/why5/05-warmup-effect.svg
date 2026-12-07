@@ -1,62 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="920" height="460" fill="#ffffff"/>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .wu-s0 { animation: wu-s0 12.80s ease-in-out infinite both; }
+      @keyframes wu-s0 { 0% { opacity: 0.14; } 3.52% { opacity: 1; } 96.09% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wu-s1 { animation: wu-s1 12.80s ease-in-out infinite both; }
+      @keyframes wu-s1 { 0% { opacity: 0.14; } 9.37% { opacity: 0.14; } 12.89% { opacity: 0.9; } 96.09% { opacity: 0.9; } 100% { opacity: 0.14; } }
+      .wu-s2 { animation: wu-s2 12.80s ease-in-out infinite both; }
+      @keyframes wu-s2 { 0% { opacity: 0.14; } 18.75% { opacity: 0.14; } 22.27% { opacity: 1; } 96.09% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wu-s3 { animation: wu-s3 12.80s ease-in-out infinite both; }
+      @keyframes wu-s3 { 0% { opacity: 0.14; } 28.12% { opacity: 0.14; } 31.64% { opacity: 1; } 96.09% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wu-s4 { animation: wu-s4 12.80s ease-in-out infinite both; }
+      @keyframes wu-s4 { 0% { opacity: 0.14; } 37.5% { opacity: 0.14; } 41.02% { opacity: 0.8; } 96.09% { opacity: 0.8; } 100% { opacity: 0.14; } }
+      .wu-s5 { animation: wu-s5 12.80s ease-in-out infinite both; }
+      @keyframes wu-s5 { 0% { opacity: 0.14; } 46.88% { opacity: 0.14; } 50.39% { opacity: 1; } 96.09% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wu-s6 { animation: wu-s6 12.80s ease-in-out infinite both; }
+      @keyframes wu-s6 { 0% { opacity: 0.14; } 56.25% { opacity: 0.14; } 59.77% { opacity: 1; } 96.09% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wu-s7 { animation: wu-s7 12.80s ease-in-out infinite both; }
+      @keyframes wu-s7 { 0% { opacity: 0.14; } 65.62% { opacity: 0.14; } 69.14% { opacity: 1; } 96.09% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wu-w0 { transform-box: fill-box; transform-origin: left center; animation: wu-s1 12.80s ease-in-out infinite both, wu-w0 12.80s linear infinite both; }
+      @keyframes wu-w0 { 0%, 9.37% { transform: scaleX(0.02); } 17.34% { transform: scaleX(1); } 96.09% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .wu-w1 { transform-box: fill-box; transform-origin: left center; animation: wu-s4 12.80s ease-in-out infinite both, wu-w1 12.80s linear infinite both; }
+      @keyframes wu-w1 { 0%, 37.5% { transform: scaleX(0.02); } 45.47% { transform: scaleX(1); } 96.09% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+    }
+  </style>
+<rect width="920" height="460" fill="#ffffff"/>
 
   <text x="460" y="36" fill="#1f2937" font-size="18" font-weight="600" text-anchor="middle">Warmup의 효과: cold cost를 startup으로 옮긴다</text>
   <text x="460" y="58" fill="#64748b" font-size="12" text-anchor="middle">앱이 뜬 뒤 HeadBucket을 먼저 호출하고 첫 업로드의 시간을 비교했다</text>
 
   <!-- Without warmup -->
   <g transform="translate(40, 100)">
-    <rect x="0" y="0" width="400" height="160" rx="10" fill="#f1f5f9" stroke="#ef4444" stroke-width="2"/>
-    <text x="200" y="28" fill="#ef4444" font-size="13" font-weight="600" text-anchor="middle">Warmup 없음</text>
+    <rect x="0" y="0" width="400" height="160" rx="10" fill="#f1f5f9" stroke="#ef4444" stroke-width="2" class="wu-s0"/>
+    <text x="200" y="28" fill="#ef4444" font-size="13" font-weight="600" text-anchor="middle" class="wu-s0">Warmup 없음</text>
 
     <!-- Timeline -->
     <g transform="translate(20, 50)">
-      <line x1="0" y1="40" x2="360" y2="40" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="0" y1="40" x2="360" y2="40" stroke="#9ca3af" stroke-width="2" class="wu-s0"/>
 
       <!-- Startup point -->
-      <circle cx="40" cy="40" r="6" fill="#10b981"/>
-      <text x="40" y="22" fill="#10b981" font-size="11" text-anchor="middle">앱 ready</text>
+      <circle cx="40" cy="40" r="6" fill="#10b981" class="wu-s0"/>
+      <text x="40" y="22" fill="#10b981" font-size="11" text-anchor="middle" class="wu-s0">앱 ready</text>
 
       <!-- 1st user call (cold) -->
-      <rect x="120" y="14" width="140" height="52" rx="4" fill="#ef4444" opacity="0.9"/>
-      <text x="190" y="46" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">1st 5,001ms</text>
-      <text x="190" y="86" fill="#ef4444" font-size="11" text-anchor="middle">5초 제한에서 timeout</text>
+      <rect x="120" y="14" width="140" height="52" rx="4" fill="#ef4444" opacity="0.9" class="wu-s1 wu-w0"/>
+      <text x="190" y="46" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" class="wu-s1">1st 5,001ms</text>
+      <text x="190" y="86" fill="#ef4444" font-size="11" text-anchor="middle" class="wu-s1">5초 제한에서 timeout</text>
 
       <!-- 2nd call -->
-      <rect x="280" y="32" width="40" height="16" rx="3" fill="#10b981"/>
-      <text x="300" y="86" fill="#10b981" font-size="11" text-anchor="middle">2nd 887ms</text>
+      <rect x="280" y="32" width="40" height="16" rx="3" fill="#10b981" class="wu-s2"/>
+      <text x="300" y="86" fill="#10b981" font-size="11" text-anchor="middle" class="wu-s2">2nd 887ms</text>
     </g>
   </g>
 
   <!-- With warmup -->
   <g transform="translate(480, 100)">
-    <rect x="0" y="0" width="400" height="160" rx="10" fill="#f1f5f9" stroke="#10b981" stroke-width="2"/>
-    <text x="200" y="28" fill="#10b981" font-size="13" font-weight="600" text-anchor="middle">Warmup 적용</text>
+    <rect x="0" y="0" width="400" height="160" rx="10" fill="#f1f5f9" stroke="#10b981" stroke-width="2" class="wu-s3"/>
+    <text x="200" y="28" fill="#10b981" font-size="13" font-weight="600" text-anchor="middle" class="wu-s3">Warmup 적용</text>
 
     <g transform="translate(20, 50)">
-      <line x1="0" y1="40" x2="360" y2="40" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="0" y1="40" x2="360" y2="40" stroke="#9ca3af" stroke-width="2" class="wu-s3"/>
 
       <!-- Startup -->
-      <circle cx="40" cy="40" r="6" fill="#10b981"/>
-      <text x="40" y="22" fill="#10b981" font-size="11" text-anchor="middle">앱 ready</text>
+      <circle cx="40" cy="40" r="6" fill="#10b981" class="wu-s3"/>
+      <text x="40" y="22" fill="#10b981" font-size="11" text-anchor="middle" class="wu-s3">앱 ready</text>
 
       <!-- Warmup runs in background -->
-      <rect x="50" y="14" width="100" height="52" rx="4" fill="#a78bfa" opacity="0.8"/>
-      <text x="100" y="46" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">HeadBucket</text>
-      <text x="100" y="86" fill="#a78bfa" font-size="11" text-anchor="middle">백그라운드</text>
+      <rect x="50" y="14" width="100" height="52" rx="4" fill="#a78bfa" opacity="0.8" class="wu-s4 wu-w1"/>
+      <text x="100" y="46" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" class="wu-s4">HeadBucket</text>
+      <text x="100" y="86" fill="#a78bfa" font-size="11" text-anchor="middle" class="wu-s4">백그라운드</text>
 
       <!-- 1st user call: warm -->
-      <rect x="200" y="32" width="50" height="16" rx="3" fill="#10b981"/>
-      <text x="225" y="86" fill="#10b981" font-size="11" text-anchor="middle">1st 320ms</text>
+      <rect x="200" y="32" width="50" height="16" rx="3" fill="#10b981" class="wu-s5"/>
+      <text x="225" y="86" fill="#10b981" font-size="11" text-anchor="middle" class="wu-s5">1st 320ms</text>
 
       <!-- 2nd call -->
-      <rect x="280" y="32" width="40" height="16" rx="3" fill="#10b981"/>
-      <text x="300" y="86" fill="#10b981" font-size="11" text-anchor="middle">2nd 290ms</text>
+      <rect x="280" y="32" width="40" height="16" rx="3" fill="#10b981" class="wu-s6"/>
+      <text x="300" y="86" fill="#10b981" font-size="11" text-anchor="middle" class="wu-s6">2nd 290ms</text>
     </g>
   </g>
 
   <!-- Bottom: result table -->
-  <g transform="translate(60, 300)">
+  <g transform="translate(60, 300)" class="wu-s7">
     <rect x="0" y="0" width="800" height="130" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
 
     <text x="20" y="28" fill="#1f2937" font-size="12" font-weight="600">Warmup 코드 위치</text>
