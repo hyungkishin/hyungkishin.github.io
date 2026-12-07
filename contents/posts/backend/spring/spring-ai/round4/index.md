@@ -115,13 +115,7 @@ public QuestionAnswerAdvisor questionAnswerAdvisor(VectorStore vectorStore) {
 
 같은 정책 문단도 Advisor가 어떤 순서로 처리하느냐에 따라 저장되는 곳이 달라졌다. 기존 체인에서는 대화 이력을 다루는 memory(10)가 정책 문단을 붙이는 rag(20)보다 앞에 있었다.
 
-```mermaid
-flowchart TD
-    A["사용자 : 아까 그 주문 환불 돼요?"] --> B["Memory: 이전 대화와 현재 질문을 순서대로 추가"]
-    B --> C["RAG: 현재 질문으로 정책 검색"]
-    C --> D["모델 호출 : Context 는 이번 호출에만"]
-    D --> E["Memory 에는 원래 발화와 답변만 저장"]
-```
+![Memory가 이전 대화를 붙인 뒤 RAG가 현재 질문으로 검색하고, 저장되는 것은 원래 발화와 답변뿐이다.](./01-advisor-order.svg)
 
 Spring AI 1.0.0에서 Memory Advisor는 이전 메시지를 현재 질문 앞에 추가한다. RAG Advisor는 그중 마지막 사용자 메시지로 검색한다. 이때 검색어는 “아까 그 주문 환불 돼요?”다. 이전 대화의 주문번호까지 검색어에 넣으려면 질의를 따로 재작성해야 한다. [대화 메시지를 추가하는 코드](https://github.com/spring-projects/spring-ai/blob/v1.0.0/spring-ai-client-chat/src/main/java/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.java#L73-L90), [검색어를 정하는 코드](https://github.com/spring-projects/spring-ai/blob/v1.0.0/advisors/spring-ai-advisors-vector-store/src/main/java/org/springframework/ai/chat/client/advisor/vectorstore/QuestionAnswerAdvisor.java#L103-L125)
 
