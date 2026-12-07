@@ -1,54 +1,89 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="CI 체크는 전부 초록인데 막으려던 여섯 가지가 그 아래로 빠져나가는 그림">
-  <rect width="720" height="340" fill="#ffffff"/>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .gbp-s0 { animation: gbp-s0 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s0 { 0% { opacity: 0.14; } 3.88% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s1 { animation: gbp-s1 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s1 { 0% { opacity: 0.14; } 5.17% { opacity: 0.14; } 9.05% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s2 { animation: gbp-s2 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s2 { 0% { opacity: 0.14; } 10.34% { opacity: 0.14; } 14.22% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s3 { animation: gbp-s3 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s3 { 0% { opacity: 0.14; } 15.52% { opacity: 0.14; } 19.4% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s4 { animation: gbp-s4 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s4 { 0% { opacity: 0.14; } 20.69% { opacity: 0.14; } 24.57% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s5 { animation: gbp-s5 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s5 { 0% { opacity: 0.14; } 25.86% { opacity: 0.14; } 29.74% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s6 { animation: gbp-s6 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s6 { 0% { opacity: 0.14; } 31.03% { opacity: 0.14; } 34.91% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s7 { animation: gbp-s7 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s7 { 0% { opacity: 0.14; } 36.21% { opacity: 0.14; } 40.09% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s8 { animation: gbp-s8 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s8 { 0% { opacity: 0.14; } 41.38% { opacity: 0.14; } 45.26% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s9 { animation: gbp-s9 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s9 { 0% { opacity: 0.14; } 46.55% { opacity: 0.14; } 50.43% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s10 { animation: gbp-s10 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s10 { 0% { opacity: 0.14; } 51.72% { opacity: 0.14; } 55.6% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s11 { animation: gbp-s11 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s11 { 0% { opacity: 0.14; } 56.9% { opacity: 0.14; } 60.78% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s12 { animation: gbp-s12 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s12 { 0% { opacity: 0.14; } 62.07% { opacity: 0.14; } 65.95% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-s13 { animation: gbp-s13 11.60s ease-in-out infinite both; }
+      @keyframes gbp-s13 { 0% { opacity: 0.14; } 67.24% { opacity: 0.14; } 71.12% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .gbp-t0 { offset-path: path('M352 175 H404'); offset-rotate: 0deg; animation: gbp-t0 11.60s ease-in-out infinite both; }
+      @keyframes gbp-t0 { 0%, 31.03% { opacity: 0; offset-distance: 0%; } 31.53% { opacity: 1; offset-distance: 0%; } 34.91% { opacity: 1; offset-distance: 100%; } 36.91%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<rect width="720" height="340" fill="#ffffff"/>
   <rect x="1" y="1" width="718" height="338" fill="none" stroke="#e3e8ee" stroke-width="2" rx="10"/>
 
   <text x="36" y="46" font-family="Pretendard, system-ui, sans-serif" font-size="13" fill="#8a94a6" letter-spacing="1.6">CI CHECKS</text>
 
   <g font-family="Pretendard, system-ui, sans-serif">
-    <rect x="36" y="62" width="300" height="34" rx="6" fill="#edf9f2"/>
-    <circle cx="56" cy="79" r="6" fill="#1f9d63"/>
-    <text x="74" y="84" font-size="14" fill="#2c3542">lint</text>
-    <text x="316" y="84" font-size="13" fill="#1f9d63" text-anchor="end">passed</text>
+    <rect x="36" y="62" width="300" height="34" rx="6" fill="#edf9f2" class="gbp-s0"/>
+    <circle cx="56" cy="79" r="6" fill="#1f9d63" class="gbp-s0"/>
+    <text x="74" y="84" font-size="14" fill="#2c3542" class="gbp-s0">lint</text>
+    <text x="316" y="84" font-size="13" fill="#1f9d63" text-anchor="end" class="gbp-s0">passed</text>
 
-    <rect x="36" y="102" width="300" height="34" rx="6" fill="#edf9f2"/>
-    <circle cx="56" cy="119" r="6" fill="#1f9d63"/>
-    <text x="74" y="124" font-size="14" fill="#2c3542">typecheck</text>
-    <text x="316" y="124" font-size="13" fill="#1f9d63" text-anchor="end">passed</text>
+    <rect x="36" y="102" width="300" height="34" rx="6" fill="#edf9f2" class="gbp-s1"/>
+    <circle cx="56" cy="119" r="6" fill="#1f9d63" class="gbp-s1"/>
+    <text x="74" y="124" font-size="14" fill="#2c3542" class="gbp-s1">typecheck</text>
+    <text x="316" y="124" font-size="13" fill="#1f9d63" text-anchor="end" class="gbp-s1">passed</text>
 
-    <rect x="36" y="142" width="300" height="34" rx="6" fill="#edf9f2"/>
-    <circle cx="56" cy="159" r="6" fill="#1f9d63"/>
-    <text x="74" y="164" font-size="14" fill="#2c3542">test 375</text>
-    <text x="316" y="164" font-size="13" fill="#1f9d63" text-anchor="end">passed</text>
+    <rect x="36" y="142" width="300" height="34" rx="6" fill="#edf9f2" class="gbp-s2"/>
+    <circle cx="56" cy="159" r="6" fill="#1f9d63" class="gbp-s2"/>
+    <text x="74" y="164" font-size="14" fill="#2c3542" class="gbp-s2">test 375</text>
+    <text x="316" y="164" font-size="13" fill="#1f9d63" text-anchor="end" class="gbp-s2">passed</text>
 
-    <rect x="36" y="182" width="300" height="34" rx="6" fill="#edf9f2"/>
-    <circle cx="56" cy="199" r="6" fill="#1f9d63"/>
-    <text x="74" y="204" font-size="14" fill="#2c3542">build</text>
-    <text x="316" y="204" font-size="13" fill="#1f9d63" text-anchor="end">passed</text>
+    <rect x="36" y="182" width="300" height="34" rx="6" fill="#edf9f2" class="gbp-s3"/>
+    <circle cx="56" cy="199" r="6" fill="#1f9d63" class="gbp-s3"/>
+    <text x="74" y="204" font-size="14" fill="#2c3542" class="gbp-s3">build</text>
+    <text x="316" y="204" font-size="13" fill="#1f9d63" text-anchor="end" class="gbp-s3">passed</text>
 
-    <rect x="36" y="222" width="300" height="34" rx="6" fill="#edf9f2"/>
-    <circle cx="56" cy="239" r="6" fill="#1f9d63"/>
-    <text x="74" y="244" font-size="14" fill="#2c3542">bundle budget</text>
-    <text x="316" y="244" font-size="13" fill="#1f9d63" text-anchor="end">passed</text>
+    <rect x="36" y="222" width="300" height="34" rx="6" fill="#edf9f2" class="gbp-s4"/>
+    <circle cx="56" cy="239" r="6" fill="#1f9d63" class="gbp-s4"/>
+    <text x="74" y="244" font-size="14" fill="#2c3542" class="gbp-s4">bundle budget</text>
+    <text x="316" y="244" font-size="13" fill="#1f9d63" text-anchor="end" class="gbp-s4">passed</text>
 
-    <rect x="36" y="262" width="300" height="34" rx="6" fill="#edf9f2"/>
-    <circle cx="56" cy="279" r="6" fill="#1f9d63"/>
-    <text x="74" y="284" font-size="14" fill="#2c3542">E2E</text>
-    <text x="316" y="284" font-size="13" fill="#1f9d63" text-anchor="end">skipped</text>
+    <rect x="36" y="262" width="300" height="34" rx="6" fill="#edf9f2" class="gbp-s5"/>
+    <circle cx="56" cy="279" r="6" fill="#1f9d63" class="gbp-s5"/>
+    <text x="74" y="284" font-size="14" fill="#2c3542" class="gbp-s5">E2E</text>
+    <text x="316" y="284" font-size="13" fill="#1f9d63" text-anchor="end" class="gbp-s5">skipped</text>
   </g>
 
-  <path d="M352 175 L404 175" stroke="#c2ccd8" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M352 175 L404 175" stroke="#c2ccd8" stroke-width="2" stroke-dasharray="6 5" class="gbp-s6"/>
 
   <g font-family="Pretendard, system-ui, sans-serif">
-    <rect x="410" y="52" width="278" height="254" rx="8" fill="#fdf1ef" stroke="#d9695c" stroke-width="2"/>
-    <text x="430" y="82" font-size="13" fill="#b3483c" letter-spacing="1.2">그 아래로 빠져나간 것</text>
+    <rect x="410" y="52" width="278" height="254" rx="8" fill="#fdf1ef" stroke="#d9695c" stroke-width="2" class="gbp-s6"/>
+    <text x="430" y="82" font-size="13" fill="#b3483c" letter-spacing="1.2" class="gbp-s6">그 아래로 빠져나간 것</text>
 
-    <text x="430" y="114" font-size="13.5" fill="#3a2c2a">E2E 경로 필터가 런타임 파일을 생략</text>
-    <text x="430" y="144" font-size="13.5" fill="#3a2c2a">예산이 표에 없는 라우트를 통과</text>
-    <text x="430" y="174" font-size="13.5" fill="#3a2c2a">Dockerfile 기본값이 환경 검사를 무력화</text>
-    <text x="430" y="204" font-size="13.5" fill="#3a2c2a">배포 smoke가 secret과 함께 남의 코드 실행</text>
-    <text x="430" y="234" font-size="13.5" fill="#3a2c2a">승격한 룰의 자가검증이 문서 표뿐</text>
-    <text x="430" y="264" font-size="13.5" fill="#3a2c2a">커밋에 AI 서명 5건</text>
+    <text x="430" y="114" font-size="13.5" fill="#3a2c2a" class="gbp-s7">E2E 경로 필터가 런타임 파일을 생략</text>
+    <text x="430" y="144" font-size="13.5" fill="#3a2c2a" class="gbp-s8">예산이 표에 없는 라우트를 통과</text>
+    <text x="430" y="174" font-size="13.5" fill="#3a2c2a" class="gbp-s9">Dockerfile 기본값이 환경 검사를 무력화</text>
+    <text x="430" y="204" font-size="13.5" fill="#3a2c2a" class="gbp-s10">배포 smoke가 secret과 함께 남의 코드 실행</text>
+    <text x="430" y="234" font-size="13.5" fill="#3a2c2a" class="gbp-s11">승격한 룰의 자가검증이 문서 표뿐</text>
+    <text x="430" y="264" font-size="13.5" fill="#3a2c2a" class="gbp-s12">커밋에 AI 서명 5건</text>
 
-    <text x="430" y="294" font-size="12" fill="#b3483c">여섯 개 전부, 저 초록불 상태에서.</text>
+    <text x="430" y="294" font-size="12" fill="#b3483c" class="gbp-s13">여섯 개 전부, 저 초록불 상태에서.</text>
   </g>
+  <circle class="gbp-t0" r="5" cx="0" cy="0" fill="#d9695c" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
