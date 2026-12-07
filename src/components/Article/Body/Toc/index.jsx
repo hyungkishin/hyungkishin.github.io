@@ -26,12 +26,14 @@ const Contents = styled.nav`
   a:hover, a:focus-visible { color: ${props => props.theme.colors.accent}; text-decoration: underline; }
   li[data-depth="3"] { padding-left: 12px; }
 
+  /* 자리와 sticky는 Body의 오른쪽 레일이 정한다. 아래에 광고가 붙으면 목차가 줄고 안에서 스크롤한다. */
   @media (min-width: 1200px) {
-    position: absolute;
-    inset: 0 auto 0 calc(100% + 38px);
-    width: 194px;
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
     margin: 0;
-    details { position: sticky; top: 90px; overflow: auto; max-height: calc(100vh - 112px); }
+    details { overflow: auto; min-height: 0; }
   }
 `
 

@@ -9,6 +9,13 @@ import "../../../series-reader/diagram.css"
 import StyledMarkdown from "./StyledMarkdown"
 import PrismTheme from "./PrismTheme"
 import GoogleAdvertise from "components/GoogleAdsense"
+import RailAd from "components/GoogleAdsense/RailAd"
+import {
+  AD_CLIENT,
+  ARTICLE_BOTTOM_SLOT,
+  LEFT_RAIL_MIN_WIDTH,
+  RAIL_AD_GAP,
+} from "components/GoogleAdsense/adConfig.mjs"
 import TextToSpeech from "./TextToSpeech"
 
 const Wrapper = styled.div`
@@ -26,6 +33,55 @@ const Wrapper = styled.div`
 
 const PostBottomAdWrapper = styled.div`
   margin-top: 40px;
+
+  &:has(ins[data-ad-status="unfilled"]) {
+    display: none;
+  }
+`
+
+/* 1200px부터 본문 칼럼 오른쪽 194px 칼럼에 목차와 그 아래 광고를 함께 붙인다.
+   그보다 좁으면 목차는 본문 위에 그대로 놓이고 레일 광고는 없다. */
+const RightRail = styled.div`
+  display: contents;
+
+  @media (min-width: 1200px) {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 calc(100% + 38px);
+    width: 194px;
+  }
+`
+
+const RightRailSticky = styled.div`
+  display: contents;
+
+  @media (min-width: 1200px) {
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: ${RAIL_AD_GAP}px;
+    max-height: calc(100vh - 112px);
+  }
+`
+
+/* 왼쪽 여백에 광고와 양쪽 간격이 모두 들어가는 폭에서만 연다. */
+const LeftRail = styled.div`
+  display: none;
+
+  @media (min-width: ${LEFT_RAIL_MIN_WIDTH}px) {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + ${RAIL_AD_GAP}px);
+    width: 160px;
+  }
+`
+
+const LeftRailSticky = styled.div`
+  position: sticky;
+  top: 90px;
 `
 
 const Body = ({ html, slug, plainImages }) => {
@@ -159,7 +215,18 @@ const Body = ({ html, slug, plainImages }) => {
 
   return (
     <Wrapper>
-      <Toc items={toc} />
+      <RightRail>
+        <RightRailSticky>
+          <Toc items={toc} />
+          <RailAd key={slug} placement="right" />
+        </RightRailSticky>
+      </RightRail>
+
+      <LeftRail>
+        <LeftRailSticky>
+          <RailAd key={slug} placement="left" />
+        </LeftRailSticky>
+      </LeftRail>
 
       <PrismTheme />
 
@@ -175,8 +242,9 @@ const Body = ({ html, slug, plainImages }) => {
 
       <PostBottomAdWrapper>
         <GoogleAdvertise
-          client="ca-pub-2692445439426078"
-          slot="2295339271"
+          key={slug}
+          client={AD_CLIENT}
+          slot={ARTICLE_BOTTOM_SLOT}
           format="auto"
           responsive="true"
         />
