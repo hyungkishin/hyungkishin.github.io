@@ -1,5 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">
-  <defs>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .lm-s0 { animation: lm-s0 10.20s ease-in-out infinite both; }
+      @keyframes lm-s0 { 0% { opacity: 0.14; } 4.41% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-s1 { animation: lm-s1 10.20s ease-in-out infinite both; }
+      @keyframes lm-s1 { 0% { opacity: 0.14; } 9.8% { opacity: 0.14; } 14.22% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-s2 { animation: lm-s2 10.20s ease-in-out infinite both; }
+      @keyframes lm-s2 { 0% { opacity: 0.14; } 19.61% { opacity: 0.14; } 24.02% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-s3 { animation: lm-s3 10.20s ease-in-out infinite both; }
+      @keyframes lm-s3 { 0% { opacity: 0.14; } 29.41% { opacity: 0.14; } 33.82% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-s4 { animation: lm-s4 10.20s ease-in-out infinite both; }
+      @keyframes lm-s4 { 0% { opacity: 0.14; } 39.22% { opacity: 0.14; } 43.63% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-s5 { animation: lm-s5 10.20s ease-in-out infinite both; }
+      @keyframes lm-s5 { 0% { opacity: 0.14; } 49.02% { opacity: 0.14; } 53.43% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-s6 { animation: lm-s6 10.20s ease-in-out infinite both; }
+      @keyframes lm-s6 { 0% { opacity: 0.14; } 58.82% { opacity: 0.14; } 63.24% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .lm-t0 { offset-path: path('M806 112 V516'); offset-rotate: 0deg; animation: lm-t0 10.20s ease-in-out infinite both; }
+      @keyframes lm-t0 { 0%, 0% { opacity: 0; offset-distance: 0%; } 0.5% { opacity: 1; offset-distance: 0%; } 57.35% { opacity: 1; offset-distance: 100%; } 59.35%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<defs>
     <linearGradient id="bgLayer" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="1" stop-color="#f1f5f9"/>
@@ -20,7 +40,7 @@
   <text x="806" y="546" font-size="12" fill="#64748b" text-anchor="middle">아래로만</text>
 
   <!-- app -->
-  <g>
+  <g class="lm-s0">
     <rect x="44" y="100" width="720" height="58" rx="12" fill="#0f172a" fill-opacity="0.04" stroke="#0f172a" stroke-opacity="0.12"/>
     <text x="66" y="134" font-size="14" font-weight="700" fill="#334155" font-family="monospace">app</text>
     <text x="150" y="126" font-size="12.5" fill="#475569">layout, page, products/page, error, providers</text>
@@ -28,7 +48,7 @@
   </g>
 
   <!-- _pages -->
-  <g>
+  <g class="lm-s1">
     <rect x="44" y="172" width="720" height="58" rx="12" fill="#7c3aed" fill-opacity="0.07" stroke="#7c3aed" stroke-opacity="0.35"/>
     <text x="66" y="206" font-size="14" font-weight="700" fill="#6d28d9" font-family="monospace">_pages</text>
     <rect x="170" y="186" width="132" height="30" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.3"/>
@@ -43,7 +63,7 @@
   </g>
 
   <!-- widgets -->
-  <g>
+  <g class="lm-s2">
     <rect x="44" y="244" width="720" height="58" rx="12" fill="#7c3aed" fill-opacity="0.07" stroke="#7c3aed" stroke-opacity="0.35"/>
     <text x="66" y="278" font-size="14" font-weight="700" fill="#6d28d9" font-family="monospace">widgets</text>
     <rect x="170" y="258" width="132" height="30" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.3"/>
@@ -56,7 +76,7 @@
   </g>
 
   <!-- features: 열지 않은 레이어 -->
-  <g>
+  <g class="lm-s3">
     <rect x="44" y="316" width="720" height="58" rx="12" fill="none" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="7 6"/>
     <text x="66" y="350" font-size="14" font-weight="700" fill="#94a3b8" font-family="monospace">features</text>
     <text x="170" y="343" font-size="12.5" font-weight="600" fill="#64748b">열지 않았다</text>
@@ -64,7 +84,7 @@
   </g>
 
   <!-- entities -->
-  <g>
+  <g class="lm-s4">
     <rect x="44" y="388" width="720" height="58" rx="12" fill="#7c3aed" fill-opacity="0.07" stroke="#7c3aed" stroke-opacity="0.35"/>
     <text x="66" y="422" font-size="14" font-weight="700" fill="#6d28d9" font-family="monospace">entities</text>
     <rect x="170" y="402" width="104" height="30" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.3"/>
@@ -77,14 +97,15 @@
   </g>
 
   <!-- shared -->
-  <g>
+  <g class="lm-s5">
     <rect x="44" y="460" width="720" height="58" rx="12" fill="#7c3aed" fill-opacity="0.07" stroke="#7c3aed" stroke-opacity="0.35"/>
     <text x="66" y="494" font-size="14" font-weight="700" fill="#6d28d9" font-family="monospace">shared</text>
     <text x="170" y="486" font-size="12.5" fill="#334155" font-family="monospace">api/http, lib/formatWon, lib/parsePositiveInteger, ui/select, ui/dialog</text>
     <text x="170" y="506" font-size="11.5" fill="#94a3b8">도메인을 모르는 코드. 가장 먼저 자리를 잡았다</text>
   </g>
 
-  <rect x="44" y="546" width="30" height="21" rx="6" fill="#059669" fill-opacity="0.14"/>
-  <text x="59" y="561" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">API</text>
-  <text x="86" y="561" font-size="12" fill="#64748b">index.ts 로 공개 계약을 명시한 슬라이스. 표시가 없는 다섯은 deep import가 열려 있다</text>
+  <rect x="44" y="546" width="30" height="21" rx="6" fill="#059669" fill-opacity="0.14" class="lm-s6"/>
+  <text x="59" y="561" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle" class="lm-s6">API</text>
+  <text x="86" y="561" font-size="12" fill="#64748b" class="lm-s6">index.ts 로 공개 계약을 명시한 슬라이스. 표시가 없는 다섯은 deep import가 열려 있다</text>
+  <circle class="lm-t0" r="5" cx="0" cy="0" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
