@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 290" role="img" aria-labelledby="a2c-title a2c-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .a2c-s0 { animation: a2c-s0 5.60s ease-in-out infinite both; }
+      @keyframes a2c-s0 { 0% { opacity: 0.14; } 8.04% { opacity: 1; } 91.07% { opacity: 1; } 100% { opacity: 0.14; } }
+      .a2c-s1 { animation: a2c-s1 5.60s ease-in-out infinite both; }
+      @keyframes a2c-s1 { 0% { opacity: 0.14; } 21.43% { opacity: 0.14; } 29.46% { opacity: 1; } 91.07% { opacity: 1; } 100% { opacity: 0.14; } }
+      .a2c-t0 { offset-path: path('M290 72 V206'); offset-rotate: 0deg; animation: a2c-t0 5.60s ease-in-out infinite both; }
+      @keyframes a2c-t0 { 0%, 21.43% { opacity: 0; offset-distance: 0%; } 21.83% { opacity: 1; offset-distance: 0%; } 38.93% { opacity: 1; offset-distance: 100%; } 40.93%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="a2c-title">앱 하나의 실행이 CPU까지 내려가는 화살표</title>
+  <desc id="a2c-desc">앱에서 OS 커널을 지나 CPU 하드웨어까지 화살표 하나가 이어진다.</desc>
+  <defs><marker id="akx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker></defs>
+  <rect width="580" height="290" rx="14" fill="#ffffff"/>
+  <g class="a2c-s1">
+    <path d="M290 72 V206" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#akx)"/>
+  </g>
+  <g class="a2c-s0">
+    <rect x="235" y="28" width="110" height="44" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="290" y="55.2" font-size="15" fill="#1e3a8a" text-anchor="middle">App</text>
+    <rect x="60" y="120" width="460" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><text x="290" y="151.6" font-size="16" fill="#1e293b" text-anchor="middle">OS 커널</text>
+    <rect x="60" y="210" width="460" height="52" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/><text x="320" y="241.6" font-size="16" fill="#9a3412" text-anchor="middle">하드웨어</text><text x="100" y="242.3" font-size="18" fill="#9a3412" text-anchor="start" font-weight="700">CPU</text>
+  </g>
+  <circle class="a2c-t0" r="6" cx="0" cy="0" fill="#dc2626" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

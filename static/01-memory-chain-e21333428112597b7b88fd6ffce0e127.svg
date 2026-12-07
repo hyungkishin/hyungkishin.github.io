@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 392" role="img" aria-labelledby="mem-title mem-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .mem-s0 { animation: mem-s0 7.20s ease-in-out infinite both; }
+      @keyframes mem-s0 { 0% { opacity: 0.14; } 6.25% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .mem-s1 { animation: mem-s1 7.20s ease-in-out infinite both; }
+      @keyframes mem-s1 { 0% { opacity: 0.14; } 13.89% { opacity: 0.14; } 20.14% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .mem-s2 { animation: mem-s2 7.20s ease-in-out infinite both; }
+      @keyframes mem-s2 { 0% { opacity: 0.14; } 27.78% { opacity: 0.14; } 34.03% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .mem-s3 { animation: mem-s3 7.20s ease-in-out infinite both; }
+      @keyframes mem-s3 { 0% { opacity: 0.14; } 41.67% { opacity: 0.14; } 47.92% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .mem-t0 { offset-path: path('M280 66 L280 108'); offset-rotate: 0deg; animation: mem-t0 7.20s ease-in-out infinite both; }
+      @keyframes mem-t0 { 0%, 13.89% { opacity: 0; offset-distance: 0%; } 14.29% { opacity: 1; offset-distance: 0%; } 23.61% { opacity: 1; offset-distance: 100%; } 25.61%, 100% { opacity: 0; offset-distance: 100%; } }
+      .mem-t1 { offset-path: path('M280 154 L280 196'); offset-rotate: 0deg; animation: mem-t1 7.20s ease-in-out infinite both; }
+      @keyframes mem-t1 { 0%, 27.78% { opacity: 0; offset-distance: 0%; } 28.18% { opacity: 1; offset-distance: 0%; } 37.5% { opacity: 1; offset-distance: 100%; } 39.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .mem-t2 { offset-path: path('M280 242 L280 284'); offset-rotate: 0deg; animation: mem-t2 7.20s ease-in-out infinite both; }
+      @keyframes mem-t2 { 0%, 41.67% { opacity: 0; offset-distance: 0%; } 42.07% { opacity: 1; offset-distance: 0%; } 51.39% { opacity: 1; offset-distance: 100%; } 53.39%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="mem-title">대화 메모리 설정이 호출에 들어가는 순서</title>
+  <desc id="mem-desc">ChatMemoryRepository가 어디에 저장할지, MessageWindowChatMemory가 몇 개를 넣을지 정한다. order 10인 MessageChatMemoryAdvisor가 ChatClient 호출에 과거 대화를 삽입한다.</desc>
+  <defs><marker id="mem-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="560" height="392" rx="14" fill="#ffffff"/>
+  <g class="mem-s1">
+    <path d="M280 66 L280 108" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#mem-m0)"/>
+  </g>
+  <g class="mem-s2">
+    <path d="M280 154 L280 196" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#mem-m0)"/>
+  </g>
+  <g class="mem-s3">
+    <path d="M280 242 L280 284" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#mem-m0)"/>
+  </g>
+  <g class="mem-s0">
+    <rect x="115.7" y="22" width="328.6" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="280" y="49.2" font-size="15" fill="#1e293b" text-anchor="middle">ChatMemoryRepository : 어디에 저장하나</text>
+  </g>
+  <g class="mem-s1">
+    <rect x="113.8" y="110" width="332.3" height="44" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="280" y="137.2" font-size="15" fill="#1e3a8a" text-anchor="middle">MessageWindowChatMemory : 몇 개를 넣나</text>
+  </g>
+  <g class="mem-s2">
+    <rect x="121.1" y="198" width="317.7" height="44" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="280" y="225.2" font-size="15" fill="#5b21b6" text-anchor="middle">MessageChatMemoryAdvisor : order 10</text>
+  </g>
+  <g class="mem-s3">
+    <rect x="146.2" y="286" width="267.5" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="280" y="313.2" font-size="15" fill="#065f46" text-anchor="middle">ChatClient 호출에 과거 대화 삽입</text>
+  </g>
+  <circle class="mem-t0" r="6" cx="0" cy="0" fill="#60a5fa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="mem-t1" r="6" cx="0" cy="0" fill="#a78bfa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="mem-t2" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

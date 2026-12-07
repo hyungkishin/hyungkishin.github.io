@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" role="img" aria-labelledby="cbs-title cbs-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .cbs-s0 { animation: cbs-s0 10.20s ease-in-out infinite both; }
+      @keyframes cbs-s0 { 0% { opacity: 0.14; } 4.41% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cbs-s1 { animation: cbs-s1 10.20s ease-in-out infinite both; }
+      @keyframes cbs-s1 { 0% { opacity: 0.14; } 13.73% { opacity: 0.14; } 18.14% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cbs-s2 { animation: cbs-s2 10.20s ease-in-out infinite both; }
+      @keyframes cbs-s2 { 0% { opacity: 0.14; } 27.45% { opacity: 0.14; } 31.86% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cbs-s3 { animation: cbs-s3 10.20s ease-in-out infinite both; }
+      @keyframes cbs-s3 { 0% { opacity: 0.14; } 41.18% { opacity: 0.14; } 45.59% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cbs-s4 { animation: cbs-s4 10.20s ease-in-out infinite both; }
+      @keyframes cbs-s4 { 0% { opacity: 0.14; } 54.9% { opacity: 0.14; } 59.31% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cbs-t0 { offset-path: path('M51 150 L93 150'); offset-rotate: 0deg; animation: cbs-t0 10.20s ease-in-out infinite both; }
+      @keyframes cbs-t0 { 0%, 0% { opacity: 0; offset-distance: 0%; } 0.4% { opacity: 1; offset-distance: 0%; } 10% { opacity: 1; offset-distance: 100%; } 12%, 100% { opacity: 0; offset-distance: 100%; } }
+      .cbs-t1 { offset-path: path('M225 150 L553 150'); offset-rotate: 0deg; animation: cbs-t1 10.20s ease-in-out infinite both; }
+      @keyframes cbs-t1 { 0%, 13.73% { opacity: 0; offset-distance: 0%; } 14.13% { opacity: 1; offset-distance: 0%; } 23.73% { opacity: 1; offset-distance: 100%; } 25.73%, 100% { opacity: 0; offset-distance: 100%; } }
+      .cbs-t2 { offset-path: path('M640 172 L640 400 L467 400'); offset-rotate: 0deg; animation: cbs-t2 10.20s ease-in-out infinite both; }
+      @keyframes cbs-t2 { 0%, 27.45% { opacity: 0; offset-distance: 0%; } 27.85% { opacity: 1; offset-distance: 0%; } 37.45% { opacity: 1; offset-distance: 100%; } 39.45%, 100% { opacity: 0; offset-distance: 100%; } }
+      .cbs-t3 { offset-path: path('M315 400 L140 400 L140 174'); offset-rotate: 0deg; animation: cbs-t3 10.20s ease-in-out infinite both; }
+      @keyframes cbs-t3 { 0%, 41.18% { opacity: 0; offset-distance: 0%; } 41.58% { opacity: 1; offset-distance: 0%; } 51.18% { opacity: 1; offset-distance: 100%; } 53.18%, 100% { opacity: 0; offset-distance: 100%; } }
+      .cbs-t4 { offset-path: path('M390 378 L390 250 L600 250 L600 174'); offset-rotate: 0deg; animation: cbs-t4 10.20s ease-in-out infinite both; }
+      @keyframes cbs-t4 { 0%, 54.9% { opacity: 0; offset-distance: 0%; } 55.3% { opacity: 1; offset-distance: 0%; } 64.9% { opacity: 1; offset-distance: 100%; } 66.9%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="cbs-title">서킷 브레이커 상태 전이</title>
+  <desc id="cbs-desc">CLOSED에서 최근 10건 중 실패 70% 이상이나 3초 초과 호출 60% 이상이면 OPEN이 된다. OPEN은 PG 호출 없이 즉시 fallback하고 10초 뒤 자동으로 HALF_OPEN이 된다. HALF_OPEN은 3건만 PG로 보내 실패율 70% 미만이고 느린 호출 60% 미만이면 CLOSED, 아니면 다시 OPEN이 된다.</desc>
+  <defs><marker id="cbs-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="780" height="560" rx="14" fill="#ffffff"/>
+  <g class="cbs-s0">
+    <path d="M51 150 L93 150" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#cbs-m0)"/>
+  </g>
+  <g class="cbs-s1">
+    <path d="M225 150 L553 150" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#cbs-m0)"/>
+    <rect x="298.4" y="130" width="181.1" height="40" rx="4" fill="#ffffff" opacity="0.94"/>
+    <text x="389" y="146.1" font-size="13" fill="#475569" text-anchor="middle"><tspan x="389" dy="0">최근 10건 중 실패 70%+</tspan><tspan x="389" dy="17">또는 3초 초과 호출 60% 이상</tspan></text>
+  </g>
+  <g class="cbs-s2">
+    <path d="M640 172 L640 400 L467 400" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#cbs-m0)"/>
+    <rect x="601.6" y="270" width="76.9" height="40" rx="4" fill="#ffffff" opacity="0.94"/>
+    <text x="640" y="286.1" font-size="13" fill="#475569" text-anchor="middle"><tspan x="640" dy="0">10초 경과</tspan><tspan x="640" dy="17">(자동 전이)</tspan></text>
+  </g>
+  <g class="cbs-s3">
+    <path d="M315 400 L140 400 L140 174" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#cbs-m0)"/>
+    <rect x="88.1" y="280" width="163.8" height="40" rx="4" fill="#ffffff" opacity="0.94"/>
+    <text x="170" y="296.1" font-size="13" fill="#475569" text-anchor="middle"><tspan x="170" dy="0">시험 3건 실패율 70% 미만</tspan><tspan x="170" dy="17">이고 느린 호출 60% 미만</tspan></text>
+  </g>
+  <g class="cbs-s4">
+    <path d="M390 378 L390 250 L600 250 L600 174" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#cbs-m0)"/>
+    <rect x="399.6" y="230" width="140.8" height="40" rx="4" fill="#ffffff" opacity="0.94"/>
+    <text x="470" y="246.1" font-size="13" fill="#475569" text-anchor="middle"><tspan x="470" dy="0">시험 3건 실패율 70%+</tspan><tspan x="470" dy="17">또는 느린 호출 60%+</tspan></text>
+  </g>
+  <g class="cbs-s0">
+    <circle cx="40" cy="150" r="9" fill="#334155"/>
+    <rect x="95" y="128" width="130" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="160" y="155.2" font-size="15" fill="#065f46" text-anchor="middle" font-weight="600">CLOSED</text>
+    <rect x="95" y="40" width="102.26" height="50" rx="6" fill="#fefce8" stroke="#eab308"/><text x="146.13" y="60.5" font-size="13" fill="#713f12" text-anchor="middle"><tspan x="146.13" dy="0">✅ 정상 운영</tspan><tspan x="146.13" dy="18">PG 호출 허용</tspan></text>
+  </g>
+  <g class="cbs-s1">
+    <rect x="555" y="128" width="130" height="44" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+    <text x="620" y="155.2" font-size="15" fill="#991b1b" text-anchor="middle" font-weight="600">OPEN</text>
+    <rect x="560" y="30" width="189.1" height="68" rx="6" fill="#fefce8" stroke="#eab308"/><text x="654.55" y="50.5" font-size="13" fill="#713f12" text-anchor="middle"><tspan x="654.55" dy="0">🚫 차단</tspan><tspan x="654.55" dy="18">PG 호출 없이 즉시 fallback</tspan><tspan x="654.55" dy="18">PG 응답 대기 없음</tspan></text>
+  </g>
+  <g class="cbs-s2">
+    <rect x="315" y="378" width="150" height="44" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="390" y="405.2" font-size="15" fill="#9a3412" text-anchor="middle" font-weight="600">HALF_OPEN</text>
+    <rect x="470" y="455" width="135.54" height="68" rx="6" fill="#fefce8" stroke="#eab308"/><text x="537.77" y="475.6" font-size="13" fill="#713f12" text-anchor="middle"><tspan x="537.77" dy="0">🔎 탐색</tspan><tspan x="537.77" dy="18">3건만 PG로 보내서</tspan><tspan x="537.77" dy="18">복구 여부 확인</tspan></text>
+  </g>
+  <circle class="cbs-t0" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="cbs-t1" r="6" cx="0" cy="0" fill="#f87171" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="cbs-t2" r="6" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="cbs-t3" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="cbs-t4" r="6" cx="0" cy="0" fill="#f87171" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

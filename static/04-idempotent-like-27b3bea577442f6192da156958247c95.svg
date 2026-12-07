@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" role="img" aria-labelledby="il-title il-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .il-s0 { animation: il-s0 8.70s ease-in-out infinite both; }
+      @keyframes il-s0 { 0% { opacity: 0.14; } 5.17% { opacity: 1; } 94.25% { opacity: 1; } 100% { opacity: 0.14; } }
+      .il-s1 { animation: il-s1 8.70s ease-in-out infinite both; }
+      @keyframes il-s1 { 0% { opacity: 0.14; } 12.64% { opacity: 0.14; } 17.82% { opacity: 1; } 94.25% { opacity: 1; } 100% { opacity: 0.14; } }
+      .il-s2 { animation: il-s2 8.70s ease-in-out infinite both; }
+      @keyframes il-s2 { 0% { opacity: 0.14; } 25.29% { opacity: 0.14; } 30.46% { opacity: 1; } 94.25% { opacity: 1; } 100% { opacity: 0.14; } }
+      .il-s3 { animation: il-s3 8.70s ease-in-out infinite both; }
+      @keyframes il-s3 { 0% { opacity: 0.14; } 37.93% { opacity: 0.14; } 43.1% { opacity: 1; } 94.25% { opacity: 1; } 100% { opacity: 0.14; } }
+      .il-s4 { animation: il-s4 8.70s ease-in-out infinite both; }
+      @keyframes il-s4 { 0% { opacity: 0.14; } 50.57% { opacity: 0.14; } 55.75% { opacity: 1; } 94.25% { opacity: 1; } 100% { opacity: 0.14; } }
+      .il-t0 { offset-path: path('M114 156 H284'); offset-rotate: 0deg; animation: il-t0 8.70s ease-in-out infinite both; }
+      @keyframes il-t0 { 0%, 0% { opacity: 0; offset-distance: 0%; } 0.4% { opacity: 1; offset-distance: 0%; } 8.97% { opacity: 1; offset-distance: 100%; } 10.97%, 100% { opacity: 0; offset-distance: 100%; } }
+      .il-t1 { offset-path: path('M294 202 H464'); offset-rotate: 0deg; animation: il-t1 8.70s ease-in-out infinite both; }
+      @keyframes il-t1 { 0%, 12.64% { opacity: 0; offset-distance: 0%; } 13.04% { opacity: 1; offset-distance: 0%; } 21.61% { opacity: 1; offset-distance: 100%; } 23.61%, 100% { opacity: 0; offset-distance: 100%; } }
+      .il-t2 { offset-path: path('M466 260 H296'); offset-rotate: 0deg; animation: il-t2 8.70s ease-in-out infinite both; }
+      @keyframes il-t2 { 0%, 25.29% { opacity: 0; offset-distance: 0%; } 25.69% { opacity: 1; offset-distance: 0%; } 34.25% { opacity: 1; offset-distance: 100%; } 36.25%, 100% { opacity: 0; offset-distance: 100%; } }
+      .il-t3 { offset-path: path('M294 306 H644'); offset-rotate: 0deg; animation: il-t3 8.70s ease-in-out infinite both; }
+      @keyframes il-t3 { 0%, 37.93% { opacity: 0; offset-distance: 0%; } 38.33% { opacity: 1; offset-distance: 0%; } 46.9% { opacity: 1; offset-distance: 100%; } 48.9%, 100% { opacity: 0; offset-distance: 100%; } }
+      .il-t4 { offset-path: path('M466 368 H296'); offset-rotate: 0deg; animation: il-t4 8.70s ease-in-out infinite both; }
+      @keyframes il-t4 { 0%, 50.57% { opacity: 0; offset-distance: 0%; } 50.97% { opacity: 1; offset-distance: 0%; } 59.54% { opacity: 1; offset-distance: 100%; } 61.54%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="il-title">좋아요 요청을 unique 제약으로 한 번만 반영하는 순서</title>
+  <desc id="il-desc">좋아요 요청이 오면 UseCase는 INSERT IGNORE로 likes에 넣는다. 처음이면 inserted가 true라 product의 like_count를 1 올리고, 중복이면 unique 위반으로 inserted가 false라 count를 바꾸지 않는다.</desc>
+  <defs><marker id="il-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="760" height="452" rx="14" fill="#ffffff"/>
+  <line x1="110" y1="76" x2="110" y2="432" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="75.9" y="40" width="68.3" height="36" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="110" y="62.9" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="600">Client</text>
+  <line x1="290" y1="76" x2="290" y2="432" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="247.9" y="40" width="84.2" height="36" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="290" y="62.9" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="600">UseCase</text>
+  <line x1="470" y1="76" x2="470" y2="432" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="417.3" y="40" width="105.4" height="36" rx="8" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+  <text x="470" y="62.9" font-size="14" fill="#5b21b6" text-anchor="middle" font-weight="600">likes 테이블</text>
+  <line x1="650" y1="76" x2="650" y2="432" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="586.2" y="40" width="127.5" height="36" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="650" y="62.9" font-size="14" fill="#9a3412" text-anchor="middle" font-weight="600">product 테이블</text>
+  <g class="il-s2">
+    <rect x="20" y="214" width="720" height="108" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="5 4" opacity="0.9"/>
+    <text x="32" y="236.4" font-size="12.5" fill="#065f46" text-anchor="start" font-weight="600">alt 최초 좋아요 (INSERT 성공)</text>
+  </g>
+  <g class="il-s4">
+    <rect x="20" y="322" width="720" height="100" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-dasharray="5 4" opacity="0.9"/>
+    <text x="32" y="344.4" font-size="12.5" fill="#9a3412" text-anchor="start" font-weight="600">else 중복 요청 (unique 위반)</text>
+  </g>
+  <g class="il-s0">
+    <path d="M114 156 H284" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#il-m0)"/>
+    <text x="200" y="150.6" font-size="13" fill="#334155" text-anchor="middle">좋아요 요청</text>
+  </g>
+  <g class="il-s1">
+    <path d="M294 202 H464" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#il-m0)"/>
+    <text x="380" y="196.6" font-size="13" fill="#334155" text-anchor="middle">INSERT IGNORE INTO likes (unique 제약)</text>
+  </g>
+  <g class="il-s2">
+    <path d="M466 260 H296" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#il-m0)"/>
+    <text x="380" y="254.6" font-size="13" fill="#334155" text-anchor="middle">inserted = true</text>
+  </g>
+  <g class="il-s3">
+    <path d="M294 306 H644" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#il-m0)"/>
+    <text x="470" y="300.6" font-size="13" fill="#334155" text-anchor="middle">like_count + 1</text>
+  </g>
+  <g class="il-s4">
+    <path d="M466 368 H296" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#il-m0)"/>
+    <text x="380" y="362.6" font-size="13" fill="#334155" text-anchor="middle">inserted = false</text>
+    <rect x="302" y="380" width="125.3" height="30" rx="6" fill="#fefce8" stroke="#eab308"/>
+    <text x="364.635" y="399.6" font-size="13" fill="#713f12" text-anchor="middle">count 변경 안 함</text>
+  </g>
+  <circle class="il-t0" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="il-t1" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="il-t2" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="il-t3" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="il-t4" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

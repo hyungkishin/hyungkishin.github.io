@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" role="img" aria-labelledby="tp-title tp-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .tp-s0 { animation: tp-s0 7.20s ease-in-out infinite both; }
+      @keyframes tp-s0 { 0% { opacity: 0.14; } 6.25% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tp-s1 { animation: tp-s1 7.20s ease-in-out infinite both; }
+      @keyframes tp-s1 { 0% { opacity: 0.14; } 13.89% { opacity: 0.14; } 20.14% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tp-s2 { animation: tp-s2 7.20s ease-in-out infinite both; }
+      @keyframes tp-s2 { 0% { opacity: 0.14; } 27.78% { opacity: 0.14; } 34.03% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tp-s3 { animation: tp-s3 7.20s ease-in-out infinite both; }
+      @keyframes tp-s3 { 0% { opacity: 0.14; } 41.67% { opacity: 0.14; } 47.92% { opacity: 1; } 93.06% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tp-t0 { offset-path: path('M108 95 L333 95'); offset-rotate: 0deg; animation: tp-t0 7.20s ease-in-out infinite both; }
+      @keyframes tp-t0 { 0%, 13.89% { opacity: 0; offset-distance: 0%; } 14.29% { opacity: 1; offset-distance: 0%; } 23.61% { opacity: 1; offset-distance: 100%; } 25.61%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tp-t1 { offset-path: path('M108 175 L333 175'); offset-rotate: 0deg; animation: tp-t1 7.20s ease-in-out infinite both; }
+      @keyframes tp-t1 { 0%, 27.78% { opacity: 0; offset-distance: 0%; } 28.18% { opacity: 1; offset-distance: 0%; } 37.5% { opacity: 1; offset-distance: 100%; } 39.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tp-t2 { offset-path: path('M108 255 L333 255'); offset-rotate: 0deg; animation: tp-t2 7.20s ease-in-out infinite both; }
+      @keyframes tp-t2 { 0%, 41.67% { opacity: 0; offset-distance: 0%; } 42.07% { opacity: 1; offset-distance: 0%; } 51.39% { opacity: 1; offset-distance: 100%; } 53.39%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="tp-title">세 클라이언트의 요청이 각각 다른 스레드로</title>
+  <desc id="tp-desc">세 client에서 I/O (Request) 화살표가 Web Application 안의 Thread 세 개로 하나씩 들어간다.</desc>
+  <defs><marker id="tp-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="620" height="340" rx="14" fill="#ffffff"/>
+  <g class="tp-s0">
+    <rect x="270" y="30" width="250" height="270" rx="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><text x="520" y="326.9" font-size="14" fill="#475569" text-anchor="end">Web Application</text><text x="180" y="35.8" font-size="13" fill="#475569" text-anchor="middle"><tspan x="180" dy="0">I/O</tspan><tspan x="180" dy="17.6">(Request)</tspan></text>
+  </g>
+  <g class="tp-s1">
+    <path d="M108 95 L333 95" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tp-m0)"/>
+  </g>
+  <g class="tp-s2">
+    <path d="M108 175 L333 175" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tp-m0)"/>
+  </g>
+  <g class="tp-s3">
+    <path d="M108 255 L333 255" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tp-m0)"/>
+  </g>
+  <g class="tp-s0">
+    <rect x="12" y="73" width="96" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="60" y="100.2" font-size="15" fill="#1e293b" text-anchor="middle">Client</text>
+    <rect x="12" y="153" width="96" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="60" y="180.2" font-size="15" fill="#1e293b" text-anchor="middle">Client</text>
+    <rect x="12" y="233" width="96" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="60" y="260.2" font-size="15" fill="#1e293b" text-anchor="middle">Client</text>
+  </g>
+  <g class="tp-s1">
+    <rect x="335" y="73" width="120" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="395" y="100.2" font-size="15" fill="#065f46" text-anchor="middle">Thread</text>
+  </g>
+  <g class="tp-s2">
+    <rect x="335" y="153" width="120" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="395" y="180.2" font-size="15" fill="#065f46" text-anchor="middle">Thread</text>
+  </g>
+  <g class="tp-s3">
+    <rect x="335" y="233" width="120" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="395" y="260.2" font-size="15" fill="#065f46" text-anchor="middle">Thread</text>
+  </g>
+  <circle class="tp-t0" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tp-t1" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tp-t2" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-labelledby="px-title px-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .px-s0 { animation: px-s0 9.50s ease-in-out infinite both; }
+      @keyframes px-s0 { 0% { opacity: 0.14; } 4.74% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-s1 { animation: px-s1 9.50s ease-in-out infinite both; }
+      @keyframes px-s1 { 0% { opacity: 0.14; } 9.47% { opacity: 0.14; } 14.21% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-s2 { animation: px-s2 9.50s ease-in-out infinite both; }
+      @keyframes px-s2 { 0% { opacity: 0.14; } 18.95% { opacity: 0.14; } 23.68% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-s3 { animation: px-s3 9.50s ease-in-out infinite both; }
+      @keyframes px-s3 { 0% { opacity: 0.14; } 28.42% { opacity: 0.14; } 33.16% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-s4 { animation: px-s4 9.50s ease-in-out infinite both; }
+      @keyframes px-s4 { 0% { opacity: 0.14; } 37.89% { opacity: 0.14; } 42.63% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-s5 { animation: px-s5 9.50s ease-in-out infinite both; }
+      @keyframes px-s5 { 0% { opacity: 0.14; } 47.37% { opacity: 0.14; } 52.11% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-s6 { animation: px-s6 9.50s ease-in-out infinite both; }
+      @keyframes px-s6 { 0% { opacity: 0.14; } 56.84% { opacity: 0.14; } 61.58% { opacity: 1; } 94.74% { opacity: 1; } 100% { opacity: 0.14; } }
+      .px-t0 { offset-path: path('M320 66 L320 108'); offset-rotate: 0deg; animation: px-t0 9.50s ease-in-out infinite both; }
+      @keyframes px-t0 { 0%, 9.47% { opacity: 0; offset-distance: 0%; } 9.87% { opacity: 1; offset-distance: 0%; } 16% { opacity: 1; offset-distance: 100%; } 18%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t1 { offset-path: path('M320 154 L320 196'); offset-rotate: 0deg; animation: px-t1 9.50s ease-in-out infinite both; }
+      @keyframes px-t1 { 0%, 18.95% { opacity: 0; offset-distance: 0%; } 19.35% { opacity: 1; offset-distance: 0%; } 25.47% { opacity: 1; offset-distance: 100%; } 27.47%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t2 { offset-path: path('M320 242 L320 284'); offset-rotate: 0deg; animation: px-t2 9.50s ease-in-out infinite both; }
+      @keyframes px-t2 { 0%, 28.42% { opacity: 0; offset-distance: 0%; } 28.82% { opacity: 1; offset-distance: 0%; } 34.95% { opacity: 1; offset-distance: 100%; } 36.95%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t3 { offset-path: path('M320 330 L320 363.8'); offset-rotate: 0deg; animation: px-t3 9.50s ease-in-out infinite both; }
+      @keyframes px-t3 { 0%, 37.89% { opacity: 0; offset-distance: 0%; } 38.29% { opacity: 1; offset-distance: 0%; } 44.42% { opacity: 1; offset-distance: 100%; } 46.42%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t4 { offset-path: path('M320 426.2 L320 472.1 L120 472.1 L120 516'); offset-rotate: 0deg; animation: px-t4 9.50s ease-in-out infinite both; }
+      @keyframes px-t4 { 0%, 47.37% { opacity: 0; offset-distance: 0%; } 47.77% { opacity: 1; offset-distance: 0%; } 53.89% { opacity: 1; offset-distance: 100%; } 55.89%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t5 { offset-path: path('M320 426.2 L320 516'); offset-rotate: 0deg; animation: px-t5 9.50s ease-in-out infinite both; }
+      @keyframes px-t5 { 0%, 47.37% { opacity: 0; offset-distance: 0%; } 47.77% { opacity: 1; offset-distance: 0%; } 53.89% { opacity: 1; offset-distance: 100%; } 55.89%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t6 { offset-path: path('M320 426.2 L320 472.1 L520 472.1 L520 516'); offset-rotate: 0deg; animation: px-t6 9.50s ease-in-out infinite both; }
+      @keyframes px-t6 { 0%, 47.37% { opacity: 0; offset-distance: 0%; } 47.77% { opacity: 1; offset-distance: 0%; } 53.89% { opacity: 1; offset-distance: 100%; } 55.89%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t7 { offset-path: path('M120 562 L120 600 L320 600 L320 636'); offset-rotate: 0deg; animation: px-t7 9.50s ease-in-out infinite both; }
+      @keyframes px-t7 { 0%, 56.84% { opacity: 0; offset-distance: 0%; } 57.24% { opacity: 1; offset-distance: 0%; } 63.37% { opacity: 1; offset-distance: 100%; } 65.37%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t8 { offset-path: path('M320 562 L320 636'); offset-rotate: 0deg; animation: px-t8 9.50s ease-in-out infinite both; }
+      @keyframes px-t8 { 0%, 56.84% { opacity: 0; offset-distance: 0%; } 57.24% { opacity: 1; offset-distance: 0%; } 63.37% { opacity: 1; offset-distance: 100%; } 65.37%, 100% { opacity: 0; offset-distance: 100%; } }
+      .px-t9 { offset-path: path('M520 562 L520 600 L320 600 L320 636'); offset-rotate: 0deg; animation: px-t9 9.50s ease-in-out infinite both; }
+      @keyframes px-t9 { 0%, 56.84% { opacity: 0; offset-distance: 0%; } 57.24% { opacity: 1; offset-distance: 0%; } 63.37% { opacity: 1; offset-distance: 100%; } 65.37%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="px-title">PG 지연이 전체 장애로 번지는 경로</title>
+  <desc id="px-desc">PG 응답이 3초 넘게 지연되면 thread가 블로킹된 채 DB 커넥션을 점유하고, 요청이 쌓여 HikariCP 10에서 20개 커넥션풀이 고갈된다. 상품 조회, 주문 목록, 쿠폰 발급이 모두 대기하며 전체 서비스 장애가 된다.</desc>
+  <defs><marker id="px-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="640" height="720" rx="14" fill="#ffffff"/>
+  <g class="px-s1">
+    <path d="M320 66 L320 108" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+  </g>
+  <g class="px-s2">
+    <path d="M320 154 L320 196" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+  </g>
+  <g class="px-s3">
+    <path d="M320 242 L320 284" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+  </g>
+  <g class="px-s4">
+    <path d="M320 330 L320 363.8" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+  </g>
+  <g class="px-s5">
+    <path d="M320 426.2 L320 472.1 L120 472.1 L120 516" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+    <path d="M320 426.2 L320 516" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+    <path d="M320 426.2 L320 472.1 L520 472.1 L520 516" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+  </g>
+  <g class="px-s6">
+    <path d="M120 562 L120 600 L320 600 L320 636" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+    <path d="M320 562 L320 636" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+    <path d="M520 562 L520 600 L320 600 L320 636" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#px-m0)"/>
+  </g>
+  <g class="px-s0">
+    <rect x="230.5" y="22" width="179" height="44" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+    <text x="320" y="49.2" font-size="15" fill="#312e81" text-anchor="middle">⏳ PG 응답 지연 3초+</text>
+  </g>
+  <g class="px-s1">
+    <rect x="243.8" y="110" width="152.3" height="44" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+    <text x="320" y="137.2" font-size="15" fill="#312e81" text-anchor="middle">🧵 thread 블로킹</text>
+  </g>
+  <g class="px-s2">
+    <rect x="196.2" y="198" width="247.5" height="44" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="320" y="225.2" font-size="15" fill="#1e3a8a" text-anchor="middle">🔗 thread가 DB 커넥션 점유 중</text>
+  </g>
+  <g class="px-s3">
+    <rect x="261.6" y="286" width="116.9" height="44" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="320" y="313.2" font-size="15" fill="#5b21b6" text-anchor="middle">📈 요청 누적</text>
+  </g>
+  <g class="px-s4">
+    <rect x="240.2" y="365.8" width="159.7" height="60.5" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="320" y="391.1" font-size="15" fill="#5b21b6" text-anchor="middle"><tspan x="320" dy="0">💀 커넥션풀 고갈</tspan><tspan x="320" dy="20.2">HikariCP 10~20개</tspan></text>
+  </g>
+  <g class="px-s5">
+    <rect x="54" y="518" width="131.9" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="120" y="545.2" font-size="15" fill="#1e293b" text-anchor="middle">상품 조회 대기</text>
+    <rect x="254.1" y="518" width="131.9" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="320" y="545.2" font-size="15" fill="#1e293b" text-anchor="middle">주문 목록 대기</text>
+    <rect x="454.1" y="518" width="131.9" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="520" y="545.2" font-size="15" fill="#1e293b" text-anchor="middle">쿠폰 발급 대기</text>
+  </g>
+  <g class="px-s6">
+    <rect x="236.6" y="638" width="166.9" height="44" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+    <text x="320" y="665.2" font-size="15" fill="#991b1b" text-anchor="middle" font-weight="600">🔥 전체 서비스 장애</text>
+  </g>
+  <circle class="px-t0" r="6" cx="0" cy="0" fill="#818cf8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t1" r="6" cx="0" cy="0" fill="#60a5fa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t2" r="6" cx="0" cy="0" fill="#a78bfa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t3" r="6" cx="0" cy="0" fill="#a78bfa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t4" r="6" cx="0" cy="0" fill="#94a3b8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t5" r="6" cx="0" cy="0" fill="#94a3b8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t6" r="6" cx="0" cy="0" fill="#94a3b8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t7" r="6" cx="0" cy="0" fill="#f87171" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t8" r="6" cx="0" cy="0" fill="#f87171" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="px-t9" r="6" cx="0" cy="0" fill="#f87171" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

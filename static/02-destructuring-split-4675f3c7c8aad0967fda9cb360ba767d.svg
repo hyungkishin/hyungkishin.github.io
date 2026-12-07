@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" role="img" aria-labelledby="ds-title ds-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .ds-s0 { animation: ds-s0 8.40s ease-in-out infinite both; }
+      @keyframes ds-s0 { 0% { opacity: 0.14; } 5.36% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ds-s1 { animation: ds-s1 8.40s ease-in-out infinite both; }
+      @keyframes ds-s1 { 0% { opacity: 0.14; } 15.48% { opacity: 0.14; } 20.83% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ds-s2 { animation: ds-s2 8.40s ease-in-out infinite both; }
+      @keyframes ds-s2 { 0% { opacity: 0.14; } 30.95% { opacity: 0.14; } 36.31% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ds-s3 { animation: ds-s3 8.40s ease-in-out infinite both; }
+      @keyframes ds-s3 { 0% { opacity: 0.14; } 46.43% { opacity: 0.14; } 51.79% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ds-t0 { offset-path: path('M340 66 L340 98.5 L170 98.5 L170 129.1'); offset-rotate: 0deg; animation: ds-t0 8.40s ease-in-out infinite both; }
+      @keyframes ds-t0 { 0%, 15.48% { opacity: 0; offset-distance: 0%; } 15.88% { opacity: 1; offset-distance: 0%; } 26.67% { opacity: 1; offset-distance: 100%; } 28.67%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ds-t1 { offset-path: path('M340 66 L340 98.5 L510 98.5 L510 129.1'); offset-rotate: 0deg; animation: ds-t1 8.40s ease-in-out infinite both; }
+      @keyframes ds-t1 { 0%, 15.48% { opacity: 0; offset-distance: 0%; } 15.88% { opacity: 1; offset-distance: 0%; } 26.67% { opacity: 1; offset-distance: 100%; } 28.67%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ds-t2 { offset-path: path('M170 188.9 L170 256'); offset-rotate: 0deg; animation: ds-t2 8.40s ease-in-out infinite both; }
+      @keyframes ds-t2 { 0%, 30.95% { opacity: 0; offset-distance: 0%; } 31.35% { opacity: 1; offset-distance: 0%; } 42.14% { opacity: 1; offset-distance: 100%; } 44.14%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ds-t3 { offset-path: path('M510 188.9 L510 256'); offset-rotate: 0deg; animation: ds-t3 8.40s ease-in-out infinite both; }
+      @keyframes ds-t3 { 0%, 30.95% { opacity: 0; offset-distance: 0%; } 31.35% { opacity: 1; offset-distance: 0%; } 42.14% { opacity: 1; offset-distance: 100%; } 44.14%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ds-t4 { offset-path: path('M170 302 L170 371'); offset-rotate: 0deg; animation: ds-t4 8.40s ease-in-out infinite both; }
+      @keyframes ds-t4 { 0%, 46.43% { opacity: 0; offset-distance: 0%; } 46.83% { opacity: 1; offset-distance: 0%; } 57.62% { opacity: 1; offset-distance: 100%; } 59.62%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ds-t5 { offset-path: path('M510 302 L510 371'); offset-rotate: 0deg; animation: ds-t5 8.40s ease-in-out infinite both; }
+      @keyframes ds-t5 { 0%, 46.43% { opacity: 0; offset-distance: 0%; } 46.83% { opacity: 1; offset-distance: 0%; } 57.62% { opacity: 1; offset-distance: 100%; } 59.62%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="ds-title">구조 분해에서 새로 생기는 것과 공유되는 것</title>
+  <desc id="ds-desc">{ profile: p, ...rest } = user에서 p는 새 변수지만 값은 user.profile의 참조라 같은 객체를 가리킨다. rest는 id 슬롯을 새로 만든 새 객체다. 그래서 p.name 변경은 user에 보이고 rest.id 변경은 보이지 않는다.</desc>
+  <defs><marker id="ds-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="680" height="450" rx="14" fill="#ffffff"/>
+  <g class="ds-s1">
+    <path d="M340 66 L340 98.5 L170 98.5 L170 129.1" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ds-m0)"/>
+    <path d="M340 66 L340 98.5 L510 98.5 L510 129.1" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ds-m0)"/>
+  </g>
+  <g class="ds-s2">
+    <path d="M170 188.9 L170 256" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ds-m0)"/>
+    <path d="M510 188.9 L510 256" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ds-m0)"/>
+  </g>
+  <g class="ds-s3">
+    <path d="M170 302 L170 371" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ds-m0)"/>
+    <path d="M510 302 L510 371" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ds-m0)"/>
+  </g>
+  <g class="ds-s0">
+    <rect x="223.9" y="22" width="232.3" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="340" y="49.2" font-size="15" fill="#1e293b" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, monospace">{ profile: p, ...rest } = user</text>
+  </g>
+  <g class="ds-s1">
+    <rect x="69.9" y="131.1" width="200.3" height="57.8" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="170" y="155.5" font-size="14" fill="#9a3412" text-anchor="middle"><tspan x="170" dy="0">p: 새 변수</tspan><tspan x="170" dy="18.9">값은 user.profile 의 참조</tspan></text>
+    <rect x="431.8" y="131.1" width="156.3" height="57.8" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="510" y="155.5" font-size="14" fill="#1e3a8a" text-anchor="middle"><tspan x="510" dy="0">rest: 새 객체</tspan><tspan x="510" dy="18.9">id 슬롯을 새로 만듦</tspan></text>
+  </g>
+  <g class="ds-s2">
+    <rect x="69.9" y="258" width="200.3" height="44" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="170" y="284.9" font-size="14" fill="#9a3412" text-anchor="middle">user.profile 과 같은 객체</text>
+    <rect x="436.4" y="258" width="147.2" height="44" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="510" y="284.9" font-size="14" fill="#1e3a8a" text-anchor="middle">user 와 다른 객체</text>
+  </g>
+  <g class="ds-s3">
+    <rect x="57.3" y="373" width="225.3" height="44" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+    <text x="170" y="399.9" font-size="14" fill="#991b1b" text-anchor="middle">p.name 변경은 user 에 보인다</text>
+    <rect x="386.5" y="373" width="246.9" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="510" y="399.9" font-size="14" fill="#065f46" text-anchor="middle">rest.id 변경은 user 에 안 보인다</text>
+  </g>
+  <circle class="ds-t0" r="6" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ds-t1" r="6" cx="0" cy="0" fill="#60a5fa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ds-t2" r="6" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ds-t3" r="6" cx="0" cy="0" fill="#60a5fa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ds-t4" r="6" cx="0" cy="0" fill="#f87171" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ds-t5" r="6" cx="0" cy="0" fill="#34d399" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

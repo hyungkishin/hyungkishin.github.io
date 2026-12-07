@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 724" role="img" aria-labelledby="tx-title tx-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .tx-s0 { animation: tx-s0 10.20s ease-in-out infinite both; }
+      @keyframes tx-s0 { 0% { opacity: 0.14; } 4.41% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-s1 { animation: tx-s1 10.20s ease-in-out infinite both; }
+      @keyframes tx-s1 { 0% { opacity: 0.14; } 9.8% { opacity: 0.14; } 14.22% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-s2 { animation: tx-s2 10.20s ease-in-out infinite both; }
+      @keyframes tx-s2 { 0% { opacity: 0.14; } 19.61% { opacity: 0.14; } 24.02% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-s3 { animation: tx-s3 10.20s ease-in-out infinite both; }
+      @keyframes tx-s3 { 0% { opacity: 0.14; } 29.41% { opacity: 0.14; } 33.82% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-s4 { animation: tx-s4 10.20s ease-in-out infinite both; }
+      @keyframes tx-s4 { 0% { opacity: 0.14; } 39.22% { opacity: 0.14; } 43.63% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-s5 { animation: tx-s5 10.20s ease-in-out infinite both; }
+      @keyframes tx-s5 { 0% { opacity: 0.14; } 49.02% { opacity: 0.14; } 53.43% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-s6 { animation: tx-s6 10.20s ease-in-out infinite both; }
+      @keyframes tx-s6 { 0% { opacity: 0.14; } 58.82% { opacity: 0.14; } 63.24% { opacity: 1; } 95.1% { opacity: 1; } 100% { opacity: 0.14; } }
+      .tx-t0 { offset-path: path('M116.5 194 H291.5'); offset-rotate: 0deg; animation: tx-t0 10.20s ease-in-out infinite both; }
+      @keyframes tx-t0 { 0%, 0% { opacity: 0; offset-distance: 0%; } 0.4% { opacity: 1; offset-distance: 0%; } 6.86% { opacity: 1; offset-distance: 100%; } 8.86%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tx-t1 { offset-path: path('M301.5 240 H476.5'); offset-rotate: 0deg; animation: tx-t1 10.20s ease-in-out infinite both; }
+      @keyframes tx-t1 { 0%, 9.8% { opacity: 0; offset-distance: 0%; } 10.2% { opacity: 1; offset-distance: 0%; } 16.67% { opacity: 1; offset-distance: 100%; } 18.67%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tx-t2 { offset-path: path('M293.5 286 H118.5'); offset-rotate: 0deg; animation: tx-t2 10.20s ease-in-out infinite both; }
+      @keyframes tx-t2 { 0%, 19.61% { opacity: 0; offset-distance: 0%; } 20.01% { opacity: 1; offset-distance: 0%; } 26.47% { opacity: 1; offset-distance: 100%; } 28.47%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tx-t3 { offset-path: path('M116.5 416 H661.5'); offset-rotate: 0deg; animation: tx-t3 10.20s ease-in-out infinite both; }
+      @keyframes tx-t3 { 0%, 29.41% { opacity: 0; offset-distance: 0%; } 29.81% { opacity: 1; offset-distance: 0%; } 36.27% { opacity: 1; offset-distance: 100%; } 38.27%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tx-t4 { offset-path: path('M663.5 462 H118.5'); offset-rotate: 0deg; animation: tx-t4 10.20s ease-in-out infinite both; }
+      @keyframes tx-t4 { 0%, 39.22% { opacity: 0; offset-distance: 0%; } 39.62% { opacity: 1; offset-distance: 0%; } 46.08% { opacity: 1; offset-distance: 100%; } 48.08%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tx-t5 { offset-path: path('M116.5 592 H291.5'); offset-rotate: 0deg; animation: tx-t5 10.20s ease-in-out infinite both; }
+      @keyframes tx-t5 { 0%, 49.02% { opacity: 0; offset-distance: 0%; } 49.42% { opacity: 1; offset-distance: 0%; } 55.88% { opacity: 1; offset-distance: 100%; } 57.88%, 100% { opacity: 0; offset-distance: 100%; } }
+      .tx-t6 { offset-path: path('M301.5 638 H476.5'); offset-rotate: 0deg; animation: tx-t6 10.20s ease-in-out infinite both; }
+      @keyframes tx-t6 { 0%, 58.82% { opacity: 0; offset-distance: 0%; } 59.22% { opacity: 1; offset-distance: 0%; } 65.69% { opacity: 1; offset-distance: 100%; } 67.69%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="tx-title">트랜잭션을 세 조각으로 나눈 결제 요청</title>
+  <desc id="tx-desc">트랜잭션 1에서 주문 검증과 PENDING Payment INSERT를 약 10ms에 커밋하고 커넥션을 반환한다. 트랜잭션 밖에서 PG requestPayment를 최대 3초, Retry 없이 호출하는 동안 DB 커넥션을 점유하지 않는다. 트랜잭션 2에서 markRequested 또는 markFailed로 UPDATE하고 커밋한다.</desc>
+  <defs><marker id="tx-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="780" height="724" rx="14" fill="#ffffff"/>
+  <line x1="112.5" y1="102" x2="112.5" y2="704" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="42.1" y="30" width="140.8" height="72" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="112.5" y="52.9" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="600"><tspan x="112.5" dy="0">RequestPayment</tspan><tspan x="112.5" dy="18">UseCase</tspan><tspan x="112.5" dy="18">(트랜잭션 없음)</tspan></text>
+  <line x1="297.5" y1="102" x2="297.5" y2="704" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="242.1" y="30" width="110.7" height="72" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="297.5" y="52.9" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="600"><tspan x="297.5" dy="0">Payment</tspan><tspan x="297.5" dy="18">Transaction</tspan><tspan x="297.5" dy="18">Service</tspan></text>
+  <line x1="482.5" y1="66" x2="482.5" y2="704" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="446.5" y="30" width="71.9" height="36" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="482.5" y="52.9" font-size="14" fill="#9a3412" text-anchor="middle" font-weight="600">MySQL</text>
+  <line x1="667.5" y1="66" x2="667.5" y2="704" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="607.7" y="30" width="119.7" height="36" rx="8" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+  <text x="667.5" y="52.9" font-size="14" fill="#5b21b6" text-anchor="middle" font-weight="600">PG 시뮬레이터</text>
+  <g class="tx-s0">
+    <rect x="20" y="138" width="740" height="204" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="5 4" opacity="0.9"/>
+    <text x="32" y="160.4" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="600">🟦 트랜잭션 #1 (~10ms)</text>
+  </g>
+  <g class="tx-s3">
+    <rect x="20" y="352" width="740" height="166" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-dasharray="5 4" opacity="0.9"/>
+    <text x="32" y="374.4" font-size="12.5" fill="#9a3412" text-anchor="start" font-weight="600">🟧 트랜잭션 밖: 최대 3초 (Retry 없음)</text>
+  </g>
+  <g class="tx-s5">
+    <rect x="20" y="528" width="740" height="166" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="5 4" opacity="0.9"/>
+    <text x="32" y="550.4" font-size="12.5" fill="#065f46" text-anchor="start" font-weight="600">🟩 트랜잭션 #2 (~10ms)</text>
+  </g>
+  <g class="tx-s0">
+    <path d="M116.5 194 H291.5" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tx-m0)"/>
+    <text x="205" y="188.6" font-size="13" fill="#334155" text-anchor="middle">createPendingPayment()</text>
+  </g>
+  <g class="tx-s1">
+    <path d="M301.5 240 H476.5" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tx-m0)"/>
+    <text x="390" y="234.6" font-size="13" fill="#334155" text-anchor="middle">주문 검증 + Payment INSERT(PENDING)</text>
+  </g>
+  <g class="tx-s2">
+    <path d="M293.5 286 H118.5" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#tx-m0)"/>
+    <text x="205" y="280.6" font-size="13" fill="#334155" text-anchor="middle">{paymentId, amount}</text>
+    <rect x="407.8" y="298" width="149.5" height="30" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="482.5" y="317.6" font-size="13" fill="#065f46" text-anchor="middle">✅ 커밋. 커넥션 반환.</text>
+  </g>
+  <g class="tx-s3">
+    <path d="M116.5 416 H661.5" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tx-m0)"/>
+    <text x="390" y="410.6" font-size="13" fill="#334155" text-anchor="middle">requestPayment()</text>
+  </g>
+  <g class="tx-s4">
+    <path d="M663.5 462 H118.5" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#tx-m0)"/>
+    <text x="390" y="456.6" font-size="13" fill="#334155" text-anchor="middle">{transactionKey} 또는 실패</text>
+    <rect x="124.5" y="474" width="145.6" height="30" rx="6" fill="#fff7ed" stroke="#fb923c"/>
+    <text x="197.275" y="493.6" font-size="13" fill="#9a3412" text-anchor="middle">DB 커넥션 점유 없음</text>
+  </g>
+  <g class="tx-s5">
+    <path d="M116.5 592 H291.5" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tx-m0)"/>
+    <text x="205" y="586.5" font-size="13" fill="#334155" text-anchor="middle">markRequested() 또는 markFailed()</text>
+  </g>
+  <g class="tx-s6">
+    <path d="M301.5 638 H476.5" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#tx-m0)"/>
+    <text x="390" y="632.5" font-size="13" fill="#334155" text-anchor="middle">UPDATE payment</text>
+    <rect x="407.8" y="650" width="149.5" height="30" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="482.5" y="669.5" font-size="13" fill="#065f46" text-anchor="middle">✅ 커밋. 커넥션 반환.</text>
+  </g>
+  <circle class="tx-t0" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tx-t1" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tx-t2" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tx-t3" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tx-t4" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tx-t5" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="tx-t6" r="6" cx="0" cy="0" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

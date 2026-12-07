@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" role="img" aria-labelledby="wa-title wa-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .wa-s0 { animation: wa-s0 8.40s ease-in-out infinite both; }
+      @keyframes wa-s0 { 0% { opacity: 0.14; } 5.36% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wa-s1 { animation: wa-s1 8.40s ease-in-out infinite both; }
+      @keyframes wa-s1 { 0% { opacity: 0.14; } 15.48% { opacity: 0.14; } 20.83% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wa-s2 { animation: wa-s2 8.40s ease-in-out infinite both; }
+      @keyframes wa-s2 { 0% { opacity: 0.14; } 30.95% { opacity: 0.14; } 36.31% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wa-s3 { animation: wa-s3 8.40s ease-in-out infinite both; }
+      @keyframes wa-s3 { 0% { opacity: 0.14; } 46.43% { opacity: 0.14; } 51.79% { opacity: 1; } 94.05% { opacity: 1; } 100% { opacity: 0.14; } }
+      .wa-t0 { offset-path: path('M120 130 L203 130'); offset-rotate: 0deg; animation: wa-t0 8.40s ease-in-out infinite both; }
+      @keyframes wa-t0 { 0%, 15.48% { opacity: 0; offset-distance: 0%; } 15.88% { opacity: 1; offset-distance: 0%; } 26.67% { opacity: 1; offset-distance: 100%; } 28.67%, 100% { opacity: 0; offset-distance: 100%; } }
+      .wa-t1 { offset-path: path('M355 110 L473.2 60.8'); offset-rotate: 0deg; animation: wa-t1 8.40s ease-in-out infinite both; }
+      @keyframes wa-t1 { 0%, 30.95% { opacity: 0; offset-distance: 0%; } 31.35% { opacity: 1; offset-distance: 0%; } 42.14% { opacity: 1; offset-distance: 100%; } 44.14%, 100% { opacity: 0; offset-distance: 100%; } }
+      .wa-t2 { offset-path: path('M355 155 L483.1 204.3'); offset-rotate: 0deg; animation: wa-t2 8.40s ease-in-out infinite both; }
+      @keyframes wa-t2 { 0%, 46.43% { opacity: 0; offset-distance: 0%; } 46.83% { opacity: 1; offset-distance: 0%; } 57.62% { opacity: 1; offset-distance: 100%; } 59.62%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="wa-title">웹 앱이 클라이언트, DB, 외부 API 서버와 주고받는 경로</title>
+  <desc id="wa-desc">client에서 Web Application으로 화살표가 가고, Web Application에서 DB(Disk(File) I/O)와 API Server로 각각 화살표가 나간다.</desc>
+  <defs><marker id="wa-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="700" height="260" rx="14" fill="#ffffff"/>
+  <g class="wa-s1">
+    <path d="M120 130 L203 130" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#wa-m0)"/>
+  </g>
+  <g class="wa-s2">
+    <path d="M355 110 L473.2 60.8" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#wa-m0)"/>
+  </g>
+  <g class="wa-s3">
+    <path d="M355 155 L483.1 204.3" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#wa-m0)"/>
+  </g>
+  <g class="wa-s0">
+    <rect x="20" y="108" width="100" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="70" y="135.2" font-size="15" fill="#1e293b" text-anchor="middle">client</text>
+  </g>
+  <g class="wa-s1">
+    <rect x="205" y="99.8" width="150" height="60.5" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="280" y="125.1" font-size="15" fill="#1e3a8a" text-anchor="middle"><tspan x="280" dy="0">Web</tspan><tspan x="280" dy="20.2">Application</tspan></text>
+  </g>
+  <g class="wa-s2">
+    <rect x="475" y="29.8" width="170" height="60.5" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="560" y="55.1" font-size="15" fill="#9a3412" text-anchor="middle"><tspan x="560" dy="0">DB</tspan><tspan x="560" dy="20.2">(Disk(File) I/O)</tspan></text>
+  </g>
+  <g class="wa-s3">
+    <rect x="485" y="183" width="150" height="44" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="560" y="210.2" font-size="15" fill="#5b21b6" text-anchor="middle">API Server</text>
+  </g>
+  <circle class="wa-t0" r="6" cx="0" cy="0" fill="#60a5fa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="wa-t1" r="6" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="wa-t2" r="6" cx="0" cy="0" fill="#a78bfa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>
