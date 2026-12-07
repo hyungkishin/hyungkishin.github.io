@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 540" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif">
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .w7n5-s0 { animation: w7n5-s0 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s0 { 0% { opacity: 0.14; } 3.46% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s1 { animation: w7n5-s1 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s1 { 0% { opacity: 0.14; } 7.69% { opacity: 0.14; } 11.15% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s2 { animation: w7n5-s2 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s2 { 0% { opacity: 0.14; } 15.38% { opacity: 0.14; } 18.85% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s3 { animation: w7n5-s3 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s3 { 0% { opacity: 0.14; } 23.08% { opacity: 0.14; } 26.54% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s4 { animation: w7n5-s4 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s4 { 0% { opacity: 0.14; } 30.77% { opacity: 0.14; } 34.23% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s5 { animation: w7n5-s5 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s5 { 0% { opacity: 0.14; } 38.46% { opacity: 0.14; } 41.92% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s6 { animation: w7n5-s6 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s6 { 0% { opacity: 0.14; } 46.15% { opacity: 0.14; } 49.62% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s7 { animation: w7n5-s7 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s7 { 0% { opacity: 0.14; } 53.85% { opacity: 0.14; } 57.31% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s8 { animation: w7n5-s8 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s8 { 0% { opacity: 0.14; } 61.54% { opacity: 0.14; } 65% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-s9 { animation: w7n5-s9 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-s9 { 0% { opacity: 0.14; } 69.23% { opacity: 0.14; } 72.69% { opacity: 1; } 96.15% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n5-t0 { offset-path: path('M180 80 L210 80'); offset-rotate: 0deg; animation: w7n5-t0 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t0 { 0%, 7.69% { opacity: 0; offset-distance: 0%; } 8.19% { opacity: 1; offset-distance: 0%; } 12.69% { opacity: 1; offset-distance: 100%; } 14.69%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t1 { offset-path: path('M280 105 L280 125'); offset-rotate: 0deg; animation: w7n5-t1 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t1 { 0%, 15.38% { opacity: 0; offset-distance: 0%; } 15.88% { opacity: 1; offset-distance: 0%; } 20.38% { opacity: 1; offset-distance: 100%; } 22.38%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t2 { offset-path: path('M170 205 L210 205'); offset-rotate: 0deg; animation: w7n5-t2 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t2 { 0%, 23.08% { opacity: 0; offset-distance: 0%; } 23.58% { opacity: 1; offset-distance: 0%; } 28.08% { opacity: 1; offset-distance: 100%; } 30.08%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t3 { offset-path: path('M345 205 L400 195'); offset-rotate: 0deg; animation: w7n5-t3 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t3 { 0%, 30.77% { opacity: 0; offset-distance: 0%; } 31.27% { opacity: 1; offset-distance: 0%; } 35.77% { opacity: 1; offset-distance: 100%; } 37.77%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t4 { offset-path: path('M480 220 L480 305'); offset-rotate: 0deg; animation: w7n5-t4 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t4 { 0%, 38.46% { opacity: 0; offset-distance: 0%; } 38.96% { opacity: 1; offset-distance: 0%; } 43.46% { opacity: 1; offset-distance: 100%; } 45.46%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t5 { offset-path: path('M495 362 L495 378'); offset-rotate: 0deg; animation: w7n5-t5 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t5 { 0%, 46.15% { opacity: 0; offset-distance: 0%; } 46.65% { opacity: 1; offset-distance: 0%; } 51.15% { opacity: 1; offset-distance: 100%; } 53.15%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t6 { offset-path: path('M570 398 L615 398'); offset-rotate: 0deg; animation: w7n5-t6 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t6 { 0%, 53.85% { opacity: 0; offset-distance: 0%; } 54.35% { opacity: 1; offset-distance: 0%; } 58.85% { opacity: 1; offset-distance: 100%; } 60.85%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t7 { offset-path: path('M570 412 L615 440'); offset-rotate: 0deg; animation: w7n5-t7 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t7 { 0%, 61.54% { opacity: 0; offset-distance: 0%; } 62.04% { opacity: 1; offset-distance: 0%; } 66.54% { opacity: 1; offset-distance: 100%; } 68.54%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n5-t8 { offset-path: path('M210 410 L240 410'); offset-rotate: 0deg; animation: w7n5-t8 13.00s ease-in-out infinite both; }
+      @keyframes w7n5-t8 { 0%, 69.23% { opacity: 0; offset-distance: 0%; } 69.73% { opacity: 1; offset-distance: 0%; } 74.23% { opacity: 1; offset-distance: 100%; } 76.23%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<defs>
+    <filter id="shadow5">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arr5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+    <marker id="arr5p" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#533483"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="540" rx="12" fill="#ffffff"/>
+
+  <!-- commerce-api box -->
+  <rect x="20" y="20" width="340" height="230" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6" class="w7n5-s0"/>
+  <text x="40" y="44" fill="#1e40af" font-size="13" font-weight="700" class="w7n5-s0">commerce-api</text>
+
+  <rect x="40" y="60" width="140" height="40" rx="6" fill="#1a1a2e" filter="url(#shadow5)" class="w7n5-s0"/>
+  <text x="110" y="84" text-anchor="middle" fill="#e0e0e0" font-size="11" font-weight="600" class="w7n5-s0">POST /coupons/issue</text>
+
+  <line x1="180" y1="80" x2="210" y2="80" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s1"/>
+
+  <rect x="215" y="55" width="130" height="50" rx="6" fill="#16213e" filter="url(#shadow5)" class="w7n5-s1"/>
+  <text x="280" y="75" text-anchor="middle" fill="#e0e0e0" font-size="10" font-weight="600" class="w7n5-s1">issue_request +</text>
+  <text x="280" y="91" text-anchor="middle" fill="#6b7280" font-size="10" class="w7n5-s1">outbox INSERT (1 tx)</text>
+
+  <line x1="280" y1="105" x2="280" y2="125" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s2"/>
+
+  <rect x="230" y="128" width="100" height="36" rx="6" fill="#2d6a4f" class="w7n5-s2"/>
+  <text x="280" y="150" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600" class="w7n5-s2">✅ 202 Accepted</text>
+
+  <!-- Scheduler -->
+  <rect x="40" y="180" width="130" height="50" rx="6" fill="#16213e" filter="url(#shadow5)" class="w7n5-s2"/>
+  <text x="105" y="200" text-anchor="middle" fill="#e0e0e0" font-size="10" font-weight="600" class="w7n5-s2">⏰ OutboxRelay</text>
+  <text x="105" y="216" text-anchor="middle" fill="#6b7280" font-size="9" class="w7n5-s2">SKIP LOCKED 폴링</text>
+
+  <line x1="170" y1="205" x2="210" y2="205" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s3"/>
+
+  <rect x="215" y="185" width="130" height="40" rx="6" fill="#0f3460" filter="url(#shadow5)" class="w7n5-s3"/>
+  <text x="280" y="209" text-anchor="middle" fill="#e0e0e0" font-size="11" font-weight="600" class="w7n5-s3">📤 Kafka send (Avro)</text>
+
+  <!-- Kafka -->
+  <rect x="400" y="140" width="160" height="100" rx="10" fill="none" stroke="#533483" stroke-width="1.5" class="w7n5-s3"/>
+  <text x="420" y="164" fill="#6d28d9" font-size="13" font-weight="700" class="w7n5-s3">Kafka</text>
+
+  <line x1="345" y1="205" x2="400" y2="195" stroke="#533483" stroke-width="2" marker-end="url(#arr5p)" class="w7n5-s4"/>
+
+  <rect x="415" y="175" width="130" height="45" rx="6" fill="#533483" filter="url(#shadow5)" class="w7n5-s4"/>
+  <text x="480" y="193" text-anchor="middle" fill="#e0e0e0" font-size="10" font-weight="600" class="w7n5-s4">coupon-issue-requests</text>
+  <text x="480" y="209" text-anchor="middle" fill="#6b7280" font-size="9" class="w7n5-s4">key = couponId</text>
+
+  <!-- commerce-streamer box -->
+  <rect x="400" y="270" width="360" height="220" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6" class="w7n5-s4"/>
+  <text x="420" y="294" fill="#1e40af" font-size="13" font-weight="700" class="w7n5-s4">commerce-streamer</text>
+
+  <line x1="480" y1="220" x2="480" y2="305" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s5"/>
+
+  <rect x="420" y="308" width="150" height="40" rx="6" fill="#1a1a2e" filter="url(#shadow5)" class="w7n5-s5"/>
+  <text x="495" y="332" text-anchor="middle" fill="#e0e0e0" font-size="11" font-weight="600" class="w7n5-s5">CouponIssueConsumer</text>
+
+  <!-- ErrorHandlingDeserializer label -->
+  <text x="495" y="355" text-anchor="middle" fill="#6b7280" font-size="9" class="w7n5-s5">ErrorHandlingDeserializer</text>
+
+  <line x1="495" y1="362" x2="495" y2="378" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s6"/>
+
+  <rect x="420" y="380" width="150" height="50" rx="6" fill="#16213e" filter="url(#shadow5)" class="w7n5-s6"/>
+  <text x="495" y="400" text-anchor="middle" fill="#e0e0e0" font-size="10" font-weight="600" class="w7n5-s6">executeWithIdempotency</text>
+  <text x="495" y="416" text-anchor="middle" fill="#6b7280" font-size="9" class="w7n5-s6">@Transactional 멱등성 + 비즈니스 로직</text>
+
+  <!-- Branch: new -->
+  <line x1="570" y1="398" x2="615" y2="398" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s7"/>
+  <text x="592" y="391" fill="#2d6a4f" font-size="9" class="w7n5-s7">신규</text>
+  <rect x="620" y="378" width="120" height="40" rx="6" fill="#0f3460" filter="url(#shadow5)" class="w7n5-s7"/>
+  <text x="680" y="397" text-anchor="middle" fill="#e0e0e0" font-size="10" font-weight="600" class="w7n5-s7">수량 확인 + 차감</text>
+  <text x="680" y="411" text-anchor="middle" fill="#6b7280" font-size="9" class="w7n5-s7">+ 발급 + ack</text>
+
+  <!-- Branch: dup -->
+  <line x1="570" y1="412" x2="615" y2="440" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s8"/>
+  <text x="595" y="432" fill="#6b7280" font-size="9" class="w7n5-s8">중복</text>
+  <rect x="620" y="428" width="90" height="32" rx="6" fill="#4a4a4a" class="w7n5-s8"/>
+  <text x="665" y="448" text-anchor="middle" fill="#e0e0e0" font-size="10" class="w7n5-s8">skip + ack</text>
+
+  <!-- Polling box -->
+  <rect x="20" y="350" width="340" height="100" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6" class="w7n5-s8"/>
+  <text x="40" y="374" fill="#1e40af" font-size="13" font-weight="700" class="w7n5-s8">사용자 결과 조회</text>
+
+  <rect x="40" y="390" width="170" height="40" rx="6" fill="#1a1a2e" filter="url(#shadow5)" class="w7n5-s8"/>
+  <text x="125" y="414" text-anchor="middle" fill="#e0e0e0" font-size="11" font-weight="600" class="w7n5-s8">GET /issue/{requestId}</text>
+
+  <line x1="210" y1="410" x2="240" y2="410" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr5)" class="w7n5-s9"/>
+
+  <rect x="245" y="390" width="100" height="40" rx="6" fill="#16213e" filter="url(#shadow5)" class="w7n5-s9"/>
+  <text x="295" y="414" text-anchor="middle" fill="#e0e0e0" font-size="11" font-weight="600" class="w7n5-s9">status 확인</text>
+
+  <!-- Legend -->
+  <text x="390" y="515" text-anchor="middle" fill="#6b7280" font-size="10" class="w7n5-s9">acks=all, idempotence=true, manual ack, Avro + Schema Registry, ErrorHandlingDeserializer</text>
+  <circle class="w7n5-t0" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t1" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t2" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t3" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t4" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t5" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t6" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t7" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n5-t8" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

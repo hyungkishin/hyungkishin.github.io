@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" font-family="system-ui, -apple-system, sans-serif">
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .ad-s0 { animation: ad-s0 8.60s ease-in-out infinite both; }
+      @keyframes ad-s0 { 0% { opacity: 0.14; } 5.23% { opacity: 1; } 94.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ad-s1 { animation: ad-s1 8.60s ease-in-out infinite both; }
+      @keyframes ad-s1 { 0% { opacity: 0.14; } 16.28% { opacity: 0.14; } 21.51% { opacity: 1; } 94.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ad-s2 { animation: ad-s2 8.60s ease-in-out infinite both; }
+      @keyframes ad-s2 { 0% { opacity: 0.14; } 32.56% { opacity: 0.14; } 37.79% { opacity: 1; } 94.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ad-s3 { animation: ad-s3 8.60s ease-in-out infinite both; }
+      @keyframes ad-s3 { 0% { opacity: 0.14; } 48.84% { opacity: 0.14; } 54.07% { opacity: 1; } 94.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ad-t0 { offset-path: path('M380 160 L200 220'); offset-rotate: 0deg; animation: ad-t0 8.60s ease-in-out infinite both; }
+      @keyframes ad-t0 { 0%, 16.28% { opacity: 0; offset-distance: 0%; } 16.78% { opacity: 1; offset-distance: 0%; } 25.93% { opacity: 1; offset-distance: 100%; } 27.93%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ad-t1 { offset-path: path('M540 160 L720 220'); offset-rotate: 0deg; animation: ad-t1 8.60s ease-in-out infinite both; }
+      @keyframes ad-t1 { 0%, 32.56% { opacity: 0; offset-distance: 0%; } 33.06% { opacity: 1; offset-distance: 0%; } 42.21% { opacity: 1; offset-distance: 100%; } 44.21%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ad-t2 { offset-path: path('M 220 400 Q 90 430 90 480 Q 90 530 200 540'); offset-rotate: 0deg; animation: ad-t2 8.60s ease-in-out infinite both; }
+      @keyframes ad-t2 { 0%, 48.84% { opacity: 0; offset-distance: 0%; } 49.34% { opacity: 1; offset-distance: 0%; } 63.37% { opacity: 1; offset-distance: 100%; } 65.37%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ad-t3 { offset-path: path('M 200 540 Q 90 530 90 480 Q 90 430 220 400'); offset-rotate: 0deg; animation: ad-t3 8.60s ease-in-out infinite both; }
+      @keyframes ad-t3 { 0%, 65.12% { opacity: 0; offset-distance: 0%; } 65.62% { opacity: 1; offset-distance: 0%; } 79.65% { opacity: 1; offset-distance: 100%; } 81.65%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<rect width="920" height="600" fill="#ffffff"/>
+
+  <text x="460" y="36" fill="#1f2937" font-size="18" font-weight="600" text-anchor="middle">두 알림이 같은 뿌리에서 갈라지는 분기 + 자가증식 루프</text>
+  <text x="460" y="58" fill="#64748b" font-size="12" text-anchor="middle">사용자 메시지가 결함을 다시 트리거한다</text>
+
+  <defs>
+    <marker id="arrSplit" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrLoop" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <rect x="320" y="92" width="280" height="68" rx="10" fill="#f1f5f9" stroke="#ef4444" stroke-width="2" class="ad-s0"/>
+  <text x="460" y="118" fill="#ef4444" font-size="13" font-weight="600" text-anchor="middle" class="ad-s0">뿌리: 외부 인증 세션 덮어쓰기</text>
+  <text x="460" y="138" fill="#4b5563" font-size="11" text-anchor="middle" class="ad-s0">시나리오 A (dedup 누락) / B (status reset)</text>
+  <text x="460" y="154" fill="#64748b" font-size="11" text-anchor="middle" class="ad-s0">한 워크플로우에 세션이 두 벌 만들어진다</text>
+
+  <line x1="380" y1="160" x2="200" y2="220" stroke="#64748b" stroke-width="2" marker-end="url(#arrSplit)" class="ad-s1"/>
+  <line x1="540" y1="160" x2="720" y2="220" stroke="#64748b" stroke-width="2" marker-end="url(#arrSplit)" class="ad-s2"/>
+
+  <text x="270" y="194" fill="#4b5563" font-size="11" class="ad-s1">동기 거절</text>
+  <text x="650" y="194" fill="#4b5563" font-size="11" class="ad-s2">비동기 거절</text>
+
+  <g transform="translate(60, 230)" class="ad-s1">
+    <rect x="0" y="0" width="320" height="190" rx="10" fill="#f1f5f9" stroke="#f59e0b" stroke-width="2"/>
+    <text x="160" y="28" fill="#f59e0b" font-size="13" font-weight="600" text-anchor="middle">분기 1: sign API 동기 5xx</text>
+
+    <rect x="20" y="50" width="280" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+    <text x="30" y="71" fill="#4b5563" font-size="11">사용자 화면</text>
+    <text x="290" y="71" fill="#f59e0b" font-size="11" font-weight="600" text-anchor="end">"다시 시도하세요"</text>
+
+    <rect x="20" y="92" width="280" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+    <text x="30" y="113" fill="#4b5563" font-size="11">운영 알림</text>
+    <text x="290" y="113" fill="#f59e0b" font-size="11" font-weight="600" text-anchor="end">[ERROR] 인증 처리 실패</text>
+
+    <text x="160" y="148" fill="#4b5563" font-size="11" text-anchor="middle">즉시 발생: 사용자가 그 자리에서 봄</text>
+    <text x="160" y="168" fill="#64748b" font-size="11" text-anchor="middle">동기 호출 ExternalAuthClientException</text>
+  </g>
+
+  <g transform="translate(540, 230)" class="ad-s2">
+    <rect x="0" y="0" width="320" height="190" rx="10" fill="#f1f5f9" stroke="#a78bfa" stroke-width="2"/>
+    <text x="160" y="28" fill="#a78bfa" font-size="13" font-weight="600" text-anchor="middle">분기 2: 수집 단계 INVALID_SESSION</text>
+
+    <rect x="20" y="50" width="280" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+    <text x="30" y="71" fill="#4b5563" font-size="11">사용자 화면</text>
+    <text x="290" y="71" fill="#a78bfa" font-size="11" font-weight="600" text-anchor="end">즉시 안 보임</text>
+
+    <rect x="20" y="92" width="280" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+    <text x="30" y="113" fill="#4b5563" font-size="11">운영 알림</text>
+    <text x="290" y="113" fill="#a78bfa" font-size="11" font-weight="600" text-anchor="end">errorCode INVALID_SESSION</text>
+
+    <text x="160" y="148" fill="#4b5563" font-size="11" text-anchor="middle">sign 통과 후 비동기 수집 단계</text>
+    <text x="160" y="168" fill="#64748b" font-size="11" text-anchor="middle">자동 재시도 제외 대상</text>
+  </g>
+
+  <rect x="60" y="450" width="800" height="118" rx="10" fill="#f1f5f9" stroke="#ef4444" stroke-width="2" class="ad-s3"/>
+  <text x="460" y="478" fill="#ef4444" font-size="14" font-weight="600" text-anchor="middle" class="ad-s3">자가증식 루프: 사용자 메시지가 결함을 다시 트리거</text>
+
+  <text x="460" y="506" fill="#4b5563" font-size="12" text-anchor="middle" class="ad-s3">"다시 시도하세요" → 사용자가 인증요청 재클릭 또는 사전설문 재제출</text>
+  <text x="460" y="526" fill="#4b5563" font-size="12" text-anchor="middle" class="ad-s3">→ 시나리오 A/B 재현 → 같은 결함 재발현 → 같은 메시지 재노출</text>
+  <text x="460" y="548" fill="#64748b" font-size="11" text-anchor="middle" class="ad-s3">알림 카운트가 0으로 수렴하지 않고 산발적으로 계속 찍히는 이유</text>
+
+  <path d="M 220 400 Q 90 430 90 480 Q 90 530 200 540" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrLoop)" class="ad-s3"/>
+  <circle class="ad-t0" r="6" cx="0" cy="0" fill="#f59e0b" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ad-t1" r="6" cx="0" cy="0" fill="#a78bfa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ad-t2" r="6" cx="0" cy="0" fill="#ef4444" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ad-t3" r="6" cx="0" cy="0" fill="#ef4444" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

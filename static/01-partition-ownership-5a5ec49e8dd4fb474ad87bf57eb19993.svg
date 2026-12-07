@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="partition-title partition-desc">
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .po-s0 { animation: po-s0 10.50s ease-in-out infinite both; }
+      @keyframes po-s0 { 0% { opacity: 0.14; } 4.29% { opacity: 1; } 95.24% { opacity: 1; } 100% { opacity: 0.14; } }
+      .po-s1 { animation: po-s1 10.50s ease-in-out infinite both; }
+      @keyframes po-s1 { 0% { opacity: 0.14; } 14.29% { opacity: 0.14; } 18.57% { opacity: 1; } 95.24% { opacity: 1; } 100% { opacity: 0.14; } }
+      .po-s2 { animation: po-s2 10.50s ease-in-out infinite both; }
+      @keyframes po-s2 { 0% { opacity: 0.14; } 28.57% { opacity: 0.14; } 32.86% { opacity: 1; } 95.24% { opacity: 1; } 100% { opacity: 0.14; } }
+      .po-s3 { animation: po-s3 10.50s ease-in-out infinite both; }
+      @keyframes po-s3 { 0% { opacity: 0.14; } 42.86% { opacity: 0.14; } 47.14% { opacity: 1; } 95.24% { opacity: 1; } 100% { opacity: 0.14; } }
+      .po-s4 { animation: po-s4 10.50s ease-in-out infinite both; }
+      @keyframes po-s4 { 0% { opacity: 0.14; } 57.14% { opacity: 0.14; } 61.43% { opacity: 1; } 95.24% { opacity: 1; } 100% { opacity: 0.14; } }
+      .po-t0 { offset-path: path('M220 269 H255 V219 H300'); offset-rotate: 0deg; animation: po-t0 10.50s ease-in-out infinite both; }
+      @keyframes po-t0 { 0%, 14.29% { opacity: 0; offset-distance: 0%; } 14.79% { opacity: 1; offset-distance: 0%; } 19.29% { opacity: 1; offset-distance: 100%; } 21.29%, 100% { opacity: 0; offset-distance: 100%; } }
+      .po-t1 { offset-path: path('M220 269 H255 V219 H300'); offset-rotate: 0deg; animation: po-t1 10.50s ease-in-out infinite both; }
+      @keyframes po-t1 { 0%, 20.71% { opacity: 0; offset-distance: 0%; } 21.21% { opacity: 1; offset-distance: 0%; } 25.71% { opacity: 1; offset-distance: 100%; } 27.71%, 100% { opacity: 0; offset-distance: 100%; } }
+      .po-t2 { offset-path: path('M220 333 H255 V406 H300'); offset-rotate: 0deg; animation: po-t2 10.50s ease-in-out infinite both; }
+      @keyframes po-t2 { 0%, 28.57% { opacity: 0; offset-distance: 0%; } 29.07% { opacity: 1; offset-distance: 0%; } 33.57% { opacity: 1; offset-distance: 100%; } 35.57%, 100% { opacity: 0; offset-distance: 100%; } }
+      .po-t3 { offset-path: path('M220 333 H255 V406 H300'); offset-rotate: 0deg; animation: po-t3 10.50s ease-in-out infinite both; }
+      @keyframes po-t3 { 0%, 35% { opacity: 0; offset-distance: 0%; } 35.5% { opacity: 1; offset-distance: 0%; } 40% { opacity: 1; offset-distance: 100%; } 42%, 100% { opacity: 0; offset-distance: 100%; } }
+      .po-t4 { offset-path: path('M606 233 H720'); offset-rotate: 0deg; animation: po-t4 10.50s ease-in-out infinite both; }
+      @keyframes po-t4 { 0%, 42.86% { opacity: 0; offset-distance: 0%; } 43.36% { opacity: 1; offset-distance: 0%; } 52.86% { opacity: 1; offset-distance: 100%; } 54.86%, 100% { opacity: 0; offset-distance: 100%; } }
+      .po-t5 { offset-path: path('M606 410 H720'); offset-rotate: 0deg; animation: po-t5 10.50s ease-in-out infinite both; }
+      @keyframes po-t5 { 0%, 42.86% { opacity: 0; offset-distance: 0%; } 43.36% { opacity: 1; offset-distance: 0%; } 52.86% { opacity: 1; offset-distance: 100%; } 54.86%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<title id="partition-title">키별 기록 순서와 컨슈머의 파티션 담당</title>
+  <desc id="partition-desc">계좌 A의 이벤트 A1과 A2는 파티션 P0에 오프셋 40과 41로 기록되고 컨슈머 1이 읽는다. 계좌 B의 B1과 B2는 P1의 오프셋 8과 9로 기록되고 컨슈머 2가 읽는다. 두 컨슈머는 같은 일반 컨슈머 그룹이다. 서로 다른 파티션 사이의 전체 순서는 보장하지 않는다.</desc>
+  <defs>
+    <marker id="partition-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+  </defs>
+  <style>
+    text{font-family:Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#0f172a;font-size:22px}
+    .caption{fill:#475569;font-size:20px}
+    .title{font-size:30px;font-weight:700}
+    .heading{font-size:24px;font-weight:700}
+    .blue{fill:#1d4ed8}.green{fill:#047857}
+  </style>
+  <rect x="1" y="1" width="958" height="598" rx="24" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+  <text class="title" x="40" y="52">같은 키의 기록은 한 파티션에서 이어진다</text>
+  <text class="caption" x="40" y="88">A와 B가 서로 다른 파티션에 매핑된 예: 기록 순서와 발생 시각은 별개</text>
+
+  <rect x="40" y="207" width="180" height="188" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" class="po-s0"/>
+  <text class="heading po-s0" x="130" y="249" text-anchor="middle">프로듀서</text>
+  <text x="130" y="293" text-anchor="middle" class="blue po-s0">계좌 A: A1, A2</text>
+  <text x="130" y="333" text-anchor="middle" class="green po-s0">계좌 B: B1, B2</text>
+  <text class="caption po-s0" x="130" y="370" text-anchor="middle">키로 목적지 선택</text>
+
+  <path d="M220 269 H255 V219 H296" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#partition-arrow)" class="po-s1"/>
+  <path d="M220 333 H255 V406 H296" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#partition-arrow)" class="po-s2"/>
+
+  <rect x="306" y="146" width="300" height="146" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" class="po-s1"/>
+  <text class="heading blue po-s1" x="330" y="183">파티션 P0</text>
+  <path d="M330 204 H582" stroke="#bfdbfe" stroke-width="2" class="po-s1"/>
+  <text x="344" y="239" class="blue po-s1">A1</text>
+  <text x="445" y="239" class="blue po-s1">→</text>
+  <text x="533" y="239" class="blue po-s1">A2</text>
+  <text class="caption po-s1" x="344" y="272">offset 40</text>
+  <text class="caption po-s1" x="505" y="272">41</text>
+
+  <rect x="306" y="333" width="300" height="146" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" class="po-s2"/>
+  <text class="heading green po-s2" x="330" y="370">파티션 P1</text>
+  <path d="M330 391 H582" stroke="#a7f3d0" stroke-width="2" class="po-s2"/>
+  <text x="344" y="426" class="green po-s2">B1</text>
+  <text x="445" y="426" class="green po-s2">→</text>
+  <text x="533" y="426" class="green po-s2">B2</text>
+  <text class="caption po-s2" x="344" y="459">offset 8</text>
+  <text class="caption po-s2" x="505" y="459">9</text>
+
+  <rect x="704" y="126" width="216" height="372" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6" class="po-s3"/>
+  <text class="caption po-s3" x="812" y="158" text-anchor="middle">같은 컨슈머 그룹</text>
+  <rect x="728" y="183" width="168" height="99" rx="14" fill="#fff" stroke="#93c5fd" stroke-width="2" class="po-s3"/>
+  <text class="heading po-s3" x="812" y="224" text-anchor="middle">컨슈머 1</text>
+  <text class="caption po-s3" x="812" y="258" text-anchor="middle">P0 담당</text>
+  <rect x="728" y="361" width="168" height="99" rx="14" fill="#fff" stroke="#6ee7b7" stroke-width="2" class="po-s3"/>
+  <text class="heading po-s3" x="812" y="402" text-anchor="middle">컨슈머 2</text>
+  <text class="caption po-s3" x="812" y="436" text-anchor="middle">P1 담당</text>
+  <path d="M606 233 H716" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#partition-arrow)" class="po-s3"/>
+  <path d="M606 410 H716" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#partition-arrow)" class="po-s3"/>
+
+  <text x="40" y="542" font-weight="600" class="po-s4">일반 그룹: 한 파티션을 같은 시점에 한 컨슈머가 담당</text>
+  <text class="caption po-s4" x="40" y="576">파티션 간 순서는 보장되지 않는다. 복제본을 늘려도 파티션 수는 같다.</text>
+  <circle class="po-t0" r="7" cx="0" cy="0" fill="#2563eb" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="po-t1" r="7" cx="0" cy="0" fill="#2563eb" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="po-t2" r="7" cx="0" cy="0" fill="#059669" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="po-t3" r="7" cx="0" cy="0" fill="#059669" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="po-t4" r="7" cx="0" cy="0" fill="#2563eb" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="po-t5" r="7" cx="0" cy="0" fill="#059669" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>

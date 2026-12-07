@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" font-family="system-ui, -apple-system, sans-serif">
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .ctv-s0 { animation: ctv-s0 10.40s ease-in-out infinite both; }
+      @keyframes ctv-s0 { 0% { opacity: 0.14; } 4.33% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ctv-s1 { animation: ctv-s1 10.40s ease-in-out infinite both; }
+      @keyframes ctv-s1 { 0% { opacity: 0.14; } 11.54% { opacity: 0.14; } 15.87% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ctv-s2 { animation: ctv-s2 10.40s ease-in-out infinite both; }
+      @keyframes ctv-s2 { 0% { opacity: 0.14; } 23.08% { opacity: 0.14; } 27.4% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ctv-s3 { animation: ctv-s3 10.40s ease-in-out infinite both; }
+      @keyframes ctv-s3 { 0% { opacity: 0.14; } 34.62% { opacity: 0.14; } 38.94% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ctv-s4 { animation: ctv-s4 10.40s ease-in-out infinite both; }
+      @keyframes ctv-s4 { 0% { opacity: 0.14; } 46.15% { opacity: 0.14; } 50.48% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ctv-s5 { animation: ctv-s5 10.40s ease-in-out infinite both; }
+      @keyframes ctv-s5 { 0% { opacity: 0.14; } 57.69% { opacity: 0.14; } 62.02% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .ctv-w0 { transform-box: fill-box; transform-origin: left center; animation: ctv-s0 10.40s ease-in-out infinite both, ctv-w0 10.40s linear infinite both; }
+      @keyframes ctv-w0 { 0%, 0% { transform: scaleX(0.02); } 9.81% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .ctv-w1 { transform-box: fill-box; transform-origin: left center; animation: ctv-s1 10.40s ease-in-out infinite both, ctv-w1 10.40s linear infinite both; }
+      @keyframes ctv-w1 { 0%, 11.54% { transform: scaleX(0.02); } 21.35% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .ctv-w2 { transform-box: fill-box; transform-origin: left center; animation: ctv-s2 10.40s ease-in-out infinite both, ctv-w2 10.40s linear infinite both; }
+      @keyframes ctv-w2 { 0%, 23.08% { transform: scaleX(0.02); } 32.88% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .ctv-w3 { transform-box: fill-box; transform-origin: left center; animation: ctv-s3 10.40s ease-in-out infinite both, ctv-w3 10.40s linear infinite both; }
+      @keyframes ctv-w3 { 0%, 34.62% { transform: scaleX(0.02); } 44.42% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .ctv-w4 { transform-box: fill-box; transform-origin: left center; animation: ctv-s4 10.40s ease-in-out infinite both, ctv-w4 10.40s linear infinite both; }
+      @keyframes ctv-w4 { 0%, 46.15% { transform: scaleX(0.02); } 55.96% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .ctv-t0 { offset-path: path('M80 130 H200'); offset-rotate: 0deg; animation: ctv-t0 10.40s ease-in-out infinite both; }
+      @keyframes ctv-t0 { 0%, 0% { opacity: 0; offset-distance: 0%; } 0.5% { opacity: 1; offset-distance: 0%; } 10.1% { opacity: 1; offset-distance: 100%; } 12.1%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ctv-t1 { offset-path: path('M80 130 H320'); offset-rotate: 0deg; animation: ctv-t1 10.40s ease-in-out infinite both; }
+      @keyframes ctv-t1 { 0%, 11.54% { opacity: 0; offset-distance: 0%; } 12.04% { opacity: 1; offset-distance: 0%; } 21.63% { opacity: 1; offset-distance: 100%; } 23.63%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ctv-t2 { offset-path: path('M80 130 H460'); offset-rotate: 0deg; animation: ctv-t2 10.40s ease-in-out infinite both; }
+      @keyframes ctv-t2 { 0%, 23.08% { opacity: 0; offset-distance: 0%; } 23.58% { opacity: 1; offset-distance: 0%; } 33.17% { opacity: 1; offset-distance: 100%; } 35.17%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ctv-t3 { offset-path: path('M80 130 H660'); offset-rotate: 0deg; animation: ctv-t3 10.40s ease-in-out infinite both; }
+      @keyframes ctv-t3 { 0%, 34.62% { opacity: 0; offset-distance: 0%; } 35.12% { opacity: 1; offset-distance: 0%; } 44.71% { opacity: 1; offset-distance: 100%; } 46.71%, 100% { opacity: 0; offset-distance: 100%; } }
+      .ctv-t4 { offset-path: path('M80 130 H840'); offset-rotate: 0deg; animation: ctv-t4 10.40s ease-in-out infinite both; }
+      @keyframes ctv-t4 { 0%, 46.15% { opacity: 0; offset-distance: 0%; } 46.65% { opacity: 1; offset-distance: 0%; } 56.25% { opacity: 1; offset-distance: 100%; } 58.25%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<rect width="920" height="460" fill="#ffffff"/>
+
+  <text x="460" y="36" fill="#1f2937" font-size="18" font-weight="600" text-anchor="middle">curl -w 시간 변수: 어느 단계에서 시간을 쓰는가</text>
+  <text x="460" y="58" fill="#64748b" font-size="12" text-anchor="middle">각 변수는 "0부터 ~까지의 누적 시간"이다</text>
+
+  <!-- Timeline base -->
+  <g transform="translate(80, 130)">
+    <line x1="0" y1="0" x2="760" y2="0" stroke="#9ca3af" stroke-width="2"/>
+
+    <!-- Tick marks -->
+    <line x1="0"   y1="-6" x2="0"   y2="6" stroke="#9ca3af" stroke-width="2"/>
+    <line x1="120" y1="-6" x2="120" y2="6" stroke="#9ca3af" stroke-width="2"/>
+    <line x1="240" y1="-6" x2="240" y2="6" stroke="#9ca3af" stroke-width="2"/>
+    <line x1="380" y1="-6" x2="380" y2="6" stroke="#9ca3af" stroke-width="2"/>
+    <line x1="580" y1="-6" x2="580" y2="6" stroke="#9ca3af" stroke-width="2"/>
+    <line x1="760" y1="-6" x2="760" y2="6" stroke="#9ca3af" stroke-width="2"/>
+
+    <!-- Stage labels (above) -->
+    <text x="60"  y="-16" fill="#4b5563" font-size="11" text-anchor="middle">DNS</text>
+    <text x="180" y="-16" fill="#4b5563" font-size="11" text-anchor="middle">TCP</text>
+    <text x="310" y="-16" fill="#4b5563" font-size="11" text-anchor="middle">TLS</text>
+    <text x="480" y="-16" fill="#4b5563" font-size="11" text-anchor="middle">첫 바이트 대기</text>
+    <text x="670" y="-16" fill="#4b5563" font-size="11" text-anchor="middle">응답 수신</text>
+
+    <!-- Variable bars (stacked horizontally below timeline) -->
+    <!-- time_namelookup -->
+    <rect x="0" y="30" width="120" height="22" rx="3" fill="#38bdf8" class="ctv-s0 ctv-w0"/>
+    <text x="60" y="46" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle" class="ctv-s0">time_namelookup</text>
+
+    <!-- time_connect -->
+    <rect x="0" y="62" width="240" height="22" rx="3" fill="#a78bfa" class="ctv-s1 ctv-w1"/>
+    <text x="120" y="78" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle" class="ctv-s1">time_connect (DNS + TCP)</text>
+
+    <!-- time_appconnect -->
+    <rect x="0" y="94" width="380" height="22" rx="3" fill="#f59e0b" class="ctv-s2 ctv-w2"/>
+    <text x="190" y="110" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle" class="ctv-s2">time_appconnect (+ TLS handshake)</text>
+
+    <!-- time_starttransfer -->
+    <rect x="0" y="126" width="580" height="22" rx="3" fill="#10b981" class="ctv-s3 ctv-w3"/>
+    <text x="290" y="142" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle" class="ctv-s3">time_starttransfer (첫 바이트 도착)</text>
+
+    <!-- time_total -->
+    <rect x="0" y="158" width="760" height="22" rx="3" fill="#ef4444" class="ctv-s4 ctv-w4"/>
+    <text x="380" y="174" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle" class="ctv-s4">time_total (+ 응답 수신 완료)</text>
+  </g>
+
+  <!-- Legend / interpretation -->
+  <g transform="translate(80, 360)" class="ctv-s5">
+    <rect x="0" y="0" width="760" height="80" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+    <text x="20" y="24" fill="#1f2937" font-size="12" font-weight="600">진단 가이드</text>
+    <text x="20" y="44" fill="#4b5563" font-size="11">• namelookup이 큼 → DNS 조회 시간 확인</text>
+    <text x="20" y="60" fill="#4b5563" font-size="11">• appconnect - connect가 큼 → TLS 연결 시간 확인</text>
+    <text x="400" y="44" fill="#4b5563" font-size="11">• starttransfer - appconnect가 큼 → 요청 전송부터 첫 바이트까지</text>
+    <text x="400" y="60" fill="#4b5563" font-size="11">• total - starttransfer가 큼 → 첫 바이트 이후 응답 수신 시간</text>
+  </g>
+  <circle class="ctv-t0" r="6" cx="0" cy="0" fill="#38bdf8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ctv-t1" r="6" cx="0" cy="0" fill="#a78bfa" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ctv-t2" r="6" cx="0" cy="0" fill="#f59e0b" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ctv-t3" r="6" cx="0" cy="0" fill="#10b981" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="ctv-t4" r="6" cx="0" cy="0" fill="#ef4444" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>
