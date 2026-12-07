@@ -74,30 +74,7 @@ cache miss가 나는 순간 풀스캔이 그대로 터지니까, 인덱스부터
 
 쿼리 패턴은 6개입니다.
 
-```mermaid
-graph LR
-    subgraph "필터 조건"
-        A["브랜드 지정<br/>brand_id = ?"]
-        B["전체<br/>brand_id 없음"]
-    end
-    subgraph "정렬 기준"
-        C["최신순<br/>created_at DESC"]
-        D["인기순<br/>like_count DESC"]
-        E["가격순<br/>price ASC"]
-    end
-    A --- C
-    A --- D
-    A --- E
-    B --- C
-    B --- D
-    B --- E
-
-    style A fill:#1a73e8,stroke:#1a73e8,color:#fff
-    style B fill:#6c757d,stroke:#6c757d,color:#fff
-    style C fill:#d93025,stroke:#d93025,color:#fff
-    style D fill:#d93025,stroke:#d93025,color:#fff
-    style E fill:#d93025,stroke:#d93025,color:#fff
-```
+![필터 2가지와 정렬 3가지를 잇는 선 하나가 쿼리 패턴 하나다.](./02-query-patterns.svg)
 
 2(필터) x 3(정렬) = 6개 조합.
 인덱스를 6개 만들 수도 있었습니다.
@@ -190,19 +167,7 @@ MySQL 8.0에서는 정상 동작이고 성능 차이도 없습니다.
 
 좋아요 수로 정렬하려면 그 값이 어딘가에 있어야 합니다.
 
-```mermaid
-graph TD
-    A["A. 정규화 유지<br/>JOIN + COUNT"] -->|"10만 × 50만 JOIN<br/>500ms~2초"| X["탈락"]
-    B["B. 비정규화<br/>product.like_count 컬럼"] -->|"컬럼 하나 읽기<br/>< 1ms"| Y["채택 ✓"]
-    C["C. Materialized View<br/>별도 집계 테이블"] -->|"현 규모에 과함<br/>배치/이벤트 동기화 필요"| Z["탈락"]
-
-    style A fill:#c62828,stroke:#c62828,color:#fff
-    style B fill:#2e7d32,stroke:#2e7d32,color:#fff
-    style C fill:#c62828,stroke:#c62828,color:#fff
-    style X fill:#424242,stroke:#424242,color:#fff
-    style Y fill:#1b5e20,stroke:#1b5e20,color:#fff
-    style Z fill:#424242,stroke:#424242,color:#fff
-```
+![좋아요 수를 둘 곳 세 가지 중 컬럼 하나만 읽는 비정규화를 채택했다.](./03-like-count-options.svg)
 
 B를 선택한 건, 읽기 성능만이 아니라 **동기화 전략이 단순**하기 때문입니다.
 
@@ -220,23 +185,7 @@ UPDATE product SET like_count = like_count - 1 WHERE id = ? AND like_count > 0
 그런데 같은 사용자가 같은 상품에 좋아요를 두 번 누르면?  
 count가 2가 되면 안 됩니다.
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant UseCase
-    participant likes as likes 테이블
-    participant product as product 테이블
-
-    Client->>UseCase: 좋아요 요청
-    UseCase->>likes: INSERT IGNORE INTO likes (unique 제약)
-    alt 최초 좋아요 (INSERT 성공)
-        likes-->>UseCase: inserted = true
-        UseCase->>product: like_count + 1
-    else 중복 요청 (unique 위반)
-        likes-->>UseCase: inserted = false
-        Note right of UseCase: count 변경 안 함
-    end
-```
+![중복 요청은 likes의 unique 제약에 걸려 inserted가 false가 되고, like_count는 그대로다.](./04-idempotent-like.svg)
 
 멱등성을 애플리케이션 `if`문이 아니라 DB unique constraint가 보장합니다.
 
@@ -301,31 +250,7 @@ Cache-Aside 패턴입니다.
 
 ### 의존 방향: Port/Adapter
 
-```mermaid
-graph TB
-    subgraph "Application Layer"
-        UC["GetProductUseCase"]
-        PORT["ProductCachePort<br/><i>interface</i>"]
-    end
-    subgraph "Infrastructure Layer"
-        ADAPTER["ProductCacheAdapter<br/><i>RedisTemplate</i>"]
-        REDIS[("Redis<br/>master / replica")]
-    end
-    subgraph "Test"
-        FAKE["FakeProductCachePort<br/><i>HashMap</i>"]
-    end
-
-    UC --> PORT
-    ADAPTER -.->|implements| PORT
-    FAKE -.->|implements| PORT
-    ADAPTER --> REDIS
-
-    style UC fill:#1565c0,stroke:#1565c0,color:#fff
-    style PORT fill:#0d47a1,stroke:#0d47a1,color:#fff
-    style ADAPTER fill:#e65100,stroke:#e65100,color:#fff
-    style REDIS fill:#b71c1c,stroke:#b71c1c,color:#fff
-    style FAKE fill:#2e7d32,stroke:#2e7d32,color:#fff
-```
+![UseCase는 ProductCachePort만 알고, Redis 어댑터와 테스트용 Fake가 같은 Port를 구현한다.](./05-port-adapter.svg)
 
 Application 계층의 `ProductCachePort`가 인터페이스입니다.  
 UseCase는 Redis를 모릅니다.
@@ -377,24 +302,7 @@ fun add(userId: Long, productId: Long) {
 
 **문제는 롤백입니다.**
 
-```mermaid
-sequenceDiagram
-    participant TX as @Transactional
-    participant DB as MySQL
-    participant Redis as Redis
-
-    Note over TX,Redis: 정상 케이스: 문제 없음
-    TX->>DB: UPDATE like_count + 1
-    TX->>Redis: DEL product:detail:42
-    TX->>DB: COMMIT ✓
-
-    Note over TX,Redis: 롤백 케이스: 정합성 깨짐
-    TX->>DB: UPDATE like_count + 1
-    TX->>Redis: DEL product:detail:42
-    TX->>DB: ROLLBACK ✗
-    Note right of Redis: DB는 원래대로<br/>캐시는 이미 삭제됨
-    Note right of Redis: → 다음 조회에서 불필요한<br/>cache miss 발생
-```
+![트랜잭션 안에서 캐시를 지우면 롤백 뒤에도 캐시는 이미 삭제된 상태로 남는다.](./06-rollback-evict.svg)
 
 트랜잭션이 롤백되면 DB는 원래대로인데,  
 **캐시는 이미 삭제된 상태**입니다.
@@ -425,26 +333,7 @@ class ProductCacheEventListener(
 }
 ```
 
-```mermaid
-sequenceDiagram
-    participant UC as UseCase
-    participant DB as MySQL
-    participant EV as EventListener
-    participant Redis as Redis
-
-    UC->>DB: UPDATE like_count + 1
-    UC->>UC: publishEvent(CacheEvictEvent)
-    Note right of UC: 이벤트는 아직 대기 중
-    UC->>DB: COMMIT ✓
-    DB-->>EV: 커밋 완료 통지
-    EV->>Redis: DEL product:detail:42 ✓
-
-    Note over UC,Redis: 롤백 시
-    UC->>DB: UPDATE like_count + 1
-    UC->>UC: publishEvent(CacheEvictEvent)
-    UC->>DB: ROLLBACK ✗
-    Note right of EV: 리스너 실행 안 됨<br/>캐시 그대로 유지 ✓
-```
+![AFTER_COMMIT 리스너는 커밋 완료 통지를 받은 뒤에만 Redis 키를 지운다. 롤백이면 실행되지 않는다.](./07-after-commit.svg)
 
 커밋이 확정된 후에만 캐시를 삭제합니다.  
 롤백되면 리스너가 실행되지 않습니다.  
@@ -510,34 +399,7 @@ Like 도메인이 Product 캐시 구현을 몰라도 되게 됐습니다.
 
 수정/삭제 UseCase에도 evict 이벤트를 추가했습니다.
 
-```mermaid
-graph LR
-    subgraph "캐시 무효화 트리거"
-        A["좋아요 추가"]
-        B["좋아요 취소"]
-        C["상품 수정"]
-        D["상품 삭제"]
-    end
-
-    E["ProductCacheEvictEvent"]
-    F["ProductCacheEventListener<br/>@AFTER_COMMIT"]
-    G["Redis DEL"]
-
-    A --> E
-    B --> E
-    C --> E
-    D --> E
-    E --> F
-    F --> G
-
-    style A fill:#1565c0,stroke:#1565c0,color:#fff
-    style B fill:#1565c0,stroke:#1565c0,color:#fff
-    style C fill:#e65100,stroke:#e65100,color:#fff
-    style D fill:#c62828,stroke:#c62828,color:#fff
-    style E fill:#37474f,stroke:#37474f,color:#fff
-    style F fill:#37474f,stroke:#37474f,color:#fff
-    style G fill:#b71c1c,stroke:#b71c1c,color:#fff
-```
+![좋아요 추가와 취소, 상품 수정과 삭제가 모두 같은 이벤트를 거쳐 Redis DEL로 이어진다.](./08-evict-triggers.svg)
 
 캐시를 도입할 때 가장 흔한 실수가 **무효화 누락**입니다.
 데이터를 변경하는 모든 경로를 찾아야 합니다.
@@ -547,36 +409,7 @@ graph LR
 
 ## 전체 흐름: Before → After
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant U as UseCase
-    participant R as Redis
-    participant M as MySQL
-
-    rect rgb(80, 20, 20)
-        Note over C,M: AS-IS: 매 요청마다 Full Scan
-        C->>U: 상품 목록 요청
-        U->>M: SELECT * (type: ALL, 추정 99,203 rows, 27ms)
-        M-->>C: 응답
-    end
-
-    rect rgb(20, 60, 20)
-        Note over C,M: TO-BE: Cache Hit
-        C->>U: 상품 목록 요청
-        U->>R: GET product:list:... (< 1ms)
-        R-->>C: 캐시 응답
-    end
-
-    rect rgb(20, 40, 80)
-        Note over C,M: TO-BE: Cache Miss
-        C->>U: 상품 목록 요청
-        U->>R: GET → null
-        U->>M: SELECT * (type: ref, 추정 2,000 rows, 1ms)
-        U->>R: SET (TTL 5분)
-        M-->>C: 응답
-    end
-```
+![같은 상품 목록 요청이 AS-IS에서는 Full Scan, TO-BE에서는 캐시 hit나 인덱스를 타는 miss로 끝난다.](./09-before-after.svg)
 
 ---
 
@@ -647,19 +480,7 @@ Offset 기반이든 Cursor 기반이든 넣어야 합니다.
 
 그리고 이 비용 배분에는 순서가 있었습니다.
 
-```mermaid
-graph TD
-    A["1. 비정규화<br/>like_count 컬럼 확보"] --> B["2. 인덱스<br/>정렬 컬럼에 인덱스"]
-    B --> C["3. 쿼리 최적화<br/>불필요한 JOIN 제거"]
-    C --> D["4. 캐시<br/>Redis cache-aside"]
-    D --> E["5. 무효화 안전성<br/>AFTER_COMMIT"]
-
-    style A fill:#0d47a1,stroke:#0d47a1,color:#fff
-    style B fill:#1565c0,stroke:#1565c0,color:#fff
-    style C fill:#1976d2,stroke:#1976d2,color:#fff
-    style D fill:#e65100,stroke:#e65100,color:#fff
-    style E fill:#bf360c,stroke:#bf360c,color:#fff
-```
+![비정규화, 인덱스, 쿼리 최적화, 캐시, 무효화 안전성 순서로 비용을 들였다.](./10-cost-order.svg)
 
 비정규화로 정렬 컬럼을 확보하고  
 인덱스로 읽을 범위를 줄이고
