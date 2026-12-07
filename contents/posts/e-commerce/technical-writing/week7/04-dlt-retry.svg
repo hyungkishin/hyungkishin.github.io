@@ -1,5 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif">
-  <defs>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .w7n4-s0 { animation: w7n4-s0 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s0 { 0% { opacity: 0.14; } 4.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n4-s1 { animation: w7n4-s1 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s1 { 0% { opacity: 0.14; } 10% { opacity: 0.14; } 14.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n4-s2 { animation: w7n4-s2 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s2 { 0% { opacity: 0.14; } 20% { opacity: 0.14; } 24.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n4-s3 { animation: w7n4-s3 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s3 { 0% { opacity: 0.14; } 30% { opacity: 0.14; } 34.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n4-s4 { animation: w7n4-s4 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s4 { 0% { opacity: 0.14; } 40% { opacity: 0.14; } 44.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n4-s5 { animation: w7n4-s5 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s5 { 0% { opacity: 0.14; } 50% { opacity: 0.14; } 54.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0.14; } }
+      .w7n4-s6 { animation: w7n4-s6 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-s6 { 0% { opacity: 0.14; } 60% { opacity: 0.14; } 64.5% { opacity: 0.8; } 95% { opacity: 0.8; } 100% { opacity: 0.14; } }
+      .w7n4-t0 { offset-path: path('M120 90 L150 90'); offset-rotate: 0deg; animation: w7n4-t0 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-t0 { 0%, 10% { opacity: 0; offset-distance: 0%; } 10.5% { opacity: 1; offset-distance: 0%; } 16.5% { opacity: 1; offset-distance: 100%; } 18.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n4-t1 { offset-path: path('M255 78 L300 55'); offset-rotate: 0deg; animation: w7n4-t1 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-t1 { 0%, 20% { opacity: 0; offset-distance: 0%; } 20.5% { opacity: 1; offset-distance: 0%; } 26.5% { opacity: 1; offset-distance: 100%; } 28.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n4-t2 { offset-path: path('M255 100 L300 120'); offset-rotate: 0deg; animation: w7n4-t2 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-t2 { 0%, 30% { opacity: 0; offset-distance: 0%; } 30.5% { opacity: 1; offset-distance: 0%; } 36.5% { opacity: 1; offset-distance: 100%; } 38.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n4-t3 { offset-path: path('M 355 100 Q 355 75, 305 55'); offset-rotate: 0deg; animation: w7n4-t3 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-t3 { 0%, 40% { opacity: 0; offset-distance: 0%; } 40.5% { opacity: 1; offset-distance: 0%; } 46.5% { opacity: 1; offset-distance: 100%; } 48.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n4-t4 { offset-path: path('M405 124 L440 124'); offset-rotate: 0deg; animation: w7n4-t4 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-t4 { 0%, 50% { opacity: 0; offset-distance: 0%; } 50.5% { opacity: 1; offset-distance: 0%; } 56.5% { opacity: 1; offset-distance: 100%; } 58.5%, 100% { opacity: 0; offset-distance: 100%; } }
+      .w7n4-t5 { offset-path: path('M515 124 L535 100'); offset-rotate: 0deg; animation: w7n4-t5 10.00s ease-in-out infinite both; }
+      @keyframes w7n4-t5 { 0%, 60% { opacity: 0; offset-distance: 0%; } 60.5% { opacity: 1; offset-distance: 0%; } 66.5% { opacity: 1; offset-distance: 100%; } 68.5%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<defs>
     <filter id="shadow4">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
     </filter>
@@ -17,42 +47,48 @@
   <rect width="600" height="200" rx="12" fill="#ffffff"/>
 
   <!-- Node 1: 메시지 수신 -->
-  <rect x="20" y="66" width="100" height="48" rx="8" fill="#1a1a2e" filter="url(#shadow4)"/>
-  <text x="70" y="94" text-anchor="middle" fill="#e0e0e0" font-size="12" font-weight="600">📩 수신</text>
+  <rect x="20" y="66" width="100" height="48" rx="8" fill="#1a1a2e" filter="url(#shadow4)" class="w7n4-s0"/>
+  <text x="70" y="94" text-anchor="middle" fill="#e0e0e0" font-size="12" font-weight="600" class="w7n4-s0">📩 수신</text>
 
-  <line x1="120" y1="90" x2="150" y2="90" stroke="#4a5568" stroke-width="2" marker-end="url(#arr4)"/>
+  <line x1="120" y1="90" x2="150" y2="90" stroke="#4a5568" stroke-width="2" marker-end="url(#arr4)" class="w7n4-s1"/>
 
   <!-- Node 2: 처리 시도 -->
-  <rect x="155" y="66" width="100" height="48" rx="8" fill="#16213e" filter="url(#shadow4)"/>
-  <text x="205" y="94" text-anchor="middle" fill="#e0e0e0" font-size="12" font-weight="600">⚙️ 처리</text>
+  <rect x="155" y="66" width="100" height="48" rx="8" fill="#16213e" filter="url(#shadow4)" class="w7n4-s1"/>
+  <text x="205" y="94" text-anchor="middle" fill="#e0e0e0" font-size="12" font-weight="600" class="w7n4-s1">⚙️ 처리</text>
 
   <!-- Success -->
-  <line x1="255" y1="78" x2="300" y2="55" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arr4g)"/>
-  <text x="278" y="60" fill="#2d6a4f" font-size="10">성공</text>
-  <rect x="305" y="35" width="70" height="36" rx="6" fill="#2d6a4f" filter="url(#shadow4)"/>
-  <text x="340" y="57" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">✅ ACK</text>
+  <line x1="255" y1="78" x2="300" y2="55" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arr4g)" class="w7n4-s2"/>
+  <text x="278" y="60" fill="#2d6a4f" font-size="10" class="w7n4-s2">성공</text>
+  <rect x="305" y="35" width="70" height="36" rx="6" fill="#2d6a4f" filter="url(#shadow4)" class="w7n4-s2"/>
+  <text x="340" y="57" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600" class="w7n4-s2">✅ ACK</text>
 
   <!-- Fail → Retry -->
-  <line x1="255" y1="100" x2="300" y2="120" stroke="#b8860b" stroke-width="2" marker-end="url(#arr4)"/>
-  <text x="278" y="118" fill="#b8860b" font-size="10">실패</text>
-  <rect x="305" y="100" width="100" height="48" rx="8" fill="#b8860b" filter="url(#shadow4)"/>
-  <text x="355" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">🔄 재시도 1~3</text>
+  <line x1="255" y1="100" x2="300" y2="120" stroke="#b8860b" stroke-width="2" marker-end="url(#arr4)" class="w7n4-s3"/>
+  <text x="278" y="118" fill="#b8860b" font-size="10" class="w7n4-s3">실패</text>
+  <rect x="305" y="100" width="100" height="48" rx="8" fill="#b8860b" filter="url(#shadow4)" class="w7n4-s3"/>
+  <text x="355" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600" class="w7n4-s3">🔄 재시도 1~3</text>
 
   <!-- Retry → Success -->
-  <path d="M 355 100 Q 355 75, 305 55" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arr4g)"/>
-  <text x="345" y="78" fill="#2d6a4f" font-size="9">성공</text>
+  <path d="M 355 100 Q 355 75, 305 55" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arr4g)" class="w7n4-s4"/>
+  <text x="345" y="78" fill="#2d6a4f" font-size="9" class="w7n4-s4">성공</text>
 
   <!-- Retry → DLT -->
-  <line x1="405" y1="124" x2="440" y2="124" stroke="#e94560" stroke-width="2" marker-end="url(#arr4r)"/>
-  <text x="423" y="117" fill="#e94560" font-size="9">3회 초과</text>
-  <rect x="445" y="100" width="70" height="48" rx="8" fill="#e94560" filter="url(#shadow4)"/>
-  <text x="480" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">💀 DLT</text>
+  <line x1="405" y1="124" x2="440" y2="124" stroke="#e94560" stroke-width="2" marker-end="url(#arr4r)" class="w7n4-s5"/>
+  <text x="423" y="117" fill="#e94560" font-size="9" class="w7n4-s5">3회 초과</text>
+  <rect x="445" y="100" width="70" height="48" rx="8" fill="#e94560" filter="url(#shadow4)" class="w7n4-s5"/>
+  <text x="480" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600" class="w7n4-s5">💀 DLT</text>
 
   <!-- DLT → offset -->
-  <line x1="515" y1="124" x2="535" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr4g)"/>
-  <rect x="538" y="76" width="50" height="36" rx="6" fill="#2d6a4f" opacity="0.8"/>
-  <text x="563" y="98" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">offset↑</text>
+  <line x1="515" y1="124" x2="535" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr4g)" class="w7n4-s6"/>
+  <rect x="538" y="76" width="50" height="36" rx="6" fill="#2d6a4f" opacity="0.8" class="w7n4-s6"/>
+  <text x="563" y="98" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600" class="w7n4-s6">offset↑</text>
 
   <!-- Caption -->
-  <text x="300" y="185" text-anchor="middle" fill="#6b7280" font-size="11">3회 실패하면 DLT로 격리하고, 다음 메시지 처리를 계속한다</text>
+  <text x="300" y="185" text-anchor="middle" fill="#6b7280" font-size="11" class="w7n4-s6">3회 실패하면 DLT로 격리하고, 다음 메시지 처리를 계속한다</text>
+  <circle class="w7n4-t0" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n4-t1" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n4-t2" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n4-t3" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n4-t4" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="w7n4-t5" r="6" cx="0" cy="0" fill="#e94560" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
