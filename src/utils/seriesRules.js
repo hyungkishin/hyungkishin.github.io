@@ -28,6 +28,7 @@ const SERIES_RULES = [
       "/books/keyword-study/02-jvm-gc/",
       "/books/keyword-study/03-jit-hardware/",
       "/books/keyword-study/04-deep-dive/",
+      "/books/keyword-study/05-blocking-io/",
     ],
   },
   {
