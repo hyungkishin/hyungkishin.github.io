@@ -1,5 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">
-  <defs>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .om-s0 { animation: om-s0 10.40s ease-in-out infinite both; }
+      @keyframes om-s0 { 0% { opacity: 0.14; } 4.33% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .om-s1 { animation: om-s1 10.40s ease-in-out infinite both; }
+      @keyframes om-s1 { 0% { opacity: 0.14; } 11.54% { opacity: 0.14; } 15.87% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .om-s2 { animation: om-s2 10.40s ease-in-out infinite both; }
+      @keyframes om-s2 { 0% { opacity: 0.14; } 23.08% { opacity: 0.14; } 27.4% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .om-s3 { animation: om-s3 10.40s ease-in-out infinite both; }
+      @keyframes om-s3 { 0% { opacity: 0.14; } 34.62% { opacity: 0.14; } 38.94% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .om-s4 { animation: om-s4 10.40s ease-in-out infinite both; }
+      @keyframes om-s4 { 0% { opacity: 0.14; } 46.15% { opacity: 0.14; } 50.48% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .om-s5 { animation: om-s5 10.40s ease-in-out infinite both; }
+      @keyframes om-s5 { 0% { opacity: 0.14; } 57.69% { opacity: 0.14; } 62.02% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .om-t0 { offset-path: path('M386 171 H416'); offset-rotate: 0deg; animation: om-t0 10.40s ease-in-out infinite both; }
+      @keyframes om-t0 { 0%, 11.54% { opacity: 0; offset-distance: 0%; } 12.04% { opacity: 1; offset-distance: 0%; } 17.02% { opacity: 1; offset-distance: 100%; } 19.02%, 100% { opacity: 0; offset-distance: 100%; } }
+      .om-t1 { offset-path: path('M386 225 H416'); offset-rotate: 0deg; animation: om-t1 10.40s ease-in-out infinite both; }
+      @keyframes om-t1 { 0%, 23.08% { opacity: 0; offset-distance: 0%; } 23.58% { opacity: 1; offset-distance: 0%; } 28.56% { opacity: 1; offset-distance: 100%; } 30.56%, 100% { opacity: 0; offset-distance: 100%; } }
+      .om-t2 { offset-path: path('M386 279 H416'); offset-rotate: 0deg; animation: om-t2 10.40s ease-in-out infinite both; }
+      @keyframes om-t2 { 0%, 34.62% { opacity: 0; offset-distance: 0%; } 35.12% { opacity: 1; offset-distance: 0%; } 40.1% { opacity: 1; offset-distance: 100%; } 42.1%, 100% { opacity: 0; offset-distance: 100%; } }
+      .om-t3 { offset-path: path('M386 333 H416'); offset-rotate: 0deg; animation: om-t3 10.40s ease-in-out infinite both; }
+      @keyframes om-t3 { 0%, 46.15% { opacity: 0; offset-distance: 0%; } 46.65% { opacity: 1; offset-distance: 0%; } 51.63% { opacity: 1; offset-distance: 100%; } 53.63%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<defs>
     <linearGradient id="bgOwn" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="1" stop-color="#f1f5f9"/>
@@ -12,28 +36,32 @@
   <text x="40" y="76" font-size="19" font-weight="700" fill="#1e293b">그 값을 바꾸고 진실을 확정하는 곳은 따로 있다.</text>
 
   <!-- 열 머리 -->
-  <text x="380" y="130" font-size="13.5" font-weight="700" fill="#7c3aed" text-anchor="end">진실을 확정하는 곳</text>
-  <text x="422" y="130" font-size="13.5" font-weight="700" fill="#64748b">보관하거나 파생해서 읽는 곳</text>
+  <text x="380" y="130" font-size="13.5" font-weight="700" fill="#7c3aed" text-anchor="end" class="om-s0">진실을 확정하는 곳</text>
+  <text x="422" y="130" font-size="13.5" font-weight="700" fill="#64748b" class="om-s0">보관하거나 파생해서 읽는 곳</text>
 
   <!-- 좌우를 가르는 경계. 데이터 흐름이 아니라 소유의 경계선이다 -->
-  <line x1="401" y1="112" x2="401" y2="352" stroke="#7c3aed" stroke-opacity="0.4" stroke-width="2"/>
+  <line x1="401" y1="112" x2="401" y2="352" stroke="#7c3aed" stroke-opacity="0.4" stroke-width="2" class="om-s0"/>
 
   <!-- 1 -->
-  <text x="380" y="176" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end">서버 데이터</text>
-  <text x="422" y="176" font-size="15" fill="#475569">Query Cache와 화면</text>
+  <text x="380" y="176" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end" class="om-s1">서버 데이터</text>
+  <text x="422" y="176" font-size="15" fill="#475569" class="om-s1">Query Cache와 화면</text>
 
   <!-- 2 -->
-  <text x="380" y="230" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end">URL 검색 조건</text>
-  <text x="422" y="230" font-size="15" fill="#475569">query key, API 요청, 필터 UI</text>
+  <text x="380" y="230" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end" class="om-s2">URL 검색 조건</text>
+  <text x="422" y="230" font-size="15" fill="#475569" class="om-s2">query key, API 요청, 필터 UI</text>
 
   <!-- 3 -->
-  <text x="380" y="284" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end">Store의 ID 목록</text>
-  <text x="422" y="284" font-size="15" fill="#475569">장바구니 개수와 상품 포함 여부</text>
+  <text x="380" y="284" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end" class="om-s3">Store의 ID 목록</text>
+  <text x="422" y="284" font-size="15" fill="#475569" class="om-s3">장바구니 개수와 상품 포함 여부</text>
 
   <!-- 4 -->
-  <text x="380" y="338" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end">입력 중인 값</text>
-  <text x="422" y="338" font-size="15" fill="#475569">글자 수, 검증 결과, 버튼 상태</text>
+  <text x="380" y="338" font-size="16.5" font-weight="600" fill="#6d28d9" text-anchor="end" class="om-s4">입력 중인 값</text>
+  <text x="422" y="338" font-size="15" fill="#475569" class="om-s4">글자 수, 검증 결과, 버튼 상태</text>
 
-  <text x="40" y="398" font-size="13.5" fill="#64748b">오른쪽은 값을 보관하거나 표현하지만 진실을 확정하지 않는다.</text>
-  <text x="40" y="420" font-size="13.5" fill="#64748b">다시 계산할 수 있는 값은 별도의 원본으로 저장하지 않는다.</text>
+  <text x="40" y="398" font-size="13.5" fill="#64748b" class="om-s5">오른쪽은 값을 보관하거나 표현하지만 진실을 확정하지 않는다.</text>
+  <text x="40" y="420" font-size="13.5" fill="#64748b" class="om-s5">다시 계산할 수 있는 값은 별도의 원본으로 저장하지 않는다.</text>
+  <circle class="om-t0" r="5" cx="0" cy="0" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="om-t1" r="5" cx="0" cy="0" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="om-t2" r="5" cx="0" cy="0" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="om-t3" r="5" cx="0" cy="0" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
