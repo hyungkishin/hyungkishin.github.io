@@ -77,4 +77,4 @@ main : 오늘도 커피 3 잔 ...
 
 <span id="article-section-3"></span>
 
-![일반 함수가 반환되는 순서와 코루틴이 멈췄다가 다시 실행되는 순서](img_1.png)
+![일반 함수가 반환되는 순서와 코루틴이 멈췄다가 다시 실행되는 순서](./02-function-vs-coroutine.svg)
