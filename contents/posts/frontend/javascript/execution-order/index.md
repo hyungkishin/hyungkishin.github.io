@@ -200,19 +200,7 @@ evaluated // 0
 
 `target`이 `null`이면 대괄호 안의 표현식이 아예 평가되지 않는다. 인덱스 계산에 부수 효과를 넣어 두면 그 효과도 함께 사라진다. 메서드 호출도 마찬가지라 `logger?.write(buildMessage())`에서 `logger`가 없으면 `buildMessage`도 실행되지 않는다.
 
-```mermaid
-flowchart TD
-  A["left OP right"] --> B{"연산자"}
-  B -->|"&&"| C{"left 가 참 같은 값인가"}
-  B -->|"||"| D{"left 가 참 같은 값인가"}
-  B -->|"??"| E{"left 가 null 또는 undefined 인가"}
-  C -->|아니오| F["right 실행 안 함<br/>left 반환"]
-  C -->|예| G["right 실행<br/>right 반환"]
-  D -->|예| F
-  D -->|아니오| G
-  E -->|아니오| F
-  E -->|예| G
-```
+![&&와 ||는 left가 참 같은 값인지, ??는 left가 null 또는 undefined인지 보고 right 실행 여부를 정한다.](./02-short-circuit.svg)
 
 > 단축 평가는 조건문이 아니라 값 선택이다. 선택되지 않은 쪽은 실행되지 않는다. 실행되지 않은 코드는 실패도 하지 않는다.
 
