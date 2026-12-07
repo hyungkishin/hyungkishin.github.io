@@ -1,5 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="920" height="540" fill="#ffffff"/>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .qba-s0 { animation: qba-s0 11.60s ease-in-out infinite both; }
+      @keyframes qba-s0 { 0% { opacity: 0.14; } 3.88% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-s1 { animation: qba-s1 11.60s ease-in-out infinite both; }
+      @keyframes qba-s1 { 0% { opacity: 0.14; } 10.34% { opacity: 0.14; } 14.22% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-s2 { animation: qba-s2 11.60s ease-in-out infinite both; }
+      @keyframes qba-s2 { 0% { opacity: 0.14; } 20.69% { opacity: 0.14; } 24.57% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-s3 { animation: qba-s3 11.60s ease-in-out infinite both; }
+      @keyframes qba-s3 { 0% { opacity: 0.14; } 31.03% { opacity: 0.14; } 34.91% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-s4 { animation: qba-s4 11.60s ease-in-out infinite both; }
+      @keyframes qba-s4 { 0% { opacity: 0.14; } 41.38% { opacity: 0.14; } 45.26% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-s5 { animation: qba-s5 11.60s ease-in-out infinite both; }
+      @keyframes qba-s5 { 0% { opacity: 0.14; } 51.72% { opacity: 0.14; } 55.6% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-s6 { animation: qba-s6 11.60s ease-in-out infinite both; }
+      @keyframes qba-s6 { 0% { opacity: 0.14; } 62.07% { opacity: 0.14; } 65.95% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0.14; } }
+      .qba-g0 { animation: qba-s2 11.60s ease-in-out infinite both, qba-g0 11.60s ease-in-out infinite both; }
+      @keyframes qba-g0 { 0%, 23.28% { filter: none; } 27.92%, 28.02% { filter: drop-shadow(0 0 5px #ef4444); } 32.76%, 100% { filter: none; } }
+      .qba-g1 { animation: qba-s4 11.60s ease-in-out infinite both, qba-g1 11.60s ease-in-out infinite both; }
+      @keyframes qba-g1 { 0%, 54.31% { filter: none; } 58.95%, 59.05% { filter: drop-shadow(0 0 5px #f59e0b); } 63.79%, 100% { filter: none; } }
+      .qba-t0 { offset-path: path('M220 170 L220 206'); offset-rotate: 0deg; animation: qba-t0 11.60s ease-in-out infinite both; }
+      @keyframes qba-t0 { 0%, 10.34% { opacity: 0; offset-distance: 0%; } 10.84% { opacity: 1; offset-distance: 0%; } 15.26% { opacity: 1; offset-distance: 100%; } 17.26%, 100% { opacity: 0; offset-distance: 100%; } }
+      .qba-t1 { offset-path: path('M220 270 L220 306'); offset-rotate: 0deg; animation: qba-t1 11.60s ease-in-out infinite both; }
+      @keyframes qba-t1 { 0%, 20.69% { opacity: 0; offset-distance: 0%; } 21.19% { opacity: 1; offset-distance: 0%; } 25.6% { opacity: 1; offset-distance: 100%; } 27.6%, 100% { opacity: 0; offset-distance: 100%; } }
+      .qba-t2 { offset-path: path('M700 170 L700 206'); offset-rotate: 0deg; animation: qba-t2 11.60s ease-in-out infinite both; }
+      @keyframes qba-t2 { 0%, 41.38% { opacity: 0; offset-distance: 0%; } 41.88% { opacity: 1; offset-distance: 0%; } 46.29% { opacity: 1; offset-distance: 100%; } 48.29%, 100% { opacity: 0; offset-distance: 100%; } }
+      .qba-t3 { offset-path: path('M700 270 L700 306'); offset-rotate: 0deg; animation: qba-t3 11.60s ease-in-out infinite both; }
+      @keyframes qba-t3 { 0%, 51.72% { opacity: 0; offset-distance: 0%; } 52.22% { opacity: 1; offset-distance: 0%; } 59.74% { opacity: 1; offset-distance: 100%; } 61.74%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<rect width="920" height="540" fill="#ffffff"/>
 
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -16,49 +46,53 @@
   <text x="460" y="36" fill="#1f2937" font-size="18" font-weight="600" text-anchor="middle">큐 동작 BEFORE vs AFTER: 거부에서 지연으로</text>
 
   <!-- ===== LEFT: BEFORE ===== -->
-  <text x="220" y="80" fill="#ef4444" font-size="14" font-weight="600" text-anchor="middle">변경 전 ThreadPoolTaskExecutor</text>
+  <text x="220" y="80" fill="#ef4444" font-size="14" font-weight="600" text-anchor="middle" class="qba-s0">변경 전 ThreadPoolTaskExecutor</text>
 
   <!-- caller -->
-  <rect x="80" y="110" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2"/>
-  <text x="220" y="135" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle">submit × 6,300</text>
-  <text x="220" y="153" fill="#4b5563" font-size="11" text-anchor="middle">listener 가 task 를 던진다</text>
+  <rect x="80" y="110" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2" class="qba-s0"/>
+  <text x="220" y="135" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle" class="qba-s0">submit × 6,300</text>
+  <text x="220" y="153" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s0">listener 가 task 를 던진다</text>
 
   <!-- bounded queue -->
-  <rect x="80" y="210" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#a78bfa" stroke-width="2"/>
-  <text x="220" y="235" fill="#a78bfa" font-size="12" font-weight="600" text-anchor="middle">유계 큐 (queueCapacity = K)</text>
-  <text x="220" y="253" fill="#4b5563" font-size="11" text-anchor="middle">꽉 차면 더 받지 않는다</text>
+  <rect x="80" y="210" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#a78bfa" stroke-width="2" class="qba-s1"/>
+  <text x="220" y="235" fill="#a78bfa" font-size="12" font-weight="600" text-anchor="middle" class="qba-s1">유계 큐 (queueCapacity = K)</text>
+  <text x="220" y="253" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s1">꽉 차면 더 받지 않는다</text>
 
   <!-- reject -->
-  <rect x="80" y="310" width="280" height="80" rx="10" fill="#f1f5f9" stroke="#ef4444" stroke-width="2"/>
-  <text x="220" y="338" fill="#ef4444" font-size="13" font-weight="600" text-anchor="middle">TaskRejectedException</text>
-  <text x="220" y="358" fill="#4b5563" font-size="11" text-anchor="middle">거부 = 영구 유실</text>
-  <text x="220" y="375" fill="#ef4444" font-size="12" font-weight="600" text-anchor="middle">5,235건 ✕</text>
+  <rect x="80" y="310" width="280" height="80" rx="10" fill="#f1f5f9" stroke="#ef4444" stroke-width="2" class="qba-s2 qba-g0"/>
+  <text x="220" y="338" fill="#ef4444" font-size="13" font-weight="600" text-anchor="middle" class="qba-s2">TaskRejectedException</text>
+  <text x="220" y="358" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s2">거부 = 영구 유실</text>
+  <text x="220" y="375" fill="#ef4444" font-size="12" font-weight="600" text-anchor="middle" class="qba-s2">5,235건 ✕</text>
 
-  <line x1="220" y1="170" x2="220" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="220" y1="270" x2="220" y2="306" stroke="#ef4444" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="220" y1="170" x2="220" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" class="qba-s1"/>
+  <line x1="220" y1="270" x2="220" y2="306" stroke="#ef4444" stroke-width="2" marker-end="url(#arrRed)" class="qba-s2"/>
 
   <!-- ===== RIGHT: AFTER ===== -->
-  <text x="700" y="80" fill="#10b981" font-size="14" font-weight="600" text-anchor="middle">변경 후 SimpleAsyncTaskExecutor + VT</text>
+  <text x="700" y="80" fill="#10b981" font-size="14" font-weight="600" text-anchor="middle" class="qba-s3">변경 후 SimpleAsyncTaskExecutor + VT</text>
 
-  <rect x="560" y="110" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2"/>
-  <text x="700" y="135" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle">submit × 6,300</text>
-  <text x="700" y="153" fill="#4b5563" font-size="11" text-anchor="middle">동일하게 listener 가 던진다</text>
+  <rect x="560" y="110" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2" class="qba-s3"/>
+  <text x="700" y="135" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle" class="qba-s3">submit × 6,300</text>
+  <text x="700" y="153" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s3">동일하게 listener 가 던진다</text>
 
-  <rect x="560" y="210" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#f59e0b" stroke-width="2"/>
-  <text x="700" y="235" fill="#f59e0b" font-size="12" font-weight="600" text-anchor="middle">concurrencyLimit = 50, caller 블로킹</text>
-  <text x="700" y="253" fill="#4b5563" font-size="11" text-anchor="middle">초과분은 caller 가 잠깐 막힌다</text>
+  <rect x="560" y="210" width="280" height="60" rx="10" fill="#f1f5f9" stroke="#f59e0b" stroke-width="2" class="qba-s4 qba-g1"/>
+  <text x="700" y="235" fill="#f59e0b" font-size="12" font-weight="600" text-anchor="middle" class="qba-s4">concurrencyLimit = 50, caller 블로킹</text>
+  <text x="700" y="253" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s4">초과분은 caller 가 잠깐 막힌다</text>
 
-  <rect x="560" y="310" width="280" height="80" rx="10" fill="#f1f5f9" stroke="#10b981" stroke-width="2"/>
-  <text x="700" y="338" fill="#10b981" font-size="13" font-weight="600" text-anchor="middle">Virtual Thread 로 실행</text>
-  <text x="700" y="358" fill="#4b5563" font-size="11" text-anchor="middle">거부 대신 대기 (지연으로 흡수)</text>
-  <text x="700" y="375" fill="#10b981" font-size="12" font-weight="600" text-anchor="middle">재실행 큐 거부 0건</text>
+  <rect x="560" y="310" width="280" height="80" rx="10" fill="#f1f5f9" stroke="#10b981" stroke-width="2" class="qba-s5"/>
+  <text x="700" y="338" fill="#10b981" font-size="13" font-weight="600" text-anchor="middle" class="qba-s5">Virtual Thread 로 실행</text>
+  <text x="700" y="358" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s5">거부 대신 대기 (지연으로 흡수)</text>
+  <text x="700" y="375" fill="#10b981" font-size="12" font-weight="600" text-anchor="middle" class="qba-s5">재실행 큐 거부 0건</text>
 
-  <line x1="700" y1="170" x2="700" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="700" y1="270" x2="700" y2="306" stroke="#10b981" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="700" y1="170" x2="700" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" class="qba-s4"/>
+  <line x1="700" y1="270" x2="700" y2="306" stroke="#10b981" stroke-width="2" marker-end="url(#arrGreen)" class="qba-s5"/>
 
   <!-- ===== Bottom note ===== -->
-  <rect x="80" y="430" width="760" height="80" rx="10" fill="#f1f5f9" stroke="#9ca3af" stroke-width="1"/>
-  <text x="460" y="458" fill="#1f2937" font-size="12" font-weight="600" text-anchor="middle">한계</text>
-  <text x="460" y="478" fill="#4b5563" font-size="11" text-anchor="middle">외부 API(Slack/Amplitude) 가 느려지면 caller 가 막혀서 배치 전체가 정체된다.</text>
-  <text x="460" y="494" fill="#4b5563" font-size="11" text-anchor="middle">거부 0건은 처리 완료나 pod 종료 뒤 복구를 뜻하지 않는다. 메모리 큐의 이벤트는 여전히 pod과 함께 사라진다.</text>
+  <rect x="80" y="430" width="760" height="80" rx="10" fill="#f1f5f9" stroke="#9ca3af" stroke-width="1" class="qba-s6"/>
+  <text x="460" y="458" fill="#1f2937" font-size="12" font-weight="600" text-anchor="middle" class="qba-s6">한계</text>
+  <text x="460" y="478" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s6">외부 API(Slack/Amplitude) 가 느려지면 caller 가 막혀서 배치 전체가 정체된다.</text>
+  <text x="460" y="494" fill="#4b5563" font-size="11" text-anchor="middle" class="qba-s6">거부 0건은 처리 완료나 pod 종료 뒤 복구를 뜻하지 않는다. 메모리 큐의 이벤트는 여전히 pod과 함께 사라진다.</text>
+  <circle class="qba-t0" r="6" cx="0" cy="0" fill="#38bdf8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="qba-t1" r="6" cx="0" cy="0" fill="#ef4444" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="qba-t2" r="6" cx="0" cy="0" fill="#38bdf8" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="qba-t3" r="6" cx="0" cy="0" fill="#10b981" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
