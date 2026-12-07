@@ -168,14 +168,7 @@ public void tokens(String type, Integer count) {
 
 세션 하나로 인사부터 상담원 전환까지 10턴을 이어서 돌렸다. 요청 하나가 지나는 전체 경로는 이렇다.
 
-```mermaid
-flowchart TD
-    A["요청 /api/v1/assistant"] --> B["RateLimitFilter : 60초 30건"]
-    B --> C{"Handoff 인가"}
-    C -- 예 --> D["전환 안내 : LLM 호출 없음"]
-    C -- 아니오 --> E["Advisor 체인 5 → 100"]
-    E --> F["응답 : 실패 시 fallback 문구"]
-```
+![요청은 RateLimitFilter를 지나 Handoff면 전환 안내로, 아니면 Advisor 체인으로 간다.](./01-request-path.svg)
 
 10턴 모두 HTTP 200을 반환했고 응답에 스택트레이스는 포함되지 않았다. Tool 호출, RAG 정책 응답, 인젝션 차단, 상담원 전환도 관찰됐다. 그러나 응답 내용까지 검토하니 임의의 고객센터 번호 생성과 취소 Tool 호출 누락이 남아 있었다. HTTP 성공 여부만으로 상담 품질을 판단할 수는 없었다.
 
