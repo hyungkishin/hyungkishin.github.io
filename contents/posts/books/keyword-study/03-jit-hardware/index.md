@@ -2,7 +2,7 @@
 title: "키워드 학습 3편: JIT과 하드웨어"
 description: "딱 한 번 호출되는 main은 언제 컴파일될까? PrintCompilation 출력의 % 한 글자에서 시작해 『Optimizing Cloud Native Java』 6장과 7장의 키워드 35개를 스스로 묻고 답한 노트."
 date: 2026-11-11
-update: 2026-11-11
+update: 2026-12-08
 tags:
   - 독서
   - JVM
@@ -226,7 +226,7 @@ OS 스케줄러는 실행 가능한 스레드를 실행 큐에 두고 시간 조
 
 작은 I/O를 자주 하면? 전환 비용이 쌓인다. 버퍼링으로 횟수를 줄인다. `strace -c -p <pid>`로 시스템 콜 횟수와 시간을 집계한다.
 
-blocking 상태는 어디서 보일까? `vmstat`의 `b`(I/O 대기로 막힌 프로세스)와 `wa`를 본다. 스레드 덤프에서는 `RUNNABLE` 상태인데 소켓 read에 머문 스레드가 이 경우다.
+blocking 상태는 어디서 보일까? 처음에는 `vmstat`의 `b`와 `wa`를 본다고 적었는데, 소켓 대기에는 맞지 않았다. `vmstat` 매뉴얼은 `b`를 "I/O가 끝나기를 기다리며 막힌 프로세스 수"라고 쓰고, 이 값은 `/proc/stat`의 `procs_blocked`다. 커널은 여기에 `nr_iowait()`를 찍는데, 디스크 I/O처럼 `io_schedule`로 iowait 표시를 하고 `D`(`TASK_UNINTERRUPTIBLE`)로 잠든 태스크가 그 대상이다. 소켓 `read`는 `S`(`TASK_INTERRUPTIBLE`)로 자고 이 표시를 하지 않는다. [5편](/books/keyword-study/05-blocking-io/#article-section-19)에서 스레드 2,000개를 소켓 `read()`에 재워도 `b`는 0이었다. 소켓 대기는 `/proc/<pid>/task/<tid>/status`의 `State: S`와 `wchan`의 `wait_woken`으로 찾는다. 스레드 덤프에서는 `RUNNABLE` 상태인데 소켓 read에 머문 스레드가 이 경우다.
 
 자고 있다면서 왜 RUNNABLE일까? [4편](/books/keyword-study/04-deep-dive/)에서 소켓을 10초 동안 재워 놓고 JVM과 OS 양쪽에서 확인했다.
 
@@ -234,7 +234,7 @@ blocking 상태는 어디서 보일까? `vmstat`의 `b`(I/O 대기로 막힌 프
 
 `vmstat 1`이다. CPU, 메모리, 스왑, I/O, 컨텍스트 스위치를 1초 단위로 보여 준다. 칼럼은 `r`(실행 대기), `b`(블록), `swpd`, `si`, `so`(스왑), `bi`, `bo`(블록 I/O), `in`(인터럽트), `cs`(컨텍스트 스위치), `us`, `sy`, `id`, `wa`, `st`(CPU 비율)다.
 
-앞의 질문들에서 본 비용이 이 한 줄에 다 모인다. 스레드가 많으면 `r`과 `cs`가, 시스템 콜과 전환이 많으면 `sy`가, blocking I/O가 많으면 `b`와 `wa`가 오른다. 읽는 법을 표로 정리했다.
+앞의 질문들에서 본 비용이 이 한 줄에 다 모인다. 스레드가 많으면 `r`과 `cs`가, 시스템 콜과 전환이 많으면 `sy`가, 디스크 I/O를 기다리는 태스크가 많으면 `b`와 `wa`가 오른다. 읽는 법을 표로 정리했다.
 
 | 보이는 값 | 뜻 |
 | --- | --- |
