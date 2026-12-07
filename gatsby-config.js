@@ -24,7 +24,7 @@ module.exports = {
       resolve: `gatsby-plugin-robots-txt`,
       options: {
         host: "",
-        sitemap: `${siteUrl}sitemap-index.xml`,
+        sitemap: [`${siteUrl}sitemap-index.xml`, `${siteUrl}sitemap.xml`],
         policy: [{ userAgent: "*", allow: "/" }],
       },
     },
@@ -168,10 +168,18 @@ module.exports = {
               postMeta[node.fields.slug] = node.frontmatter
             }
           })
-          return pages.map(page => ({
-            ...page,
-            ...(postMeta[page.path] || {}),
-          }))
+          // Series and list pages have no frontmatter, so they take the newest post date they list.
+          const latestUnder = prefix =>
+            posts
+              .filter(node => node.fields && node.fields.slug && node.fields.slug.startsWith(prefix))
+              .map(node => node.frontmatter.update || node.frontmatter.date)
+              .filter(Boolean)
+              .sort((a, b) => new Date(b) - new Date(a))[0]
+          return pages.map(page => {
+            const meta = postMeta[page.path]
+            if (meta) return { ...page, ...meta }
+            return { ...page, update: latestUnder(page.path) || latestUnder("/") }
+          })
         },
         serialize: ({ path, date, update }) => {
           const entry = { url: path, changefreq: `daily`, priority: 0.7 }

@@ -129,4 +129,8 @@ exports.onPostBuild = async ({ store, reporter }) => {
   const publicDir = path.join(store.getState().program.directory, "public")
   const result = await buildTransferSeries({ publicDir, outputDir: publicDir })
   reporter.info(`시리즈 리더 ${result.routes.length}개 경로 생성`)
+
+  // Search Console stopped fetching /sitemap-index.xml, so the same URL list is also served under another name.
+  const fs = require("node:fs/promises")
+  await fs.copyFile(path.join(publicDir, "sitemap-0.xml"), path.join(publicDir, "sitemap.xml"))
 }
