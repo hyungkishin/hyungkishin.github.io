@@ -28,7 +28,7 @@ const StyledMarkdown = styled.div`
     margin-bottom: 16px;
   }
 
-  & > p { max-width: 38em; margin-bottom: 1.15em; text-wrap: pretty; }
+  & > p { margin-bottom: 1.15em; text-wrap: pretty; }
   & > p:first-child, & strong { color: ${props => props.theme.colors.text}; }
   & :is(h1, h2, h3, h4) { scroll-margin-top: 90px; }
 
@@ -218,7 +218,6 @@ const StyledMarkdown = styled.div`
   & th { font-weight: 650; background: ${props => props.theme.colors.background}; }
 
   & table.runtime-layers {
-    max-width: 38em;
     font: inherit;
     table-layout: fixed;
   }
@@ -232,7 +231,7 @@ const StyledMarkdown = styled.div`
     width: 44%;
   }
   & .runtime-layers thead th {
-    background-color: ${props => props.theme.name === "dark" ? "#303236" : "#f0f0f0"};
+    background-color: ${props => props.theme.colors.background};
   }
 
   & :not(pre) > code {
@@ -374,15 +373,13 @@ const StyledMarkdown = styled.div`
     }
   }
 
-  ${props => props.$wide && `
-    /* 글줄은 읽기 좋은 폭에서 끊고, 표와 그림과 코드는 칼럼 끝까지 펼친다. */
-    & > :is(p, ul, ol, blockquote, h2, h3, h4, .callout, .attempts) { max-width: 45em; }
-    & .diagram figcaption p { max-width: 52em; }
+  /* 글줄은 읽기 좋은 폭에서 끊고, 표와 그림과 코드는 칼럼 끝까지 펼친다. */
+  & > :is(p, ul, ol, blockquote, h2, h3, h4, .callout, .attempts) { max-width: 45em; }
+  & .diagram figcaption p { max-width: 52em; }
 
-    @media (min-width: 760px) {
-      & .diagram:not(.is-expanded) object { max-height: min(calc(100vh - 150px), 760px); }
-    }
-  `}
+  @media (min-width: 760px) {
+    & .diagram:not(.is-expanded) object { max-height: min(calc(100vh - 150px), 760px); }
+  }
 `
 
 export default StyledMarkdown

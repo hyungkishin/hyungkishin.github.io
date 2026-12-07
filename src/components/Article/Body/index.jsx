@@ -28,7 +28,7 @@ const PostBottomAdWrapper = styled.div`
   margin-top: 40px;
 `
 
-const Body = ({ html, slug, plainImages, wide }) => {
+const Body = ({ html, slug, plainImages }) => {
   const [toc, setToc] = useState([])
   const theme = useTheme()
   const ref = useRef(null)
@@ -168,7 +168,6 @@ const Body = ({ html, slug, plainImages, wide }) => {
       <StyledMarkdown
         id="article-body"
         $plainImages={plainImages}
-        $wide={wide}
         dangerouslySetInnerHTML={{ __html: html }}
         itemProp="articleBody"
         ref={ref}

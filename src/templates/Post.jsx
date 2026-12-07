@@ -21,10 +21,9 @@ const Post = ({ data, pageContext }) => {
   const seriesPosts = seriesRule
     ? sortSeriesPosts(seriesRule, data.seriesPosts.nodes)
     : []
-  const wide = seriesRule?.layout === "wide"
 
   return (
-    <Layout articleWide={wide}>
+    <Layout article>
       <SEO
         title={title}
         description={description || post.excerpt}
@@ -34,9 +33,9 @@ const Post = ({ data, pageContext }) => {
         dateModified={isoUpdate || isoDate}
         tags={tags}
       />
-      <Article $wide={wide}>
+      <Article>
         <Article.Header title={title} date={date} isoDate={isoDate} series={seriesRule} />
-        <Article.Body html={post.html} slug={slug} plainImages={seriesRule?.id === "optimizing-java"} wide={wide} />
+        <Article.Body html={post.html} slug={slug} plainImages={seriesRule?.id === "optimizing-java"} />
         {tags?.length > 0 && <nav aria-label="글 태그"><TagList tagList={tags} /></nav>}
         {seriesPosts.length > 1 && (
           <Article.Series

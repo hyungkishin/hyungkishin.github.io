@@ -402,9 +402,7 @@ test("buildPostNavigation: 이전/다음 글", async t => {
   )
 })
 
-test("layout: 넓은 본문 레이아웃은 키워드 학습 시리즈에만 켠다", () => {
-  const wide = SERIES_RULES.filter(rule => rule.layout === "wide").map(rule => rule.id)
-  assert.deepEqual(wide, ["keyword-study"])
-  assert.equal(matchSeries("/books/keyword-study/03-jit-hardware/").layout, "wide")
-  assert.equal(matchSeries("/books/optimizing-java/chapter-03-jvm/").layout, undefined)
+test("layout: 본문 레이아웃은 모든 글이 같은 규칙을 쓰고 시리즈별 예외를 두지 않는다", () => {
+  const overrides = SERIES_RULES.filter(rule => "layout" in rule).map(rule => rule.id)
+  assert.deepEqual(overrides, [])
 })

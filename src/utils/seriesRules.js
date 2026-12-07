@@ -22,8 +22,6 @@ const SERIES_RULES = [
     name: "키워드 학습",
     tagline: "루프만 도는 main은 한 번 호출됐는데 C2까지 컴파일됐다. 성능 책에서 뽑은 키워드 119개를 스스로 묻고, 플래그와 출력으로 답을 확인한 노트",
     indexSlug: "/books/keyword-study/",
-    // 표와 애니메이션 그림이 많아 데스크톱에서 본문 칼럼을 넓게 펼친다.
-    layout: "wide",
     // 옛 주소 /books/optimizing-java/keywords-0N-*/ 는 static/ 의 리다이렉트 페이지가 이쪽으로 보낸다.
     slugs: [
       "/books/keyword-study/01-performance/",

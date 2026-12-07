@@ -1,15 +1,16 @@
 :root {
+  /* 값은 src/assets/theme 의 light, dark 팔레트와 같다. */
   color-scheme: light dark;
   --paper: light-dark(#ffffff, #101929);
-  --ink: light-dark(#101d35, #eef4ff);
+  --ink: light-dark(#101d35, #f4f7ff);
   --body: light-dark(#33445e, #cfdbef);
-  --muted: light-dark(#576984, #a9bbd5);
-  --line: light-dark(#dce5f2, #33465f);
+  --muted: light-dark(#576984, #a5b6d1);
+  --line: light-dark(#dce5f2, #3c4e6c);
   --link: light-dark(#2455df, #9ab8ff);
   --accent: var(--link);
   --surface: var(--wash);
   --on-accent: light-dark(#fff, #101929);
-  --wash: light-dark(#f1f6ff, #1b2b43);
+  --wash: light-dark(#f1f6ff, #1b2a44);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -42,7 +43,13 @@ button, summary { cursor: pointer; }
 .theme-toggle[data-dark="true"] .moon, .theme-toggle[data-dark="false"] .sun { display: none; }
 .journal-bar { color: var(--ink); }
 
-.reader { position: relative; width: min(696px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 72px; }
+/* Gatsby 글 화면(journal.css의 .journal-main.article)과 같은 폭 규칙 */
+.reader { position: relative; width: min(1080px, calc(100% - 80px)); margin: 0 auto; padding: 42px 0 72px; }
+@media (max-width: 900px) { .reader { width: calc(100% - 48px); } }
+@media (min-width: 1200px) {
+  .reader { width: min(1240px, calc(100% - 80px)); }
+  .reader > article { width: min(calc(100% - 240px), 1000px); }
+}
 .article-header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 28px; }
 .series-position { color: var(--link); font-size: 14px; font-weight: 650; }
 .article-header h1 { margin: 12px 0 15px; color: var(--ink); font: 700 clamp(30px, 4vw, 46px)/1.37 "AppleMyungjo", "Nanum Myeongjo", "Noto Serif CJK KR", "Batang", serif; letter-spacing: -.038em; text-wrap: balance; }
@@ -58,7 +65,14 @@ button, summary { cursor: pointer; }
   .article-toc details { position: sticky; top: 28px; overflow: auto; max-height: calc(100vh - 56px); }
 }
 .article-body p { margin: 0 0 1.15em; }
-.article-body > p { max-width: 38em; text-wrap: pretty; }
+.article-body { font-size: clamp(17px, 1.3vw, 18px); }
+.article-body > p { text-wrap: pretty; }
+/* 글줄은 읽기 좋은 폭에서 끊고, 표와 그림과 코드는 칼럼 끝까지 펼친다. */
+.article-body > :is(p, ul, ol, blockquote, h2, h3, h4) { max-width: 45em; }
+.article-body .diagram figcaption p { max-width: 52em; }
+@media (min-width: 760px) {
+  .article-body .diagram:not(.is-expanded) object { max-height: min(calc(100vh - 150px), 760px); }
+}
 .article-body li p { margin: 0; }
 .article-body li p + p { margin-top: .75em; }
 .article-body > p:first-child { color: var(--ink); }
@@ -94,7 +108,6 @@ th { color: var(--ink); background: var(--wash); }
 .chapter-navigation a:hover strong { color: var(--link); }
 .chapter-navigation span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 5px; }
 
-.series-index { width: min(1000px, calc(100% - 48px)); }
 .series-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 72px); border-bottom: 1px solid var(--line); padding: 0 0 32px; }
 .series-overview .article-header { margin: 0; padding: 0; border: 0; }
 .series-introduction { font-size: 17px; line-height: 1.75; margin: 0; }
@@ -126,7 +139,7 @@ th { color: var(--ink); background: var(--wash); }
   .article-header { padding-bottom: 18px; margin-bottom: 14px; }
   .article-header h1 { margin: 9px 0 12px; }
   .article-toc { margin: 0 0 12px; }
-  .series-index { width: calc(100% - 36px); }
+  .reader { width: calc(100% - 36px); }
   .chapter-list li { grid-template-columns: 1.25rem minmax(0, 1fr); gap: 10px; padding: 18px 0; }
   .article-body pre { padding: 14px 16px; }
   .chapter-navigation { grid-template-columns: 1fr; }
