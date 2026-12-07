@@ -91,13 +91,12 @@
 slow_effects_after_server_finished=1</code></pre></div>
 <p>느린 쪽이 요청을 받기도 전에 취소해 버리면 서버에서 무슨 일이 있었는지 볼 수 없다. 그래서 실패 쪽 핸들러는 느린 쪽이 요청을 받았다는 신호를 기다렸다가 503을 보냈다. 호출자는 1ms 만에 실패를 받았고 남은 Future 하나를 취소했다. 그때 서버 카운터는 0이었다. 조금 뒤 느린 핸들러가 끝나자 카운터는 <strong>1</strong>이 됐다.</p>
 <p></p><figure class="gatsby-resp-image-figure" style="margin-bottom: 1rem;">
-    <span class="gatsby-resp-image-wrapper" style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 760px; ">
+    <span class="gatsby-resp-image-wrapper" style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 1000px; ">
       <span class="gatsby-resp-image-background-image" style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUAAoAPtFUo0uoJKMhsAgBABoJZQC7AYuk5ehCaf+KOKUuEAAA/slFMR5hcvpnwfIJvhftNHkQ5vc0w5AVjDYWVmenMNd71vpNRJ4B3hZik+Tn84BytsxksJTk/S8YVblBAc5huwSubSbNCSmXFLVIWgAAAA=='); background-size: cover; display: block;"></span>
-  <img class="gatsby-resp-image-image" alt="앞 데스크에서 503 쪽지를 받은 직원이 남은 주문표를 찢는 사이, 뒷방 요리사는 끝까지 요리를 마치고 계수기를 1로 올린다." title="" src="/static/9b5021dba4f4e0105d03e8564e8d4ee9/7df04/scene-cancelled-ticket-still-cooked.webp" srcset="/static/9b5021dba4f4e0105d03e8564e8d4ee9/561c4/scene-cancelled-ticket-still-cooked.webp 190w,
-/static/9b5021dba4f4e0105d03e8564e8d4ee9/3e041/scene-cancelled-ticket-still-cooked.webp 380w,
-/static/9b5021dba4f4e0105d03e8564e8d4ee9/7df04/scene-cancelled-ticket-still-cooked.webp 760w,
-/static/9b5021dba4f4e0105d03e8564e8d4ee9/b2cd5/scene-cancelled-ticket-still-cooked.webp 1140w,
-/static/9b5021dba4f4e0105d03e8564e8d4ee9/94b1e/scene-cancelled-ticket-still-cooked.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;" loading="lazy" decoding="async">
+  <img class="gatsby-resp-image-image" alt="앞 데스크에서 503 쪽지를 받은 직원이 남은 주문표를 찢는 사이, 뒷방 요리사는 끝까지 요리를 마치고 계수기를 1로 올린다." title="" src="/static/9b5021dba4f4e0105d03e8564e8d4ee9/80c60/scene-cancelled-ticket-still-cooked.webp" srcset="/static/9b5021dba4f4e0105d03e8564e8d4ee9/23cfa/scene-cancelled-ticket-still-cooked.webp 250w,
+/static/9b5021dba4f4e0105d03e8564e8d4ee9/601b1/scene-cancelled-ticket-still-cooked.webp 500w,
+/static/9b5021dba4f4e0105d03e8564e8d4ee9/80c60/scene-cancelled-ticket-still-cooked.webp 1000w,
+/static/9b5021dba4f4e0105d03e8564e8d4ee9/94b1e/scene-cancelled-ticket-still-cooked.webp 1280w" sizes="(max-width: 1000px) 100vw, 1000px" style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;" loading="lazy" decoding="async">
     </span>
     <figcaption class="gatsby-resp-image-figcaption">앞 데스크에서 503 쪽지를 받은 직원이 남은 주문표를 찢는 사이, 뒷방 요리사는 끝까지 요리를 마치고 계수기를 1로 올린다.</figcaption>
   </figure><p></p>

@@ -70,13 +70,12 @@
 <h2 id="section-4">첫 초기화와 두 번째 접근의 예외가 다른 이유</h2>
 <p>JAR을 빼지 않고도 <code class="language-text">NoClassDefFoundError</code>를 낼 수 있다. 정적 필드 초기화식에 <code class="language-text">Integer.parseInt("broken")</code>을 넣고 같은 로더에서 두 번 접근했다. 처음에는 <code class="language-text">NumberFormatException</code>을 원인으로 둔 <code class="language-text">ExceptionInInitializerError</code>가 나왔다. 두 번째가 <code class="language-text">NoClassDefFoundError</code>였다. 그 사이 파일은 건드리지 않았다. 첫 번째 실패 때 JVM이 이 클래스의 초기화를 실패로 기록했기 때문이다. 두 번째 로그만 읽고 JAR부터 다시 배포하면 원인은 그대로 남는다. <a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2">JLS의 상세 초기화 절차</a></p>
 <p></p><figure class="gatsby-resp-image-figure" style="margin-bottom: 1rem;">
-    <span class="gatsby-resp-image-wrapper" style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 760px; ">
+    <span class="gatsby-resp-image-wrapper" style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 1000px; ">
       <span class="gatsby-resp-image-background-image" style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoUAAoAPtFUo0uoJKMhsAgBABoJZQCdABJtGqBWBM33nSWAAP6PkC+tMIT30yVmheJ/iRdvs27lMsDM2fy9Xb9+toYLdB9een6U7OFHoif20Lh56/uNFb2Rd5eXdbLrrYUwmTBHA8JZsIS8b9JUBCd0FyvSbNtjEmYrEYgA'); background-size: cover; display: block;"></span>
-  <img class="gatsby-resp-image-image" alt="첫 방문자 때 서랍 열기에 실패해 표시를 붙인 직원이 두 번째 방문자에게는 서랍이 그대로 있는데도 열지 않고 고개를 젓는다." title="" src="/static/97ceb23c9909f827d32e1d88e4cc27c6/7df04/scene-tagged-broken-drawer.webp" srcset="/static/97ceb23c9909f827d32e1d88e4cc27c6/561c4/scene-tagged-broken-drawer.webp 190w,
-/static/97ceb23c9909f827d32e1d88e4cc27c6/3e041/scene-tagged-broken-drawer.webp 380w,
-/static/97ceb23c9909f827d32e1d88e4cc27c6/7df04/scene-tagged-broken-drawer.webp 760w,
-/static/97ceb23c9909f827d32e1d88e4cc27c6/b2cd5/scene-tagged-broken-drawer.webp 1140w,
-/static/97ceb23c9909f827d32e1d88e4cc27c6/94b1e/scene-tagged-broken-drawer.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;" loading="lazy" decoding="async">
+  <img class="gatsby-resp-image-image" alt="첫 방문자 때 서랍 열기에 실패해 표시를 붙인 직원이 두 번째 방문자에게는 서랍이 그대로 있는데도 열지 않고 고개를 젓는다." title="" src="/static/97ceb23c9909f827d32e1d88e4cc27c6/80c60/scene-tagged-broken-drawer.webp" srcset="/static/97ceb23c9909f827d32e1d88e4cc27c6/23cfa/scene-tagged-broken-drawer.webp 250w,
+/static/97ceb23c9909f827d32e1d88e4cc27c6/601b1/scene-tagged-broken-drawer.webp 500w,
+/static/97ceb23c9909f827d32e1d88e4cc27c6/80c60/scene-tagged-broken-drawer.webp 1000w,
+/static/97ceb23c9909f827d32e1d88e4cc27c6/94b1e/scene-tagged-broken-drawer.webp 1280w" sizes="(max-width: 1000px) 100vw, 1000px" style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;" loading="lazy" decoding="async">
     </span>
     <figcaption class="gatsby-resp-image-figcaption">첫 방문자 때 서랍 열기에 실패해 표시를 붙인 직원이 두 번째 방문자에게는 서랍이 그대로 있는데도 열지 않고 고개를 젓는다.</figcaption>
   </figure><p></p>

@@ -66,13 +66,12 @@
 <h2 id="section-6">동시 송금에서는 빠른 계산보다 잔액 갱신 조건이 먼저다</h2>
 <p>두 요청이 같은 잔액을 읽고 각각 출금 가능하다고 판단하면, 읽은 값은 두 번째 갱신 시점에 오래된 값일 수 있다. 애플리케이션에서 잔액을 확인한 다음 별도 UPDATE를 하는 check-then-act 구조는 동시 요청을 제어하지 못한다.</p>
 <p></p><figure class="gatsby-resp-image-figure" style="margin-bottom: 1rem;">
-    <span class="gatsby-resp-image-wrapper" style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 760px; ">
+    <span class="gatsby-resp-image-wrapper" style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 1000px; ">
       <span class="gatsby-resp-image-background-image" style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoUAAoAPtFUo0uoJKMhsAgBABoJYwCw7YukzSsuyRwD3sar7YAA/rdM5YxBOfTHv4BSpWqJzYpIpbvHIeKDD1L/ZWT+nVc7Jp0wJ6jQg8P/4ThtDZwbKbjtDRejrT0t7xRjvxQ+q9fzmPPtT6J7bskglXsgeeAA'); background-size: cover; display: block;"></span>
-  <img class="gatsby-resp-image-image" alt="두 직원이 같은 잔액이 적힌 장부 사본을 각자 보고 동시에 출금 전표에 승인 도장을 찍는다." title="" src="/static/e59cbbfc70f9e2ce59b1f45ba760119d/7df04/scene-twin-ledger-stamps.webp" srcset="/static/e59cbbfc70f9e2ce59b1f45ba760119d/561c4/scene-twin-ledger-stamps.webp 190w,
-/static/e59cbbfc70f9e2ce59b1f45ba760119d/3e041/scene-twin-ledger-stamps.webp 380w,
-/static/e59cbbfc70f9e2ce59b1f45ba760119d/7df04/scene-twin-ledger-stamps.webp 760w,
-/static/e59cbbfc70f9e2ce59b1f45ba760119d/b2cd5/scene-twin-ledger-stamps.webp 1140w,
-/static/e59cbbfc70f9e2ce59b1f45ba760119d/94b1e/scene-twin-ledger-stamps.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;" loading="lazy" decoding="async">
+  <img class="gatsby-resp-image-image" alt="두 직원이 같은 잔액이 적힌 장부 사본을 각자 보고 동시에 출금 전표에 승인 도장을 찍는다." title="" src="/static/e59cbbfc70f9e2ce59b1f45ba760119d/80c60/scene-twin-ledger-stamps.webp" srcset="/static/e59cbbfc70f9e2ce59b1f45ba760119d/23cfa/scene-twin-ledger-stamps.webp 250w,
+/static/e59cbbfc70f9e2ce59b1f45ba760119d/601b1/scene-twin-ledger-stamps.webp 500w,
+/static/e59cbbfc70f9e2ce59b1f45ba760119d/80c60/scene-twin-ledger-stamps.webp 1000w,
+/static/e59cbbfc70f9e2ce59b1f45ba760119d/94b1e/scene-twin-ledger-stamps.webp 1280w" sizes="(max-width: 1000px) 100vw, 1000px" style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;" loading="lazy" decoding="async">
     </span>
     <figcaption class="gatsby-resp-image-figcaption">두 직원이 같은 잔액이 적힌 장부 사본을 각자 보고 동시에 출금 전표에 승인 도장을 찍는다.</figcaption>
   </figure><p></p>
