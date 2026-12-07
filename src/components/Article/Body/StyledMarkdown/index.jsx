@@ -373,6 +373,16 @@ const StyledMarkdown = styled.div`
       margin-inline: auto;
     }
   }
+
+  ${props => props.$wide && `
+    /* 글줄은 읽기 좋은 폭에서 끊고, 표와 그림과 코드는 칼럼 끝까지 펼친다. */
+    & > :is(p, ul, ol, blockquote, h2, h3, h4, .callout, .attempts) { max-width: 45em; }
+    & .diagram figcaption p { max-width: 52em; }
+
+    @media (min-width: 760px) {
+      & .diagram:not(.is-expanded) object { max-height: min(calc(100vh - 150px), 760px); }
+    }
+  `}
 `
 
 export default StyledMarkdown
