@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 290" role="img" aria-labelledby="akc-title akc-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .akc-s0 { animation: akc-s0 6.20s ease-in-out infinite both; }
+      @keyframes akc-s0 { 0% { opacity: 0.14; } 7.26% { opacity: 1; } 91.94% { opacity: 1; } 100% { opacity: 0.14; } }
+      .akc-s1 { animation: akc-s1 6.20s ease-in-out infinite both; }
+      @keyframes akc-s1 { 0% { opacity: 0.14; } 16.13% { opacity: 0.14; } 23.39% { opacity: 1; } 91.94% { opacity: 1; } 100% { opacity: 0.14; } }
+      .akc-s2 { animation: akc-s2 6.20s ease-in-out infinite both; }
+      @keyframes akc-s2 { 0% { opacity: 0.14; } 32.26% { opacity: 0.14; } 39.52% { opacity: 1; } 91.94% { opacity: 1; } 100% { opacity: 0.14; } }
+    }
+  </style>
+  <title id="akc-title">앱, OS 커널, CPU 하드웨어의 층</title>
+  <desc id="akc-desc">맨 위에 앱, 가운데에 OS 커널, 맨 아래에 CPU 하드웨어가 놓인 모형이다.</desc>
+  <defs></defs>
+  <rect width="580" height="290" rx="14" fill="#ffffff"/>
+  <g class="akc-s0">
+    <rect x="235" y="28" width="110" height="44" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="290" y="55.2" font-size="15" fill="#1e3a8a" text-anchor="middle">App</text>
+  </g>
+  <g class="akc-s1">
+    <rect x="60" y="120" width="460" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><text x="290" y="151.6" font-size="16" fill="#1e293b" text-anchor="middle">OS 커널</text>
+  </g>
+  <g class="akc-s2">
+    <rect x="60" y="210" width="460" height="52" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/><text x="320" y="241.6" font-size="16" fill="#9a3412" text-anchor="middle">하드웨어</text><text x="100" y="242.3" font-size="18" fill="#9a3412" text-anchor="start" font-weight="700">CPU</text>
+  </g>
+</svg>

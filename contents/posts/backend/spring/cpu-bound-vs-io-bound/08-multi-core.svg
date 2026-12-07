@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="mcr-title mcr-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .mcr-s0 { animation: mcr-s0 6.00s ease-in-out infinite both; }
+      @keyframes mcr-s0 { 0% { opacity: 0.14; } 7.5% { opacity: 1; } 91.67% { opacity: 1; } 100% { opacity: 0.14; } }
+      .mcr-s1 { animation: mcr-s1 6.00s ease-in-out infinite both; }
+      @keyframes mcr-s1 { 0% { opacity: 0.14; } 23.33% { opacity: 0.14; } 30.83% { opacity: 1; } 91.67% { opacity: 1; } 100% { opacity: 0.14; } }
+      .mcr-t0 { offset-path: path('M260 82 L260 268'); offset-rotate: 0deg; animation: mcr-t0 6.00s ease-in-out infinite both; }
+      @keyframes mcr-t0 { 0%, 23.33% { opacity: 0; offset-distance: 0%; } 23.73% { opacity: 1; offset-distance: 0%; } 40.33% { opacity: 1; offset-distance: 100%; } 42.33%, 100% { opacity: 0; offset-distance: 100%; } }
+      .mcr-t1 { offset-path: path('M450 82 L450 268'); offset-rotate: 0deg; animation: mcr-t1 6.00s ease-in-out infinite both; }
+      @keyframes mcr-t1 { 0%, 23.33% { opacity: 0; offset-distance: 0%; } 23.73% { opacity: 1; offset-distance: 0%; } 40.33% { opacity: 1; offset-distance: 100%; } 42.33%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+  <title id="mcr-title">앱 두 개가 서로 다른 CPU 코어에서 실행되는 구성</title>
+  <desc id="mcr-desc">Application 층의 Apps 1과 Apps 2에서 각각 화살표가 Kernel 층을 지나 Hardware 층의 서로 다른 Cpu core로 내려간다. 두 코어는 Multi Core로 묶여 있다.</desc>
+  <defs><marker id="mcr-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="640" height="360" rx="14" fill="#ffffff"/>
+  <g class="mcr-s0">
+    <text x="24" y="65.6" font-size="16" fill="#475569" text-anchor="start" font-weight="600">Application</text><path d="M24 82 H616" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="24" y="180.6" font-size="16" fill="#475569" text-anchor="start" font-weight="600">Kernel</text><path d="M24 197 H616" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="24" y="295.6" font-size="16" fill="#475569" text-anchor="start" font-weight="600">Hardware</text><path d="M24 312 H616" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+  </g>
+  <g class="mcr-s1">
+    <path d="M260 82 L260 268" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#mcr-m0)"/>
+    <path d="M450 82 L450 268" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#mcr-m0)"/>
+  </g>
+  <g class="mcr-s0">
+    <rect x="205" y="38" width="110" height="44" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="260" y="65.2" font-size="15" fill="#1e3a8a" text-anchor="middle">Apps ①</text>
+    <rect x="395" y="38" width="110" height="44" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="450" y="65.2" font-size="15" fill="#5b21b6" text-anchor="middle">Apps ②</text>
+    <rect x="150" y="250" width="430" height="84" rx="16" fill="none" stroke="#94a3b8" stroke-width="2"/><text x="580" y="246.6" font-size="13" fill="#475569" text-anchor="end">Multi Core</text>
+    <rect x="190" y="270" width="140" height="44" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="260" y="297.2" font-size="15" fill="#9a3412" text-anchor="middle">Cpu (core)</text>
+    <rect x="380" y="270" width="140" height="44" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="450" y="297.2" font-size="15" fill="#9a3412" text-anchor="middle">Cpu (core)</text>
+  </g>
+  <circle class="mcr-t0" r="6" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="mcr-t1" r="6" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+</svg>
