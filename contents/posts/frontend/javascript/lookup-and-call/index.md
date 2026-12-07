@@ -230,15 +230,7 @@ nums.forEach(counter.inc)
 
 `obj.method()` 형태로 부를 때만 `obj`가 `this`가 된다. 점 표기법은 함수를 찾는 방법이면서 동시에 `this`를 정하는 방법이다. 함수를 변수에 담거나 인자로 넘기면 앞의 역할만 남고 뒤의 역할은 사라진다.
 
-```mermaid
-flowchart TD
-  A["counter.inc"] --> B["프로퍼티 조회<br/>함수 객체를 꺼낸다"]
-  B --> C{"어떻게 호출되는가"}
-  C -->|"counter.inc()"| D["this = counter"]
-  C -->|"forEach(counter.inc)"| E["this = undefined<br/>엄격 모드"]
-  C -->|"forEach(counter.inc, counter)"| F["this = counter<br/>thisArg 로 지정"]
-  C -->|"forEach(() => counter.inc())"| G["this = counter<br/>호출 형태가 유지된다"]
-```
+![같은 counter.inc를 꺼내도 호출 형태에 따라 this가 counter가 되거나 undefined가 된다.](./02-this-binding.svg)
 
 연결을 되살리는 방법은 세 가지다.
 
