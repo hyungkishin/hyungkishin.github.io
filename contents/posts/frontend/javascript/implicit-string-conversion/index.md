@@ -126,17 +126,7 @@ items.reduce((sum, item) => sum + item.price, 0) // 2000
 
 초깃값 유무는 타입만 바꾸지 않는다. 순회 자체가 달라진다.
 
-```mermaid
-flowchart TD
-  A["reduce 호출"] --> B{"초깃값이 있는가"}
-  B -->|있음| C["누적기 = 초깃값<br/>index 0부터 시작"]
-  B -->|없음| D{"배열이 비었는가"}
-  D -->|"비었음"| E["TypeError<br/>Reduce of empty array with no initial value"]
-  D -->|"원소 1개"| F["콜백 0회 호출<br/>그 원소를 그대로 반환"]
-  D -->|"원소 2개 이상"| G["누적기 = 첫 원소<br/>index 1부터 시작"]
-  C --> H["콜백 n회"]
-  G --> I["콜백 n-1회"]
-```
+![초깃값이 없으면 배열 길이에 따라 TypeError, 콜백 0회, 콜백 n-1회로 갈린다.](./02-reduce-initial-value.svg)
 
 원소 하나짜리 배열에 초깃값을 주지 않으면 콜백이 한 번도 실행되지 않는다.
 
