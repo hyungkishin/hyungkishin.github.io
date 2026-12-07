@@ -234,15 +234,7 @@ const { password, ...safeUser } = rawUser
 
 `safeUser`에는 `password` 키가 없다. 이 코드가 보장하는 범위는 첫 겹이다. `rawUser.profile.password` 같은 중첩 필드가 있으면 `safeUser.profile`이 원본과 같은 객체라 그대로 따라간다. 응답을 만들기 전에 민감 필드를 지우는 용도라면 어느 겹까지 검사했는지가 그 코드의 실제 범위다.
 
-```mermaid
-flowchart TD
-  A["{ profile: p, ...rest } = user"] --> B["p: 새 변수<br/>값은 user.profile 의 참조"]
-  A --> C["rest: 새 객체<br/>id 슬롯을 새로 만듦"]
-  B --> D["user.profile 과 같은 객체"]
-  C --> E["user 와 다른 객체"]
-  D --> F["p.name 변경은 user 에 보인다"]
-  E --> G["rest.id 변경은 user 에 안 보인다"]
-```
+![구조 분해로 만든 p는 user.profile과 같은 객체를 가리키고, rest는 새 객체다.](./02-destructuring-split.svg)
 
 변수 이름이 바뀌었다는 사실과 값이 분리됐다는 사실은 서로를 뜻하지 않는다. 이름 바꾸기는 바인딩의 문제고 복사는 값의 문제다.
 
