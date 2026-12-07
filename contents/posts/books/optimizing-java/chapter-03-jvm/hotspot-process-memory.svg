@@ -1,5 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 345" role="img" aria-labelledby="title desc">
-  <metadata id="figure-font-license">
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .hpm-s0 { animation: hpm-s0 9.60s ease-in-out infinite both; }
+      @keyframes hpm-s0 { 0% { opacity: 0.14; } 4.69% { opacity: 1; } 94.79% { opacity: 1; } 100% { opacity: 0.14; } }
+      .hpm-s1 { animation: hpm-s1 9.60s ease-in-out infinite both; }
+      @keyframes hpm-s1 { 0% { opacity: 0.14; } 22.92% { opacity: 0.14; } 27.6% { opacity: 1; } 94.79% { opacity: 1; } 100% { opacity: 0.14; } }
+      .hpm-s2 { animation: hpm-s2 9.60s ease-in-out infinite both; }
+      @keyframes hpm-s2 { 0% { opacity: 0.14; } 45.83% { opacity: 0.14; } 50.52% { opacity: 1; } 94.79% { opacity: 1; } 100% { opacity: 0.14; } }
+      .hpm-t0 { offset-path: path('M127 214v8q0 7 7 7h119q7 0 7 7v7'); offset-rotate: 0deg; animation: hpm-t0 9.60s ease-in-out infinite both; }
+      @keyframes hpm-t0 { 0%, 22.92% { opacity: 0; offset-distance: 0%; } 23.42% { opacity: 1; offset-distance: 0%; } 31.67% { opacity: 1; offset-distance: 100%; } 33.67%, 100% { opacity: 0; offset-distance: 100%; } }
+      .hpm-t1 { offset-path: path('M40 316H470'); offset-rotate: 0deg; animation: hpm-t1 9.60s ease-in-out infinite both; }
+      @keyframes hpm-t1 { 0%, 33.23% { opacity: 0; offset-distance: 0%; } 33.73% { opacity: 1; offset-distance: 0%; } 44.27% { opacity: 1; offset-distance: 100%; } 46.27%, 100% { opacity: 0; offset-distance: 100%; } }
+      .hpm-t2 { offset-path: path('M242 150h28'); offset-rotate: 0deg; animation: hpm-t2 9.60s ease-in-out infinite both; }
+      @keyframes hpm-t2 { 0%, 45.83% { opacity: 0; offset-distance: 0%; } 46.33% { opacity: 1; offset-distance: 0%; } 50% { opacity: 1; offset-distance: 100%; } 52%, 100% { opacity: 0; offset-distance: 100%; } }
+      .hpm-t3 { offset-path: path('M393 214v8q0 7 -7 7h-119q-7 0 -7 7v7'); offset-rotate: 0deg; animation: hpm-t3 9.60s ease-in-out infinite both; }
+      @keyframes hpm-t3 { 0%, 51.56% { opacity: 0; offset-distance: 0%; } 52.06% { opacity: 1; offset-distance: 0%; } 58.02% { opacity: 1; offset-distance: 100%; } 60.02%, 100% { opacity: 0; offset-distance: 100%; } }
+      .hpm-t4 { offset-path: path('M40 316H470'); offset-rotate: 0deg; animation: hpm-t4 9.60s ease-in-out infinite both; }
+      @keyframes hpm-t4 { 0%, 59.58% { opacity: 0; offset-distance: 0%; } 60.08% { opacity: 1; offset-distance: 0%; } 67.19% { opacity: 1; offset-distance: 100%; } 69.19%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<metadata id="figure-font-license">
 HotSpot Figure Sans is a glyph subset of Pretendard Variable 1.3.9.
 Upstream: https://github.com/orioncactus/pretendard/tree/v1.3.9
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
@@ -124,7 +144,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <text x="22" y="72" class="label muted">플랫폼 스레드의 스택</text>
 
   <!-- Each frame is a separate instant. The gap is the return from the first call. -->
-  <g>
+  <g class="hpm-s1">
     <rect x="22" y="88" width="210" height="125" rx="10" fill="#f6f9f9" stroke="#cbd7d9"/>
     <text x="37" y="114" class="small muted">첫 호출</text>
     <text x="37" y="144" class="call">add(2, 3)</text>
@@ -133,8 +153,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <text x="122" y="177" class="slot">a = 2</text><text x="174" y="177" class="slot">b = 3</text>
     <text x="38" y="205" class="small muted">5 반환 후 프레임 종료</text>
   </g>
-  <path d="M242 150h32m-7-7 7 7-7 7" fill="none" stroke="#6e8287" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <g>
+  <path d="M242 150h32m-7-7 7 7-7 7" fill="none" stroke="#6e8287" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="hpm-s2"/>
+  <g class="hpm-s2">
     <rect x="288" y="88" width="210" height="125" rx="10" fill="#f6f9f9" stroke="#cbd7d9"/>
     <text x="303" y="114" class="small muted">다음 호출</text>
     <text x="303" y="144" class="call">add(4, 5)</text>
@@ -145,19 +165,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </g>
 
   <!-- Both invocations use the single method below. -->
-  <g fill="none" stroke="#3c8573" stroke-width="1.8">
+  <g fill="none" stroke="#3c8573" stroke-width="1.8" class="hpm-s1">
     <path d="M127 214v8q0 7 7 7h252q7 0 7-7v-8M260 229v14"/>
     <circle cx="127" cy="213" r="3" fill="#fff"/><circle cx="393" cy="213" r="3" fill="#fff"/>
   </g>
-  <rect x="22" y="243" width="476" height="80" rx="10" fill="#edf7f2" stroke="#b3d5c5"/>
-  <text x="38" y="271" class="label green" font-weight="650">메타스페이스</text>
-  <text x="482" y="271" text-anchor="end" class="small green">두 호출이 쓰는 같은 메서드</text>
-  <g class="slot">
+  <rect x="22" y="243" width="476" height="80" rx="10" fill="#edf7f2" stroke="#b3d5c5" class="hpm-s0"/>
+  <text x="38" y="271" class="label green hpm-s0" font-weight="650">메타스페이스</text>
+  <text x="482" y="271" text-anchor="end" class="small green hpm-s0">두 호출이 쓰는 같은 메서드</text>
+  <g class="slot hpm-s0">
     <text x="45" y="304">iload_0</text><text x="167" y="304">iload_1</text>
     <rect x="281" y="280" width="65" height="32" rx="6" fill="#cee9da"/>
     <text x="313.5" y="303" text-anchor="middle" class="green">iadd</text><text x="399" y="304">ireturn</text>
   </g>
-  <g fill="none" stroke="#729387" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#729387" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="hpm-s0">
     <path d="M123 296h18m-4-4 4 4-4 4M242 296h18m-4-4 4 4-4 4M360 296h18m-4-4 4 4-4 4"/>
   </g>
+  <circle class="hpm-t0" r="6" cx="0" cy="0" fill="#3c8573" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="hpm-t1" r="4" cx="0" cy="0" fill="#166455" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="hpm-t2" r="6" cx="0" cy="0" fill="#6e8287" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="hpm-t3" r="6" cx="0" cy="0" fill="#3c8573" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="hpm-t4" r="4" cx="0" cy="0" fill="#166455" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>

@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 442" role="img" aria-labelledby="title desc">
-  <metadata id="figure-font-license">
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .dup-s0 { animation: dup-s0 9.40s ease-in-out infinite both; }
+      @keyframes dup-s0 { 0% { opacity: 0.14; } 4.79% { opacity: 1; } 94.68% { opacity: 1; } 100% { opacity: 0.14; } }
+      .dup-s1 { animation: dup-s1 9.40s ease-in-out infinite both; }
+      @keyframes dup-s1 { 0% { opacity: 0.14; } 17.02% { opacity: 0.14; } 21.81% { opacity: 1; } 94.68% { opacity: 1; } 100% { opacity: 0.14; } }
+      .dup-s2 { animation: dup-s2 9.40s ease-in-out infinite both; }
+      @keyframes dup-s2 { 0% { opacity: 0.14; } 34.04% { opacity: 0.14; } 38.83% { opacity: 1; } 94.68% { opacity: 1; } 100% { opacity: 0.14; } }
+      .dup-s3 { animation: dup-s3 9.40s ease-in-out infinite both; }
+      @keyframes dup-s3 { 0% { opacity: 0.14; } 51.06% { opacity: 0.14; } 55.85% { opacity: 1; } 94.68% { opacity: 1; } 100% { opacity: 0.14; } }
+      .dup-t0 { offset-path: path('M240 153h105'); offset-rotate: 0deg; animation: dup-t0 9.40s ease-in-out infinite both; }
+      @keyframes dup-t0 { 0%, 0% { opacity: 0; offset-distance: 0%; } 0.5% { opacity: 1; offset-distance: 0%; } 15.43% { opacity: 1; offset-distance: 100%; } 17.43%, 100% { opacity: 0; offset-distance: 100%; } }
+      .dup-t1 { offset-path: path('M265 231h-6M292 248v15q0 23 23 23h37'); offset-rotate: 0deg; animation: dup-t1 9.40s ease-in-out infinite both; }
+      @keyframes dup-t1 { 0%, 34.04% { opacity: 0; offset-distance: 0%; } 34.54% { opacity: 1; offset-distance: 0%; } 49.47% { opacity: 1; offset-distance: 100%; } 51.47%, 100% { opacity: 0; offset-distance: 100%; } }
+      .dup-t2 { offset-path: path('M208 330V398'); offset-rotate: 0deg; animation: dup-t2 9.40s ease-in-out infinite both; }
+      @keyframes dup-t2 { 0%, 51.06% { opacity: 0; offset-distance: 0%; } 51.56% { opacity: 1; offset-distance: 0%; } 66.49% { opacity: 1; offset-distance: 100%; } 68.49%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<metadata id="figure-font-license">
 HotSpot Figure Sans is a glyph subset of Pretendard Variable 1.3.9.
 Upstream: https://github.com/orioncactus/pretendard/tree/v1.3.9
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
@@ -135,49 +153,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <path d="M21 187h139m178 0h105M21 263h139m178 0h105"/>
   </g>
   <g class="op">
-    <text x="21" y="152">new</text>
-    <text x="21" y="230">dup</text>
-    <text x="21" y="306">invokespecial</text>
-    <text x="21" y="385">areturn</text>
+    <text x="21" y="152" class="dup-s0">new</text>
+    <text x="21" y="230" class="dup-s1">dup</text>
+    <text x="21" y="306" class="dup-s2">invokespecial</text>
+    <text x="21" y="385" class="dup-s3">areturn</text>
   </g>
   <g class="count">
-    <text x="21" y="177">1개</text>
-    <text x="21" y="255">2개</text>
-    <text x="21" y="331">1개</text>
-    <text x="21" y="412">0개</text>
+    <text x="21" y="177" class="dup-s0">1개</text>
+    <text x="21" y="255" class="dup-s1">2개</text>
+    <text x="21" y="331" class="dup-s2">1개</text>
+    <text x="21" y="412" class="dup-s3">0개</text>
   </g>
   <!-- The lower reference stays in make() until areturn. -->
   <path class="lane" d="M208 156V402"/>
   <!-- Only this horizontal, dotted link points into the heap. -->
-  <path d="M240 153h111" fill="none" stroke="#768da0" stroke-width="1.8" stroke-dasharray="3 4"/>
-  <path d="m345 148 7 5-7 5" fill="none" stroke="#768da0" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="363" y="134" class="heading">힙</text>
-  <text x="363" y="160" class="target">Object</text>
+  <path d="M240 153h111" fill="none" stroke="#768da0" stroke-width="1.8" stroke-dasharray="3 4" class="dup-s0"/>
+  <path d="m345 148 7 5-7 5" fill="none" stroke="#768da0" stroke-width="1.8" stroke-linecap="round" class="dup-s0"/>
+  <text x="363" y="134" class="heading dup-s0">힙</text>
+  <text x="363" y="160" class="target dup-s0">Object</text>
   <!-- dup copies from the lower slot to the top one in this row. -->
-  <path class="copy" d="M235 231h24m33 17v15q0 23 23 23h37"/>
-  <path d="M254 226l6 5-6 5M346 280l7 6-7 6" class="copy"/>
+  <path class="copy dup-s1" d="M235 231h24m33 17v15q0 23 23 23h37"/>
+  <path d="M254 226l6 5-6 5M346 280l7 6-7 6" class="copy dup-s1"/>
   <g>
-    <use href="#bottom-slot" x="208" y="153"/>
-    <use href="#bottom-slot" x="208" y="231"/>
-    <use href="#bottom-slot" x="208" y="307"/>
-    <rect x="265" y="214" width="54" height="34" rx="6" fill="#fff0df" stroke="#b75b22" stroke-width="1.7"/>
+    <use href="#bottom-slot" x="208" y="153" class="dup-s0"/>
+    <use href="#bottom-slot" x="208" y="231" class="dup-s1"/>
+    <use href="#bottom-slot" x="208" y="307" class="dup-s2"/>
+    <rect x="265" y="214" width="54" height="34" rx="6" fill="#fff0df" stroke="#b75b22" stroke-width="1.7" class="dup-s1"/>
     <g class="value">
-      <text x="208" y="162" fill="#24567e">r</text>
-      <text x="208" y="240" fill="#24567e">r</text>
-      <text x="292" y="240" style="fill:#954716">r</text>
-      <text x="208" y="316" fill="#24567e">r</text>
+      <text x="208" y="162" fill="#24567e" class="dup-s0">r</text>
+      <text x="208" y="240" fill="#24567e" class="dup-s1">r</text>
+      <text x="292" y="240" style="fill:#954716" class="dup-s1">r</text>
+      <text x="208" y="316" fill="#24567e" class="dup-s2">r</text>
     </g>
   </g>
-  <text x="363" y="292" class="target" style="fill:#954716">this</text>
-  <text x="349" y="321" class="heading">Object()</text>
-  <text x="349" y="344" class="heading">생성자</text>
+  <text x="363" y="292" class="target dup-s2" style="fill:#954716">this</text>
+  <text x="349" y="321" class="heading dup-s2">Object()</text>
+  <text x="349" y="344" class="heading dup-s2">생성자</text>
   <!-- areturn removes the frame and pushes the return value in the caller. -->
-  <path d="M21 354h422" fill="none" stroke="#aebeca" stroke-dasharray="4 5"/>
-  <rect x="161" y="370" width="281" height="56" rx="9" fill="#edf5fc"/>
-  <path class="lane" d="M208 354v22"/>
-  <path d="m202 370 6 7 6-7" class="lane" style="stroke-width:3"/>
-  <use href="#bottom-slot" x="208" y="401"/>
-  <text x="208" y="410" class="value" style="fill:#24567e">r</text>
-  <text x="253" y="409" class="target" style="fill:#24567e">호출자의 스택</text>
-  <text x="62" y="412" class="heading">프레임 종료</text>
+  <path d="M21 354h422" fill="none" stroke="#aebeca" stroke-dasharray="4 5" class="dup-s3"/>
+  <rect x="161" y="370" width="281" height="56" rx="9" fill="#edf5fc" class="dup-s3"/>
+  <path class="lane dup-s3" d="M208 354v22"/>
+  <path d="m202 370 6 7 6-7" class="lane dup-s3" style="stroke-width:3"/>
+  <use href="#bottom-slot" x="208" y="401" class="dup-s3"/>
+  <text x="208" y="410" class="value dup-s3" style="fill:#24567e">r</text>
+  <text x="253" y="409" class="target dup-s3" style="fill:#24567e">호출자의 스택</text>
+  <text x="62" y="412" class="heading dup-s3">프레임 종료</text>
+  <circle class="dup-t0" r="6" cx="0" cy="0" fill="#3672a2" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="dup-t1" r="6" cx="0" cy="0" fill="#b75b22" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="dup-t2" r="6" cx="0" cy="0" fill="#3672a2" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>
