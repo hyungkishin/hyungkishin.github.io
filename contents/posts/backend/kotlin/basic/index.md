@@ -52,7 +52,7 @@ Google Home 팀은 코틀린 도입 뒤 1년 동안 앱에서 `NullPointerExcept
 
 `NullPointerException`과 `ArrayIndexOutOfBoundsException`은 `RuntimeException`에 속한다. 컴파일러는 이 예외의 처리를 강제하지 않는다. Spring의 기본 트랜잭션 설정에서 체크 예외로도 롤백하려면 `@Transactional`의 `rollbackFor`에 해당 타입을 지정한다.
 
-![img.png](img.png)
+![Throwable 계층. Error와 RuntimeException 아래는 unchecked, 나머지 Exception은 checked다.](./01-throwable-hierarchy.svg)
 
 호출자가 인터럽트를 처리하려면 `catch`에서 인터럽트 상태를 복원하고 작업을 끝낼 수 있다. 호출자에게 넘기려면 메서드의 `throws` 절에 선언한다.
 
