@@ -1,11 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="920" height="500" fill="#0f172a"/>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .cs-s0 { animation: cs-s0 9.20s ease-in-out infinite both; }
+      @keyframes cs-s0 { 0% { opacity: 0.14; } 4.89% { opacity: 1; } 94.57% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cs-s1 { animation: cs-s1 9.20s ease-in-out infinite both; }
+      @keyframes cs-s1 { 0% { opacity: 0.14; } 16.3% { opacity: 0.14; } 21.2% { opacity: 1; } 94.57% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cs-s2 { animation: cs-s2 9.20s ease-in-out infinite both; }
+      @keyframes cs-s2 { 0% { opacity: 0.14; } 32.61% { opacity: 0.14; } 37.5% { opacity: 1; } 94.57% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cs-s3 { animation: cs-s3 9.20s ease-in-out infinite both; }
+      @keyframes cs-s3 { 0% { opacity: 0.14; } 48.91% { opacity: 0.14; } 53.8% { opacity: 1; } 94.57% { opacity: 1; } 100% { opacity: 0.14; } }
+      .cs-t0 { offset-path: path('M380 270 H516'); offset-rotate: 0deg; animation: cs-t0 9.20s ease-in-out infinite both; }
+      @keyframes cs-t0 { 0%, 16.3% { opacity: 0; offset-distance: 0%; } 16.8% { opacity: 1; offset-distance: 0%; } 24.46% { opacity: 1; offset-distance: 100%; } 26.46%, 100% { opacity: 0; offset-distance: 100%; } }
+      .cs-t1 { offset-path: path('M380 270 H516'); offset-rotate: 0deg; animation: cs-t1 9.20s ease-in-out infinite both; }
+      @keyframes cs-t1 { 0%, 21.2% { opacity: 0; offset-distance: 0%; } 21.7% { opacity: 1; offset-distance: 0%; } 29.35% { opacity: 1; offset-distance: 100%; } 31.35%, 100% { opacity: 0; offset-distance: 100%; } }
+      .cs-t2 { offset-path: path('M380 270 H516'); offset-rotate: 0deg; animation: cs-t2 9.20s ease-in-out infinite both; }
+      @keyframes cs-t2 { 0%, 26.09% { opacity: 0; offset-distance: 0%; } 26.59% { opacity: 1; offset-distance: 0%; } 34.24% { opacity: 1; offset-distance: 100%; } 36.24%, 100% { opacity: 0; offset-distance: 100%; } }
+    }
+  </style>
+<rect width="920" height="500" fill="#0f172a"/>
 
   <text x="460" y="36" fill="#e2e8f0" font-size="18" font-weight="600" text-anchor="middle">콜드 스타트: 자정을 넘기는 순간, 랭킹은 비어있다</text>
   <text x="460" y="58" fill="#64748b" font-size="12" text-anchor="middle">23:50에 전일 Top 500 × 10%를 익일 키로 미리 복사해둔다</text>
 
   <!-- Yesterday -->
-  <g transform="translate(60, 110)">
+  <g transform="translate(60, 110)" class="cs-s0">
     <rect x="0" y="0" width="300" height="320" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
     <text x="150" y="30" fill="#94a3b8" font-size="14" font-weight="600" text-anchor="middle">ranking:all:20260410</text>
     <text x="150" y="48" fill="#64748b" font-size="11" text-anchor="middle">어제 23:50 시점</text>
@@ -33,7 +51,7 @@
   </g>
 
   <!-- Arrow with "× 0.1" -->
-  <g transform="translate(380, 230)">
+  <g transform="translate(380, 230)" class="cs-s1">
     <defs>
       <marker id="coldarr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
@@ -46,7 +64,7 @@
   </g>
 
   <!-- Today -->
-  <g transform="translate(560, 110)">
+  <g transform="translate(560, 110)" class="cs-s2">
     <rect x="0" y="0" width="300" height="320" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
     <text x="150" y="30" fill="#10b981" font-size="14" font-weight="600" text-anchor="middle">ranking:all:20260411</text>
     <text x="150" y="48" fill="#64748b" font-size="11" text-anchor="middle">오늘 00:00 시점</text>
@@ -73,6 +91,9 @@
   </g>
 
   <!-- Bottom note -->
-  <rect x="60" y="450" width="800" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="460" y="475" fill="#94a3b8" font-size="12" text-anchor="middle">10%는 "어제 인기 있었음"을 알려주는 신호일 뿐, 오늘의 시그널이 더 크면 순위는 바뀐다</text>
+  <rect x="60" y="450" width="800" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" class="cs-s3"/>
+  <text x="460" y="475" fill="#94a3b8" font-size="12" text-anchor="middle" class="cs-s3">10%는 "어제 인기 있었음"을 알려주는 신호일 뿐, 오늘의 시그널이 더 크면 순위는 바뀐다</text>
+  <circle class="cs-t0" r="6" cx="0" cy="0" fill="#f59e0b" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="cs-t1" r="6" cx="0" cy="0" fill="#f59e0b" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="cs-t2" r="6" cx="0" cy="0" fill="#f59e0b" stroke="#ffffff" stroke-width="2" opacity="0"/>
 </svg>

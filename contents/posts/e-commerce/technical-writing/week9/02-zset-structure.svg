@@ -1,62 +1,92 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="860" height="460" fill="#0f172a"/>
+    <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .zs-s0 { animation: zs-s0 10.40s ease-in-out infinite both; }
+      @keyframes zs-s0 { 0% { opacity: 0.14; } 4.33% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .zs-s1 { animation: zs-s1 10.40s ease-in-out infinite both; }
+      @keyframes zs-s1 { 0% { opacity: 0.14; } 8.65% { opacity: 0.14; } 12.98% { opacity: 0.8; } 95.19% { opacity: 0.8; } 100% { opacity: 0.14; } }
+      .zs-s2 { animation: zs-s2 10.40s ease-in-out infinite both; }
+      @keyframes zs-s2 { 0% { opacity: 0.14; } 17.31% { opacity: 0.14; } 21.63% { opacity: 0.7; } 95.19% { opacity: 0.7; } 100% { opacity: 0.14; } }
+      .zs-s3 { animation: zs-s3 10.40s ease-in-out infinite both; }
+      @keyframes zs-s3 { 0% { opacity: 0.14; } 25.96% { opacity: 0.14; } 30.29% { opacity: 0.6; } 95.19% { opacity: 0.6; } 100% { opacity: 0.14; } }
+      .zs-s4 { animation: zs-s4 10.40s ease-in-out infinite both; }
+      @keyframes zs-s4 { 0% { opacity: 0.14; } 34.62% { opacity: 0.14; } 38.94% { opacity: 0.5; } 95.19% { opacity: 0.5; } 100% { opacity: 0.14; } }
+      .zs-s5 { animation: zs-s5 10.40s ease-in-out infinite both; }
+      @keyframes zs-s5 { 0% { opacity: 0.14; } 43.27% { opacity: 0.14; } 47.6% { opacity: 0.45; } 95.19% { opacity: 0.45; } 100% { opacity: 0.14; } }
+      .zs-s6 { animation: zs-s6 10.40s ease-in-out infinite both; }
+      @keyframes zs-s6 { 0% { opacity: 0.14; } 51.92% { opacity: 0.14; } 56.25% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .zs-s7 { animation: zs-s7 10.40s ease-in-out infinite both; }
+      @keyframes zs-s7 { 0% { opacity: 0.14; } 60.58% { opacity: 0.14; } 64.9% { opacity: 1; } 95.19% { opacity: 1; } 100% { opacity: 0.14; } }
+      .zs-w0 { transform-box: fill-box; transform-origin: left center; animation: zs-s1 10.40s ease-in-out infinite both, zs-w0 10.40s linear infinite both; }
+      @keyframes zs-w0 { 0%, 8.65% { transform: scaleX(0.02); } 16.01% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .zs-w1 { transform-box: fill-box; transform-origin: left center; animation: zs-s2 10.40s ease-in-out infinite both, zs-w1 10.40s linear infinite both; }
+      @keyframes zs-w1 { 0%, 17.31% { transform: scaleX(0.02); } 24.66% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .zs-w2 { transform-box: fill-box; transform-origin: left center; animation: zs-s3 10.40s ease-in-out infinite both, zs-w2 10.40s linear infinite both; }
+      @keyframes zs-w2 { 0%, 25.96% { transform: scaleX(0.02); } 33.32% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .zs-w3 { transform-box: fill-box; transform-origin: left center; animation: zs-s4 10.40s ease-in-out infinite both, zs-w3 10.40s linear infinite both; }
+      @keyframes zs-w3 { 0%, 34.62% { transform: scaleX(0.02); } 41.97% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+      .zs-w4 { transform-box: fill-box; transform-origin: left center; animation: zs-s5 10.40s ease-in-out infinite both, zs-w4 10.40s linear infinite both; }
+      @keyframes zs-w4 { 0%, 43.27% { transform: scaleX(0.02); } 50.62% { transform: scaleX(1); } 95.19% { transform: scaleX(1); } 100% { transform: scaleX(0.02); } }
+    }
+  </style>
+<rect width="860" height="460" fill="#0f172a"/>
 
   <text x="430" y="36" fill="#e2e8f0" font-size="18" font-weight="600" text-anchor="middle">ZSET은 (member, score) 쌍을 score로 정렬된 상태로 유지한다</text>
 
   <!-- Key label -->
-  <rect x="60" y="80" width="280" height="38" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
-  <text x="74" y="104" fill="#94a3b8" font-size="12">KEY</text>
-  <text x="110" y="104" fill="#ef4444" font-size="13" font-weight="600">ranking:all:20260410</text>
+  <rect x="60" y="80" width="280" height="38" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="2" class="zs-s0"/>
+  <text x="74" y="104" fill="#94a3b8" font-size="12" class="zs-s0">KEY</text>
+  <text x="110" y="104" fill="#ef4444" font-size="13" font-weight="600" class="zs-s0">ranking:all:20260410</text>
 
   <!-- Entries visualized as horizontal bars -->
   <g transform="translate(60, 150)">
     <!-- header -->
-    <text x="0" y="0" fill="#64748b" font-size="11">rank</text>
-    <text x="60" y="0" fill="#64748b" font-size="11">member</text>
-    <text x="200" y="0" fill="#64748b" font-size="11">score</text>
-    <text x="420" y="0" fill="#64748b" font-size="11">시각화 (상대 비율)</text>
+    <text x="0" y="0" fill="#64748b" font-size="11" class="zs-s0">rank</text>
+    <text x="60" y="0" fill="#64748b" font-size="11" class="zs-s0">member</text>
+    <text x="200" y="0" fill="#64748b" font-size="11" class="zs-s0">score</text>
+    <text x="420" y="0" fill="#64748b" font-size="11" class="zs-s0">시각화 (상대 비율)</text>
 
     <!-- rank 1 -->
-    <text x="0" y="30" fill="#e2e8f0" font-size="13" font-weight="600">1</text>
-    <text x="60" y="30" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace">product:101</text>
-    <text x="200" y="30" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace">42.7</text>
-    <rect x="290" y="18" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-    <rect x="290" y="18" width="440" height="14" fill="#38bdf8" opacity="0.8"/>
+    <text x="0" y="30" fill="#e2e8f0" font-size="13" font-weight="600" class="zs-s1">1</text>
+    <text x="60" y="30" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s1">product:101</text>
+    <text x="200" y="30" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s1">42.7</text>
+    <rect x="290" y="18" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1" class="zs-s1"/>
+    <rect x="290" y="18" width="440" height="14" fill="#38bdf8" opacity="0.8" class="zs-s1 zs-w0"/>
 
     <!-- rank 2 -->
-    <text x="0" y="60" fill="#e2e8f0" font-size="13" font-weight="600">2</text>
-    <text x="60" y="60" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace">product:208</text>
-    <text x="200" y="60" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace">31.2</text>
-    <rect x="290" y="48" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-    <rect x="290" y="48" width="322" height="14" fill="#38bdf8" opacity="0.7"/>
+    <text x="0" y="60" fill="#e2e8f0" font-size="13" font-weight="600" class="zs-s2">2</text>
+    <text x="60" y="60" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s2">product:208</text>
+    <text x="200" y="60" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s2">31.2</text>
+    <rect x="290" y="48" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1" class="zs-s2"/>
+    <rect x="290" y="48" width="322" height="14" fill="#38bdf8" opacity="0.7" class="zs-s2 zs-w1"/>
 
     <!-- rank 3 -->
-    <text x="0" y="90" fill="#e2e8f0" font-size="13" font-weight="600">3</text>
-    <text x="60" y="90" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace">product:415</text>
-    <text x="200" y="90" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace">18.5</text>
-    <rect x="290" y="78" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-    <rect x="290" y="78" width="191" height="14" fill="#38bdf8" opacity="0.6"/>
+    <text x="0" y="90" fill="#e2e8f0" font-size="13" font-weight="600" class="zs-s3">3</text>
+    <text x="60" y="90" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s3">product:415</text>
+    <text x="200" y="90" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s3">18.5</text>
+    <rect x="290" y="78" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1" class="zs-s3"/>
+    <rect x="290" y="78" width="191" height="14" fill="#38bdf8" opacity="0.6" class="zs-s3 zs-w2"/>
 
     <!-- rank 4 -->
-    <text x="0" y="120" fill="#e2e8f0" font-size="13" font-weight="600">4</text>
-    <text x="60" y="120" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace">product:733</text>
-    <text x="200" y="120" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace">12.1</text>
-    <rect x="290" y="108" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-    <rect x="290" y="108" width="125" height="14" fill="#38bdf8" opacity="0.5"/>
+    <text x="0" y="120" fill="#e2e8f0" font-size="13" font-weight="600" class="zs-s4">4</text>
+    <text x="60" y="120" fill="#e2e8f0" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s4">product:733</text>
+    <text x="200" y="120" fill="#38bdf8" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s4">12.1</text>
+    <rect x="290" y="108" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1" class="zs-s4"/>
+    <rect x="290" y="108" width="125" height="14" fill="#38bdf8" opacity="0.5" class="zs-s4 zs-w3"/>
 
     <!-- rank 5 -->
-    <text x="0" y="150" fill="#94a3b8" font-size="13">5</text>
-    <text x="60" y="150" fill="#94a3b8" font-size="13" font-family="ui-monospace, Menlo, monospace">product:089</text>
-    <text x="200" y="150" fill="#94a3b8" font-size="13" font-family="ui-monospace, Menlo, monospace">9.8</text>
-    <rect x="290" y="138" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-    <rect x="290" y="138" width="101" height="14" fill="#38bdf8" opacity="0.45"/>
+    <text x="0" y="150" fill="#94a3b8" font-size="13" class="zs-s5">5</text>
+    <text x="60" y="150" fill="#94a3b8" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s5">product:089</text>
+    <text x="200" y="150" fill="#94a3b8" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s5">9.8</text>
+    <rect x="290" y="138" width="440" height="14" fill="#0f172a" stroke="#334155" stroke-width="1" class="zs-s5"/>
+    <rect x="290" y="138" width="101" height="14" fill="#38bdf8" opacity="0.45" class="zs-s5 zs-w4"/>
 
-    <text x="0" y="180" fill="#64748b" font-size="13">...</text>
-    <text x="60" y="180" fill="#64748b" font-size="13" font-family="ui-monospace, Menlo, monospace">...</text>
+    <text x="0" y="180" fill="#64748b" font-size="13" class="zs-s6">...</text>
+    <text x="60" y="180" fill="#64748b" font-size="13" font-family="ui-monospace, Menlo, monospace" class="zs-s6">...</text>
   </g>
 
   <!-- Operations box -->
-  <g transform="translate(60, 360)">
+  <g transform="translate(60, 360)" class="zs-s7">
     <rect x="0" y="0" width="740" height="80" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
     <text x="20" y="28" fill="#64748b" font-size="11">점수 반영</text>
     <text x="20" y="48" fill="#e2e8f0" font-size="12" font-family="ui-monospace, Menlo, monospace">ZINCRBY ranking:all:20260410 0.7 product:101</text>
