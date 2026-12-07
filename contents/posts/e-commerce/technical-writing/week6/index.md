@@ -24,27 +24,7 @@ PG가 3초 동안 답하지 않으면 고객은 결제 결과를 기다립니다
 
 그림의 위쪽에서는 결제 요청만 기다립니다. 풀에 있던 커넥션을 모두 빌려 가면 아래쪽의 상품 조회, 주문 목록, 쿠폰 발급도 DB에 들어갈 차례를 기다립니다.
 
-```mermaid
-flowchart TD
-    A["⏳ PG 응답 지연 3초+"] --> B["🧵 thread 블로킹"]
-    B --> C["🔗 thread가 DB 커넥션 점유 중"]
-    C --> D["📈 요청 누적"]
-    D --> E["💀 커넥션풀 고갈<br/>HikariCP 10~20개"]
-    E --> F["상품 조회 대기"]
-    E --> G["주문 목록 대기"]
-    E --> H["쿠폰 발급 대기"]
-    F & G & H --> I["🔥 전체 서비스 장애"]
-
-    style A fill:#1a1a2e,color:#e0e0e0
-    style B fill:#16213e,color:#e0e0e0
-    style C fill:#16213e,color:#e0e0e0
-    style D fill:#0f3460,color:#e0e0e0
-    style E fill:#533483,color:#e0e0e0
-    style F fill:#4a4a4a,color:#e0e0e0
-    style G fill:#4a4a4a,color:#e0e0e0
-    style H fill:#4a4a4a,color:#e0e0e0
-    style I fill:#e94560,color:#ffffff
-```
+![PG 응답이 늦어지면 thread가 DB 커넥션을 쥔 채 기다리고, 풀이 고갈되면 상관없는 API까지 멈춘다.](./02-pool-exhaustion.svg)
 
 PG가 곧바로 오류를 돌려주면 이 코드도 처리를 끝내고 커넥션을 반환합니다. 응답이 지연되면 기다리는 요청들이 풀에 쌓입니다. 기다리는 시간을 줄이는 일과 실제 승인이 났는지 확인하는 일은 이때부터 따로 풀어야 합니다.
 
@@ -64,19 +44,7 @@ payment.pg:
 
 PG 정상 응답이 100~500ms인 상황에서, read-timeout을 어디에 놓을지가 첫 번째 판단이었습니다.
 
-```mermaid
-flowchart LR
-    T1["⏱️ 1초"] -->|"PG 부하 시 700ms~1초 구간<br/>정상 요청도 잘림"| R1["❌ 멀쩡한 결제가 실패"]
-    T3["⏱️ 3초"] -->|"정상 응답 500ms의 6배<br/>안 오면 비정상 판단"| R3["✅ 채택"]
-    T10["⏱️ 10초"] -->|"200 threads 전부 블로킹<br/>10초간 서버 먹통"| R10["❌ 서버가 먼저 죽음"]
-
-    style T1 fill:#1a1a2e,color:#e0e0e0
-    style T3 fill:#1a1a2e,color:#e0e0e0
-    style T10 fill:#1a1a2e,color:#e0e0e0
-    style R1 fill:#e94560,color:#ffffff
-    style R3 fill:#2d6a4f,color:#ffffff
-    style R10 fill:#e94560,color:#ffffff
-```
+![read-timeout 1초, 3초, 10초를 놓고 비교해 3초를 골랐다.](./03-timeout-choice.svg)
 
 1초로 제한하면 정상 요청도 실패할 수 있고, 10초 동안 대기하면 서버 자원 점유가 길어질 수 있습니다.
 
@@ -106,23 +74,7 @@ flowchart LR
 
 > PG가 멱등하지 않은 겁니다.
 
-```mermaid
-flowchart TD
-    A["PG 호출 실패"] --> B{어떤 호출인가?}
-
-    B -->|"POST 결제 요청"| C["💳 PG가 멱등하지 않음<br/>같은 orderId로 2건 생성"]
-    C --> D["❌ Retry 적용하면<br/>중복 결제 발생"]
-
-    B -->|"GET 상태 조회"| E["🔍 부작용 없는 조회<br/>몇 번 호출해도 안전"]
-    E --> F["✅ Retry 적용 가능"]
-
-    style A fill:#1a1a2e,color:#e0e0e0
-    style B fill:#0f3460,color:#e0e0e0
-    style C fill:#16213e,color:#e0e0e0
-    style D fill:#e94560,color:#ffffff
-    style E fill:#16213e,color:#e0e0e0
-    style F fill:#2d6a4f,color:#ffffff
-```
+![POST 결제 요청에 Retry를 걸면 중복 결제가 나고, GET 상태 조회에는 걸어도 안전하다.](./04-retry-idempotency.svg)
 
 그래서 **결제 요청(POST)에서는 Retry를 제거**하고, **조회(GET)에만 적용**했습니다.
 
@@ -178,38 +130,11 @@ resilience4j.circuitbreaker.instances:
     automatic-transition-from-open-to-half-open-enabled: true
 ```
 
-```mermaid
-flowchart LR
-    subgraph "pgRequest 서킷 (OPEN)"
-        A["POST 결제 요청"] --> B["🚫 차단<br/>즉시 fallback"]
-    end
-
-    subgraph "pgQuery 서킷 (CLOSED)"
-        C["GET 상태 조회"] --> D["✅ 통과<br/>복구 스케줄러 동작"]
-    end
-
-    style A fill:#1a1a2e,color:#e0e0e0
-    style B fill:#e94560,color:#ffffff
-    style C fill:#1a1a2e,color:#e0e0e0
-    style D fill:#2d6a4f,color:#ffffff
-```
+![결제 요청 서킷이 열려도 상태 조회 서킷은 닫혀 있어 복구 스케줄러가 계속 동작한다.](./05-split-circuits.svg)
 
 서킷을 하나로 묶으면 결제 실패가 조회까지 차단합니다. 복구 자체가 불가능해지는 구조였습니다.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> CLOSED
-
-    CLOSED --> OPEN: 최근 10건 중 실패 70%+<br/>또는 3초 초과 호출 60% 이상
-    OPEN --> HALF_OPEN: 10초 경과 (자동 전이)
-    HALF_OPEN --> CLOSED: 시험 3건 실패율 70% 미만<br/>이고 느린 호출 60% 미만
-    HALF_OPEN --> OPEN: 시험 3건 실패율 70%+<br/>또는 느린 호출 60%+
-
-    note right of CLOSED: ✅ 정상 운영<br/>PG 호출 허용
-    note right of OPEN: 🚫 차단<br/>PG 호출 없이 즉시 fallback<br/>PG 응답 대기 없음
-    note right of HALF_OPEN: 🔎 탐색<br/>3건만 PG로 보내서<br/>복구 여부 확인
-```
+![CLOSED, OPEN, HALF_OPEN 사이를 오가는 조건과 각 상태에서 PG 호출을 어떻게 다루는지.](./06-circuit-states.svg)
 
 HALF_OPEN에서도 시험 3건을 모두 받은 뒤 같은 기준으로 판정합니다. 3건 중 1건만 실패하고 세 호출 모두 3초 안에 끝났다면, 실패율은 약 33%이고 느린 호출은 없어서 서킷이 닫혀요. 실패율로 다시 열리려면 3건이 모두 실패해야 합니다. 느린 호출은 2건(67%)이면 다시 열립니다.
 
@@ -252,24 +177,7 @@ timeout, retry, circuit breaker, bulkhead까지.
 
 timeout이 발생했을 때, 실제 결과는 세 가지 중 하나입니다.
 
-```mermaid
-flowchart LR
-    T["⏳ timeout 발생"] --> A["PG가 요청을<br/>받기 전에 끊김"]
-    T --> B["PG가 받았지만<br/>아직 처리 중"]
-    T --> C["PG가 처리 완료했지만<br/>응답만 못 보냄"]
-
-    A --> R1["✅ 결제 안 됨"]
-    B --> R2["⚠️ 결제 될 수도 있음"]
-    C --> R3["🔥 이미 돈 빠짐"]
-
-    style T fill:#1a1a2e,color:#e0e0e0
-    style A fill:#16213e,color:#e0e0e0
-    style B fill:#16213e,color:#e0e0e0
-    style C fill:#16213e,color:#e0e0e0
-    style R1 fill:#2d6a4f,color:#ffffff
-    style R2 fill:#b8860b,color:#ffffff
-    style R3 fill:#e94560,color:#ffffff
-```
+![timeout 하나 뒤에는 결제 안 됨, 처리 중, 이미 돈 빠짐이 모두 숨어 있다.](./07-timeout-outcomes.svg)
 
 우리 쪽에서는 이 셋을 구분할 방법이 없습니다. 아는 건 하나뿐입니다. 
 
@@ -283,28 +191,7 @@ PG에서 뒤늦게 콜백이 와도 Payment가 이미 FAILED(최종 상태)이�
 
 그래서 이 서비스에서는 fallback이든 예외든, **결과를 모르면 PENDING을 유지**하도록 했습니다.
 
-```mermaid
-flowchart TD
-    A["PG 호출 실패/timeout"] --> B{PG가 결과를 줬는가?}
-
-    B -->|"CB OPEN / 로컬 검증 실패<br/>PG에 안 보냄이 확실"| C["Payment → PENDING 유지<br/>복구 스케줄러에 위임"]
-
-    B -->|"timeout / 네트워크 예외<br/>보냈을 수도 있지만 결과 모름"| C
-
-    C --> E["🕐 복구 스케줄러가<br/>orderId로 PG 조회"]
-
-    E --> F{"PG에 거래 있나?"}
-    F -->|"있음"| G["✅ txKey 받아서<br/>결과 반영"]
-    F -->|"없음"| H["FAILED 전이<br/>사용자 재시도 가능"]
-
-    style A fill:#1a1a2e,color:#e0e0e0
-    style B fill:#0f3460,color:#e0e0e0
-    style C fill:#533483,color:#e0e0e0
-    style E fill:#0f3460,color:#e0e0e0
-    style F fill:#4a4a4a,color:#e0e0e0
-    style G fill:#2d6a4f,color:#ffffff
-    style H fill:#2d6a4f,color:#ffffff
-```
+![PG에 안 보낸 것이 확실하든 결과를 모르든 PENDING으로 두고 복구 스케줄러가 PG 조회로 확정한다.](./08-pending-on-unknown.svg)
 
 이 서비스에서는 PG에 보냈는지 안 보냈는지 확실하지 않으면 PENDING을 유지합니다.
 복구 스케줄러가 orderId로 PG에 직접 물어보고, 거래가 있으면 반영하고, 없으면 그때 FAILED로 전이시킵니다.
@@ -334,35 +221,7 @@ flowchart TD
 
 그래서 트랜잭션을 세 조각으로 쪼개는 방식을 택했습니다.
 
-```mermaid
-sequenceDiagram
-    participant UC as RequestPaymentUseCase<br/>(트랜잭션 없음)
-    participant TxSvc as PaymentTransaction<br/>Service
-    participant DB as MySQL
-    participant PG as PG 시뮬레이터
-
-    rect rgb(40, 60, 90)
-        Note over TxSvc,DB: 🟦 트랜잭션 #1 (~10ms)
-        UC->>TxSvc: createPendingPayment()
-        TxSvc->>DB: 주문 검증 + Payment INSERT(PENDING)
-        TxSvc-->>UC: {paymentId, amount}
-        Note over DB: ✅ 커밋. 커넥션 반환.
-    end
-
-    rect rgb(90, 50, 30)
-        Note over UC,PG: 🟧 트랜잭션 밖: 최대 3초 (Retry 없음)
-        UC->>PG: requestPayment()
-        PG-->>UC: {transactionKey} 또는 실패
-        Note over UC: DB 커넥션 점유 없음
-    end
-
-    rect rgb(30, 70, 50)
-        Note over TxSvc,DB: 🟩 트랜잭션 #2 (~10ms)
-        UC->>TxSvc: markRequested() 또는 markFailed()
-        TxSvc->>DB: UPDATE payment
-        Note over DB: ✅ 커밋. 커넥션 반환.
-    end
-```
+![PG 호출을 트랜잭션 밖으로 빼서, 커넥션을 쥐는 구간은 앞뒤 두 번의 짧은 트랜잭션뿐이다.](./09-split-transactions.svg)
 
 | 어떻게 묶느냐 | DB 커넥션 점유 시간 | 리스크 |
 |--------------|-------------------|--------|
@@ -389,30 +248,7 @@ PG는 비동기로 결제를 처리한 뒤 콜백으로 결과를 보내주는�
 콜백에 100% 의존하면 결과를 영원히 모르는 건이 생기기 때문에,  
 콜백은 "빠른 경로"로만 보고 **복구 스케줄러를 안전망으로 두었습니다.**
 
-```mermaid
-flowchart TD
-    PG["🏦 PG가 결과 확정"] --> CB["📨 콜백 전송<br/>수초 내"]
-    PG -.->|"콜백 유실 시"| MISS["❓ 결과를 모르는 상태"]
-
-    MISS --> SCH["🕐 복구 스케줄러 1분 주기<br/>PENDING/REQUESTED + 5분 경과 건"]
-    SCH --> QUERY["🔎 PG에 직접 상태 조회"]
-
-    CB --> LOCK["🔒 SELECT FOR UPDATE"]
-    QUERY --> LOCK
-    LOCK --> CHECK{"isTerminal?"}
-    CHECK -->|"Yes"| SKIP["무시 (멱등)"]
-    CHECK -->|"No"| APPLY["✅ 상태 전이"]
-
-    style PG fill:#1a1a2e,color:#e0e0e0
-    style CB fill:#2d6a4f,color:#ffffff
-    style SCH fill:#0f3460,color:#e0e0e0
-    style MISS fill:#533483,color:#e0e0e0
-    style QUERY fill:#0f3460,color:#e0e0e0
-    style LOCK fill:#4a4a4a,color:#e0e0e0
-    style CHECK fill:#4a4a4a,color:#e0e0e0
-    style SKIP fill:#4a4a4a,color:#e0e0e0
-    style APPLY fill:#2d6a4f,color:#ffffff
-```
+![콜백이 오든 스케줄러가 조회하든 SELECT FOR UPDATE를 거쳐 이미 종결된 건은 무시한다.](./10-callback-scheduler.svg)
 
 5분이라는 기준은 PG 비동기 처리 최대 5초에 콜백 지연까지 감안하여 설정하였어요.     
 1분이면 PG가 아직 처리 중인 건을 조회하게 되고,     
@@ -431,20 +267,7 @@ flowchart TD
 
 ## Payment 상태 설계
 
-```mermaid
-stateDiagram-v2
-    [*] --> PENDING: Payment.create()
-
-    PENDING --> REQUESTED: PG가 transactionKey 발급
-    PENDING --> FAILED: 복구 스케줄러 PG 조회 → 거래 없음
-    PENDING --> SUCCESS: 복구 스케줄러 orderId 조회 → 성공
-
-    REQUESTED --> SUCCESS: 콜백 또는 복구 스케줄러
-    REQUESTED --> FAILED: 콜백 또는 복구 스케줄러
-
-    SUCCESS --> [*]
-    FAILED --> [*]
-```
+![Payment는 PENDING에서 시작해 REQUESTED를 거치거나 복구 스케줄러 조회로 SUCCESS나 FAILED에서 끝난다.](./11-payment-states.svg)
 
 | 상태 | 의미 | Order 영향 |
 |------|------|-----------|
