@@ -1,5 +1,5 @@
 {
-  "sha256": "f978e2049f6d0cc1d41d67857c4e94308eecea04165edfdae6f9dc34e441197e",
+  "sha256": "5a673b5c3080e66352d4b78df1d8d871a99b8211f9f16fabdb4c79246b49d8f8",
   "before": "Prettier, husky를 깔자고 했다. 그랬더니 AI가 세 개를 한 번에 자동 생성해서 쏟아냈다. 파일은 다 그럴듯했다. 그냥 커밋하면 끝날 것 같았다.",
   "after": "문제는 내가 그걸 설명할 수 없다는 거였다. 왜 이 룰이 켜져 있는지 모른다. 왜 이 값인지도 모른다. 모른 채로 통과시키면 그건 내 환경이 아니다. AI가",
   "reason": "실제 첫 그림의 출력물에는 server, database, production host, cache, port가 적혔다. 원고에서 설명할 수 없어 멈춘 파일은 ESLint, Prettier, husky 세 도구 설정이다."

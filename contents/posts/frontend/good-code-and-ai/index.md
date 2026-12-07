@@ -154,30 +154,7 @@ error로 막고 싶었다.
 룰을 골랐으면 진짜로 막히는지 봐야 한다.
 그래서 `any`와 `console.log`가 든 파일을 일부러 만들어 커밋을 시도했다.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    classDef ok fill:#2d6a4f,color:#ffffff,stroke:#e0e0e0
-    classDef bad fill:#e94560,color:#ffffff,stroke:#e0e0e0
-    classDef step fill:#16213e,color:#e0e0e0,stroke:#e0e0e0
-
-    state "커밋 시도" as tryCommit
-    state "게이트" as gate
-    state "차단" as blocked
-    state "통과" as passed
-
-    [*] --> tryCommit: 🧪 깨진 코드 staged
-    tryCommit --> gate: pre-commit 훅
-    gate --> blocked: ❌ error 2건
-    gate --> passed: ✅ 깨끗함
-    blocked --> [*]: 🛑 HEAD 그대로
-    passed --> [*]: 커밋 완료
-
-    class passed ok
-    class blocked bad
-    class tryCommit step
-    class gate step
-```
+![깨진 코드를 staged하고 커밋하면 pre-commit 훅의 게이트에서 차단되고 HEAD는 그대로다.](./01-commit-gate.svg)
 
 결과는 기대한 대로였다.
 `eslint --fix`가 못 고치는 error 두 건에서 커밋이 멈췄다.
