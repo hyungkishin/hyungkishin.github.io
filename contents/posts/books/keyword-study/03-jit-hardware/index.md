@@ -535,7 +535,7 @@ JVM의 RUNNABLE은 JVM 안에서 막힌 데가 없다는 뜻이고, 커널 안�
 
 잡히지 않아야 한다. 이 글의 이전 판에는 `vmstat`의 `b`와 `wa`로 blocking 상태를 본다고 적었는데, 소켓 대기에는 맞지 않는다. 근거는 매뉴얼과 커널 소스에 있다.
 
-`vmstat` 매뉴얼은 `b`를 "I/O가 끝나기를 기다리며 막힌 프로세스 수"라고 쓰고, 이 값은 `/proc/stat`의 `procs_blocked`다. 커널은 여기에 `nr_iowait()`를 찍는데, 디스크 I/O처럼 `io_schedule`로 iowait 표시를 하고 `D`(`TASK_UNINTERRUPTIBLE`)로 잠든 태스크가 그 대상이다. 소켓 `read`는 `S`(`TASK_INTERRUPTIBLE`)로 자고 이 표시를 하지 않으니, 소켓에서 자는 스레드가 몇 개든 `b`에는 더해지지 않는다. 소켓 대기는 `/proc/<pid>/task/<tid>/status`의 `State: S`와 `wchan`의 `wait_woken`으로 찾는다. 스레드 덤프에서는 `RUNNABLE` 상태인데 소켓 read에 머문 스레드가 이 경우다.
+`vmstat` 매뉴얼은 `b`를 "I/O가 끝나기를 기다리며 막힌 프로세스 수"라고 쓰고, 이 값은 `/proc/stat`의 `procs_blocked`다. 커널은 여기에 `nr_iowait()`를 찍는데, 디스크 I/O처럼 `io_schedule`로 iowait 표시를 하고 `D`(`TASK_UNINTERRUPTIBLE`)로 잠든 태스크가 그 대상이다. 소켓 `read`는 `S`(`TASK_INTERRUPTIBLE`)로 자고 이 표시를 하지 않으니, 소켓에서 자는 스레드가 몇 개든 `b`에는 더해지지 않는다. 소켓 `read()`가 커널에서 자는 경로는 [JVM 아래를 읽다 3편](/books/under-the-jvm/03-blocking-io/)에서 이어서 다룬다. 소켓 대기는 `/proc/<pid>/task/<tid>/status`의 `State: S`와 `wchan`의 `wait_woken`으로 찾는다. 스레드 덤프에서는 `RUNNABLE` 상태인데 소켓 read에 머문 스레드가 이 경우다.
 
 `vmstat 1`은 CPU, 메모리, 스왑, I/O, 컨텍스트 스위치를 1초 단위로 보여 준다. 칼럼은 `r`(실행 대기), `b`(블록), `swpd`, `si`, `so`(스왑), `bi`, `bo`(블록 I/O), `in`(인터럽트), `cs`(컨텍스트 스위치), `us`, `sy`, `id`, `wa`, `st`(CPU 비율)다.
 
