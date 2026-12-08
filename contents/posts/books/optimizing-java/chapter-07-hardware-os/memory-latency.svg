@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-labelledby="ml-title ml-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#171717">
+  <title id="ml-title">값 하나를 읽는 데 걸리는 사이클</title>
+  <desc id="ml-desc">코어가 값을 읽으려 한다. 데이터가 L1 캐시에 있으면 4사이클, L2에 있으면 11사이클, L3에서 무작위로 읽으면 38사이클, 메인 메모리까지 가면 167사이클이 걸린다. 각 줄의 막대는 그 사이클만큼 차오르고, 아래 줄로 갈수록 오래 걸린다. 숫자는 『Optimizing Cloud Native Java』 그림 7-2에서 가져왔다. 움직임을 줄이는 설정에서는 막대가 모두 찬 그림이 보인다.</desc>
+  <rect width="680" height="320" fill="#ffffff"/>
+  <style>
+    .bar { transform-box: fill-box; transform-origin: left center; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .l1 { animation: l1 12s linear infinite both; }
+      .l2 { animation: l2 12s linear infinite both; }
+      .l3 { animation: l3 12s linear infinite both; }
+      .mem { animation: mem 12s linear infinite both; }
+      /* 1사이클 = 0.4% 시간(약 0.048초). 네 줄이 동시에 출발한다. */
+      @keyframes l1 { 0% { transform: scaleX(0); } 1.6%, 100% { transform: scaleX(1); } }
+      @keyframes l2 { 0% { transform: scaleX(0); } 4.4%, 100% { transform: scaleX(1); } }
+      @keyframes l3 { 0% { transform: scaleX(0); } 15.2%, 100% { transform: scaleX(1); } }
+      @keyframes mem { 0% { transform: scaleX(0); } 66.8%, 100% { transform: scaleX(1); } }
+    }
+  </style>
+
+  <text x="24" y="34" font-size="16" font-weight="600">같은 읽기 명령, 데이터가 있는 곳에 따라 다른 대기</text>
+
+  <!-- 1사이클 = 2.8px, 시작 x=150 -->
+  <g font-size="14" font-weight="600">
+    <text x="24" y="92">L1 캐시</text>
+    <text x="24" y="146">L2 캐시</text>
+    <text x="24" y="200">L3 캐시</text>
+    <text x="24" y="254">메인 메모리</text>
+  </g>
+  <g fill="#f1f5f9">
+    <rect x="150" y="72" width="467.6" height="28" rx="3"/>
+    <rect x="150" y="126" width="467.6" height="28" rx="3"/>
+    <rect x="150" y="180" width="467.6" height="28" rx="3"/>
+    <rect x="150" y="234" width="467.6" height="28" rx="3"/>
+  </g>
+  <rect class="bar l1" x="150" y="72" width="11.2" height="28" rx="3" fill="#16a34a"/>
+  <rect class="bar l2" x="150" y="126" width="30.8" height="28" rx="3" fill="#ca8a04"/>
+  <rect class="bar l3" x="150" y="180" width="106.4" height="28" rx="3" fill="#ea580c"/>
+  <rect class="bar mem" x="150" y="234" width="467.6" height="28" rx="3" fill="#dc2626"/>
+  <g font-size="14" font-weight="600">
+    <text x="170" y="92">4</text>
+    <text x="190" y="146">11</text>
+    <text x="266" y="200">38</text>
+    <text x="626" y="254">167</text>
+  </g>
+  <text x="626" y="92" font-size="12" fill="#475569">사이클</text>
+  <text x="266" y="222" font-size="12" fill="#475569">무작위 접근 기준, 순차 접근이면 14</text>
+  <text x="24" y="300" font-size="12" fill="#475569">출처: 『Optimizing Cloud Native Java』 그림 7-2 (Google 제공 자료). CPU마다 값은 다르다.</text>
+</svg>

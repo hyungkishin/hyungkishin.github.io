@@ -11,10 +11,17 @@ const SERIES_RULES = [
   {
     id: "optimizing-java",
     name: "자바 최적화를 읽으며",
-    tagline: "『자바 최적화』 3장부터 7장까지의 독서 기록",
+    tagline: "스레드 10개가 요청 하나를 20ms에 끝내면 초당 500건이 끝이다. 대기열을 늘려도 이 숫자는 그대로다. 『Optimizing Cloud Native Java』 1장부터 8장까지를 장마다 한 질문으로 읽은 기록",
     indexSlug: "/books/optimizing-java/",
     slugs: [
+      "/books/optimizing-java/chapter-01-performance/",
+      "/books/optimizing-java/chapter-02-testing/",
       "/books/optimizing-java/chapter-03-jvm/",
+      "/books/optimizing-java/chapter-04-gc/",
+      "/books/optimizing-java/chapter-05-advanced-gc/",
+      "/books/optimizing-java/chapter-06-execution/",
+      "/books/optimizing-java/chapter-07-hardware-os/",
+      "/books/optimizing-java/chapter-08-cloud-stack/",
     ],
   },
   {

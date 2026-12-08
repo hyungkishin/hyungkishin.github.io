@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="se-title se-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#171717">
+  <title id="se-title">뭄바이에서 잴 때와 런던에서 잴 때</title>
+  <desc id="se-desc">왼쪽은 뭄바이의 부하 생성기에서 런던의 서비스 세 개를 잰 응답 시간이다. 막대마다 120~150ms의 왕복 네트워크 지연이 먼저 깔리고 그 위에 서비스 처리 시간이 얹혀, 세 막대가 모두 180ms 근처로 비슷하다. 오른쪽은 부하 생성기를 런던으로 옮긴 경우다. 네트워크 구간이 빠지고 서비스마다 다른 처리 시간만 남는다. 서비스 처리 시간의 길이는 모양을 보이려는 예시이고 책에 나온 값이 아니다.</desc>
+  <rect width="680" height="330" fill="#ffffff"/>
+  <style>
+    .grow { transform-box: fill-box; transform-origin: left center; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .net { animation: net 10s ease-out infinite both; }
+      .svc-a { animation: svc-a 10s ease-out infinite both; }
+      .svc-b { animation: svc-b 10s ease-out infinite both; }
+      .sum { animation: sum 10s steps(1, end) infinite both; }
+      .note { animation: note 10s steps(1, end) infinite both; }
+      @keyframes net { 0% { transform: scaleX(0); } 18%, 100% { transform: scaleX(1); } }
+      @keyframes svc-a { 0%, 18% { transform: scaleX(0); } 32%, 100% { transform: scaleX(1); } }
+      @keyframes sum { 0% { opacity: 0; } 34%, 100% { opacity: 1; } }
+      @keyframes svc-b { 0%, 50% { transform: scaleX(0); } 64%, 100% { transform: scaleX(1); } }
+      @keyframes note { 0% { opacity: 0; } 68%, 100% { opacity: 1; } }
+    }
+  </style>
+
+  <text x="24" y="32" font-size="16" font-weight="600">부하 생성기가 뭄바이에 있을 때</text>
+  <text x="360" y="32" font-size="16" font-weight="600">런던으로 옮겼을 때</text>
+
+  <!-- 축: 1ms = 1.4px, 0ms는 x=100 / x=436 -->
+  <g font-size="11" fill="#64748b">
+    <path d="M100 52V250M170 52V250M240 52V250M310 52V250" stroke="#e2e8f0"/>
+    <text x="100" y="266" text-anchor="middle">0</text>
+    <text x="170" y="266" text-anchor="middle">50</text>
+    <text x="240" y="266" text-anchor="middle">100</text>
+    <text x="310" y="266" text-anchor="middle">150ms</text>
+    <path d="M436 52V250M506 52V250M576 52V250M646 52V250" stroke="#e2e8f0"/>
+    <text x="436" y="266" text-anchor="middle">0</text>
+    <text x="506" y="266" text-anchor="middle">50</text>
+    <text x="576" y="266" text-anchor="middle">100</text>
+    <text x="646" y="266" text-anchor="middle">150ms</text>
+  </g>
+
+  <g font-size="13">
+    <text x="24" y="92">서비스 A</text>
+    <text x="24" y="162">서비스 B</text>
+    <text x="24" y="232">서비스 C</text>
+    <text x="360" y="92">서비스 A</text>
+    <text x="360" y="162">서비스 B</text>
+    <text x="360" y="232">서비스 C</text>
+  </g>
+
+  <!-- 뭄바이: 네트워크 왕복(회색) + 서비스(파랑) -->
+  <g>
+    <rect class="grow net" x="100" y="72" width="196" height="30" fill="#cbd5e1"/>
+    <rect class="grow svc-a" x="296" y="72" width="56" height="30" fill="#3b6fd1"/>
+    <rect class="grow net" x="100" y="142" width="182" height="30" fill="#cbd5e1"/>
+    <rect class="grow svc-a" x="282" y="142" width="70" height="30" fill="#3b6fd1"/>
+    <rect class="grow net" x="100" y="212" width="210" height="30" fill="#cbd5e1"/>
+    <rect class="grow svc-a" x="310" y="212" width="42" height="30" fill="#3b6fd1"/>
+    <g class="net" font-size="12" fill="#334155">
+      <text x="108" y="92">왕복 네트워크 120~150ms</text>
+      <text x="108" y="162">왕복 네트워크 120~150ms</text>
+      <text x="108" y="232">왕복 네트워크 120~150ms</text>
+    </g>
+    <text class="sum" x="100" y="296" font-size="13" fill="#9a3412">세 서비스 모두 180ms 근처</text>
+  </g>
+
+  <!-- 런던: 서비스 처리 시간만 -->
+  <g>
+    <rect class="grow svc-b" x="436" y="72" width="56" height="30" fill="#3b6fd1"/>
+    <rect class="grow svc-b" x="436" y="142" width="70" height="30" fill="#3b6fd1"/>
+    <rect class="grow svc-b" x="436" y="212" width="42" height="30" fill="#3b6fd1"/>
+    <text class="note" x="436" y="296" font-size="13" fill="#1e3a8a">서비스마다 다른 처리 시간이 드러난다</text>
+  </g>
+
+  <g font-size="12">
+    <rect x="24" y="306" width="12" height="12" fill="#cbd5e1"/>
+    <text x="42" y="316">네트워크</text>
+    <rect x="104" y="306" width="12" height="12" fill="#3b6fd1"/>
+    <text x="122" y="316">서비스 처리</text>
+  </g>
+</svg>
