@@ -1,5 +1,5 @@
 {
-  "sha256": "69dcdd0ff74b3009196f1434bf4d9e112585a54db3ce7e1a5d673f99f2a344a8",
+  "sha256": "53c3351f700e70e65b87572cf0bc5d9816149638add5fc37268094db6b364249",
   "before": "맨 위의 Serial 이야기가 여기서 나온다.",
   "after": "OpenJDK 25의 리눅스 코드에서 cgroup v2를 읽는 쪽은 `cgroupV2Subsystem_linux.cpp`다.",
   "reason": "하이퍼바이저가 없어서 JVM이 호스트 값을 볼 수 있다는 설명과 그림까지 읽으면, 독자는 JVM이 실제로 어느 파일에서 한도를 읽는지 확인하고 싶어진다. 그래서 확인하는 법을 소스의 파일 이름부터 시작한다."

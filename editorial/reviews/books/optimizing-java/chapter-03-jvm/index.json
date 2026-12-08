@@ -1,5 +1,5 @@
 {
-  "sha256": "838c5b646b144eedf47cfff621fd1a844fc5c448a8b6e3377e3ca8643420bc16",
+  "sha256": "5cdd426aa17945f654f60c9a2ec4609a37b2991679450a35da73125b3b6abde4",
   "before": "`iadd` 하나를 실행하려고 값을 스택에 올렸다 내리는 건 CPU 입장에서 돌아가는 길이다.",
   "after": "책은 「Introducing HotSpot」 절에서 C++과 나란히 놓고 답한다.",
   "reason": "스택 기반 실행을 다 따라간 독자는 RISC-V 비교까지 봤으니 왜 굳이 이렇게 만들었는지 묻게 된다. 그 물음에 대한 책의 답이 zero-overhead 원칙과의 비교라서, 3장의 철학을 이 자리에서 꺼낸다."

@@ -227,7 +227,7 @@ java -Xlog:class+load HelloWorld
 
 실제 타입을 보는 쪽은 `invokevirtual`이다. 위의 `println` 호출을 다시 보면 된다. `invokevirtual #15`는 스택에서 인수를 꺼낸 다음, 그 아래에 있던 `System.out` 객체의 런타임 클래스를 보고 실행할 `println`을 고른다. 받는 쪽 객체(receiver)가 있어야 하는 이유도 이 선택 때문이다. `invokestatic`은 받는 쪽 객체가 없다. 어떤 메서드를 부를지가 클래스 이름과 메서드 디스크립터로 이미 정해져 있어서 런타임 타입을 볼 일이 없다. `make()`의 `invokespecial`은 생성자처럼 재정의와 상관없이 정확히 그 메서드를 불러야 할 때 쓴다.
 
-이 장의 키워드를 문제로 다시 풀어 보려면 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 3장 문제로 간다.
+3장 키워드는 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 3-01부터 3-18까지에 문제로 모아 두었다.
 
 ## 아직 모르는 것
 

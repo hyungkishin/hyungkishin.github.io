@@ -54,7 +54,7 @@ docker run --rm -m 1400m --cpus=2 eclipse-temurin:25-jdk java -Xlog:os+container
 
 메모리 한도와 CPU 할당량을 읽은 줄이 찍힌다. 로그 항목 이름은 소스의 `log_debug(os, container)` 출력문에서 찾을 수 있다.
 
-힙 바깥이 남는지도 따져야 한다. 1400m에서 힙에 980m를 주면 메타스페이스, 코드 캐시, 스레드 스택, GC 자료구조가 나머지 420m에 들어가야 한다. 이 계산은 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 컨테이너 메모리 문제에서 다시 푼다.
+힙 바깥이 남는지도 따져야 한다. 1400m에서 힙에 980m를 주면 메타스페이스, 코드 캐시, 스레드 스택, GC 자료구조가 나머지 420m에 들어가야 한다. 이 계산은 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 3-09에서 문제로 다시 푼다. 8장 키워드는 [키워드 학습 4편](/books/keyword-study/04-cloud-stack/)의 8-01부터 8-23까지에 모아 두었다.
 
 ## 아직 모르는 것
 

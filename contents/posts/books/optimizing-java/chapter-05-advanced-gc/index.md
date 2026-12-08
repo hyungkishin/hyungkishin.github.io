@@ -81,7 +81,7 @@ java -Xmx12g -Xlog:gc+init -version
 
 Oracle JDK와 OpenJDK의 차이를 묻는 질문에 제대로 답하지 못했다. 둘은 같은 소스에서 나오고 라이선스와 지원이 다르다는 게 기본 답인데, 5장에 구체적인 차이가 하나 나온다. 책의 각주에 따르면 Oracle은 Shenandoah를 빌드에 넣지 않고, 다른 OpenJDK 빌드에는 모두 들어 있다. 같은 `-XX:+UseShenandoahGC`가 어떤 JDK에서는 되고 어떤 JDK에서는 안 될 수 있다는 뜻이다.
 
-이 장의 키워드를 문제로 다시 풀어 보려면 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 5장 문제로 간다.
+5장 키워드는 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 5-01부터 5-17까지에 문제로 모아 두었다.
 
 ## 아직 모르는 것
 
