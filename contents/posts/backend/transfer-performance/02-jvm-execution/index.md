@@ -2,7 +2,7 @@
 title: "같은 자바 코드가 실행 중에 달라지는 이유"
 description: "수수료 정책만 바꿔 똑같은 클래스 파일을 두 번 실행했다. javap에 남아 있던 호출이 JIT 로그와 ARM64 기계어에서는 어떻게 보일까."
 date: 2026-11-04
-update: 2026-11-15
+update: 2026-12-08
 tags:
   - JVM
   - Java
@@ -117,7 +117,7 @@ java -Xbatch -XX:+UnlockDiagnosticVMOptions -DflatFee=true \
 | 인라이닝 허용 | 곱셈(`mul`), 산술 오른쪽 시프트(`asr`), 뺄셈(`sub`)으로 `amountWon / 100`을 계산한다. 이 경로에서 `fee`를 따로 호출하지 않는다. |
 | `RateFee.fee` 인라이닝 금지 | 같은 호출 위치에 ARM64의 호출 명령 `bl`이 남는다. 컴파일 로그에도 인라이닝을 금지한 옵션이 이유로 찍힌다. |
 
-인라이닝을 허용한 쪽에도 `bl`이 남아 있다. `bl`의 개수만 세면 호출을 그대로 뒀다고 읽기 쉽다. 목적지 주소를 따라가 보니 정률 타입이라는 예상이 빗나갔을 때 실행할 런타임 코드였다. 타입 검사를 통과한 쪽에는 `fee`로 건너가는 호출 없이 100으로 나누는 계산이 들어 있다. 이 비교로 절약한 시간을 재지는 않았다. [실험에 쓴 FeeDemo.java](./evidence/FeeDemo.java), [두 JVM의 컴파일 옵션과 로그, 기계어 출력](./evidence/inline-caller.txt)
+인라이닝을 허용한 쪽에도 `bl`이 남아 있다. `bl`의 개수만 세면 호출을 그대로 뒀다고 읽기 쉽다. 목적지 주소를 따라가 보면 정률 타입이라는 예상이 빗나갔을 때 실행할 런타임 코드(`UncommonTrapBlob`)다. 타입 검사를 통과한 쪽에는 `fee`로 건너가는 호출 없이 100으로 나누는 계산이 들어 있다. 이 비교만으로는 절약한 시간을 알 수 없다. [예제 FeeDemo.java](./evidence/FeeDemo.java), [두 JVM의 컴파일 옵션과 예시 로그, 기계어 출력](./evidence/inline-caller.txt)
 
 ## 송금 시간을 비교할 때의 워밍업
 

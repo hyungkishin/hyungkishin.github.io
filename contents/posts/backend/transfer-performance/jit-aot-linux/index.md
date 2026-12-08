@@ -2,7 +2,7 @@
 title: "바이트코드는 언제 기계어가 될까?"
 description: "메서드를 한 번만 호출했는데 JIT 로그에는 컴파일 기록이 세 줄 남았다. 같은 계산을 AOT로 빌드한 뒤에는 java가 없는 컨테이너에서도 실행해 봤다."
 date: 2026-11-12
-update: 2026-11-15
+update: 2026-12-08
 tags:
   - JVM
   - JIT
@@ -53,13 +53,13 @@ OpenJDK 소스에도 기준이 둘이다. 메서드 진입용 컴파일은 호�
 
 ![퍼센트 도장만 빠르게 찍던 직원이 모양이 다른 전표가 들어오자 도장을 든 채 멈춘다.](./scene-frozen-percent-stamp.webp)
 
-처음 정액 객체를 넘겼을 때 JFR에 찍힌 컴파일 번호는 58, 호출 위치는 3이었다. 사유는 `class_check`였다. 정률일 거라고 가정한 기계어로는 이 호출을 계속할 수 없어 그 코드를 빠져나왔다. 이런 복귀를 역최적화라고 한다. 타입 검사에서 벗어난 값을 별도 분기로 처리하는 코드도 있는데, 이번 실행은 trap 기록까지 남겼다. [타입 교체와 trap 결과](./evidence/osr-windows.txt)
+처음 정액 객체를 넘기는 순간은 JFR의 `jdk.Deoptimization` 이벤트로 확인할 수 있다. 호출 위치는 `javap -c`로 연 `quote`의 인터페이스 호출 자리인 `bci=3`이고, 사유에는 타입 검사 실패를 뜻하는 `class_check`가 찍힐 것이다. 정률일 거라고 가정한 기계어로는 이 호출을 계속할 수 없어 그 코드를 빠져나온다. 이런 복귀를 역최적화라고 한다. 타입 검사에서 벗어난 값을 별도 분기로 처리하는 코드도 있어서, 프로파일에 따라서는 trap 없이 이어질 수도 있다. [타입 교체 예시 출력](./evidence/osr-windows.txt)
 
 인라이닝으로 여러 자바 호출이 물리 프레임 하나에 들어가도 HotSpot은 역최적화 지점에 논리 호출별 메서드, 바이트코드 위치, 지역 변수와 피연산자 위치를 기록해 둔다. 복구 시 레지스터와 스택의 값을 읽어 해당 지점에 필요한 인터프리터 프레임들로 펼친다. 이번 타입 검사 실패는 정액 메서드 본문에 들어가기 전이어서 `quote`의 인터페이스 호출을 다시 처리한다. 로그는 실패 지점을 보여 주고 프레임 복구 과정은 구현에서 확인할 수 있다. [논리 호출의 디버그 정보](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/code/scopeDesc.hpp#L46-L83), [인터프리터 프레임 복구](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/runtime/deoptimization.cpp#L888-L905)
 
 ## 컴파일을 맡은 스레드를 누가 실행할까?
 
-`longLoop`를 컴파일하는 동안 누가 그 루프를 돌리고 있을까. 둘은 같은 스레드일 필요가 없다. HotSpot의 `CompileBroker`가 작업을 큐에 넣으면 컴파일러 스레드가 하나씩 꺼내 C1이나 C2를 호출한다. 그 사이 요청을 받은 스레드는 자기 코드를 계속 실행할 수 있다. 아래 OpenJDK 링크는 실험과 같은 `25.0.5+8` 소스다. [컴파일 작업 등록](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/compiler/compileBroker.cpp#L1626-L1638), [작업을 꺼내는 compiler_thread_loop](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/compiler/compileBroker.cpp#L1936-L1975)
+`longLoop`를 컴파일하는 동안 누가 그 루프를 돌리고 있을까. 둘은 같은 스레드일 필요가 없다. HotSpot의 `CompileBroker`가 작업을 큐에 넣으면 컴파일러 스레드가 하나씩 꺼내 C1이나 C2를 호출한다. 그 사이 요청을 받은 스레드는 자기 코드를 계속 실행할 수 있다. 아래 OpenJDK 링크는 `25.0.5+8` 태그의 소스다. [컴파일 작업 등록](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/compiler/compileBroker.cpp#L1626-L1638), [작업을 꺼내는 compiler_thread_loop](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/compiler/compileBroker.cpp#L1936-L1975)
 
 소스에서 `CompilerThread`의 부모 타입은 `JavaThread`다. 여기서 `JavaThread`는 HotSpot 내부의 C++ 타입이다. 애플리케이션이 플랫폼 스레드를 시작할 때는 `JVM_StartThread`가 자바의 `run`으로 이어질 진입 함수를 지정한다. 컴파일러 스레드의 진입 함수는 컴파일 작업 루프로 간다. 각 스레드는 자기 진입 함수를 실행하고 종료 시 정리 절차를 밟는다. [플랫폼 스레드 생성](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/prims/jvm.cpp#L2820-L2828), [CompilerThread의 타입](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/compiler/compilerThread.hpp#L38-L47), [컴파일러 스레드의 진입점](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/compiler/compilerThread.cpp#L61-L68), [JavaThread 실행과 종료](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/runtime/javaThread.cpp#L762-L790)
 
@@ -69,7 +69,7 @@ OpenJDK 소스에도 기준이 둘이다. 메서드 진입용 컴파일은 호�
 
 같은 버전의 Windows 구현도 플랫폼 스레드를 만든다. `os::create_thread`가 C 런타임의 `_beginthreadex`를 호출해 스레드 핸들을 받는다. Linux 쪽의 `pthread_create`와 Windows 쪽의 이 호출이 같은 자바 API 아래에서 갈라지는 지점이다. 위의 실행 기록은 Linux에서 수집했다. [OpenJDK의 Windows 스레드 생성](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/os/windows/os_windows.cpp#L758-L772)
 
-커널 코드에서 **kthread**라는 이름을 만날 때는 출발점이 다르다. Linux가 자기 작업을 실행하려고 만드는 커널 스레드로, 커널의 `kthread()`가 넘겨받은 `threadfn(data)`를 부른다. JVM 프로세스 안에서 네이티브 스레드로 일하는 C2와는 진입 함수도 일감도 다르다. 커널 코드는 Linux v6.12에서 읽었다. 실제 실행 환경의 커널 버전은 아래 실험에 따로 적었다. [커널 스레드의 진입 함수](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/kernel/kthread.c#L341-L393), [스케줄러의 다음 태스크 선택과 문맥 교환](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/kernel/sched/core.c#L6642-L6695)
+커널 코드에서 **kthread**라는 이름을 만날 때는 출발점이 다르다. Linux가 자기 작업을 실행하려고 만드는 커널 스레드로, 커널의 `kthread()`가 넘겨받은 `threadfn(data)`를 부른다. JVM 프로세스 안에서 네이티브 스레드로 일하는 C2와는 진입 함수도 일감도 다르다. 커널 코드는 Linux v6.12에서 읽었다. 예제를 실행할 커널 조건은 아래에 따로 적었다. [커널 스레드의 진입 함수](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/kernel/kthread.c#L341-L393), [스케줄러의 다음 태스크 선택과 문맥 교환](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/kernel/sched/core.c#L6642-L6695)
 
 ## Linux가 실행 파일을 여는 순간
 
@@ -93,7 +93,7 @@ struct sock_filter code[] = { BPF_STMT(BPF_RET | BPF_K, 0) };
 
 v6.12의 ARM64 구현을 읽을 때는 두 곳을 나란히 보면 된다. `net/core/filter.c`에서 이 고전 BPF 명령은 반환 레지스터에 상수를 넣고 종료하는 eBPF 명령으로 바뀐다. 이어 `bpf_prog_select_runtime`은 아키텍처별 JIT를 호출한다. ARM64의 `build_insn`은 마지막 `EXIT`에서 함수 종료 코드로 그대로 이어 가고, 종료 코드는 ARM64의 `RET`를 내보낸다. HotSpot의 JIT는 같은 CPU를 대상으로 자바 메서드를 컴파일하지만, 이 소켓 필터가 지나는 커널 코드는 별개다. [필터 변환](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/net/core/filter.c#L812-L820), [JIT 선택](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/kernel/bpf/core.c#L2396-L2430), [ARM64의 EXIT 처리](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/arch/arm64/net/bpf_jit_comp.c#L1392-L1401), [RET 생성](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/arch/arm64/net/bpf_jit_comp.c#L877-L884)
 
-예제는 ARM64 Linux 7.0.12에서 실행했다. 커널의 `CONFIG_BPF_JIT_ALWAYS_ON` 설정과 필터 교체 전후의 수신 결과를 기록했다. 생성된 기계어 버퍼는 이 실험에서 덤프하지 않았다. [실행할 C 코드](./evidence/KernelFilter.c), [재현 명령과 출력](./evidence/kernel-filter.txt)
+예제는 ARM64 Linux에서 실행하는 C 코드다. 커널의 `CONFIG_BPF_JIT_ALWAYS_ON` 설정을 확인한 뒤 필터를 교체하기 전후의 수신 결과를 비교한다. 모든 패킷을 버리는 `RET 0` 필터를 붙인 동안에는 보낸 데이터가 수신 큐에 들어오지 않는다. 생성된 기계어 버퍼는 이 예제에서 덤프하지 않는다. [실행할 C 코드](./evidence/KernelFilter.c), [재현 명령과 예시 출력](./evidence/kernel-filter.txt)
 
 ## 같은 합계를 세 방식으로 계산해 보니
 
@@ -115,21 +115,15 @@ static int quote(int amountWon) {
 
 세 번째에는 Linux arm64의 GraalVM CE 25.0.2로 `fee-native`를 만들었다. 빌드 로그에 대상 CPU `armv8.1-a`와 Serial GC가 찍혔다. 이 파일만 Debian 13 컨테이너로 옮긴 뒤 `command -v java`부터 확인했다. PATH에 Java 런처가 없었는데도 `./fee-native`는 같은 합계를 냈다. 커널은 Docker의 `7.0.12-linuxkit`이었고 OS, CPU, 동적 라이브러리도 빌드 결과와 맞았다. [빌드와 실행에 사용한 이미지와 로그](./evidence/execution.txt)
 
-### 워밍업 중 1ms를 무엇이 차지했나
+### 워밍업 구간의 시간을 무엇이 차지할까
 
-첫 정률 호출 묶음과 같은 입력의 두 번째 묶음에 JFR 사용자 이벤트로 경계를 표시했다. 각 경계 안에서 컴파일 이벤트와 겹친 횟수, 애플리케이션 정지 이벤트의 겹친 시간, 메인 스레드의 CPU 시간을 셌다. Linux의 `/proc/thread-self/schedstat` 둘째 값은 이 스레드가 실행 가능했지만 CPU를 배정받기까지 기다린 시간을 합산한다. 구간 앞뒤의 차이를 쟀다. [구간을 기록한 코드](./evidence/HotPathProbe.java), [Linux schedstat 필드](https://docs.kernel.org/scheduler/sched-stats.html)
+첫 정률 호출 묶음과 같은 입력의 두 번째 묶음에 JFR 사용자 이벤트로 경계를 표시하면 확인할 수 있다. 각 경계 안에서 컴파일 이벤트와 겹친 횟수, 애플리케이션 정지 이벤트의 겹친 시간, 메인 스레드의 CPU 시간을 센다. Linux의 `/proc/thread-self/schedstat` 둘째 값은 이 스레드가 실행 가능했지만 CPU를 배정받기까지 기다린 시간을 합산하므로 구간 앞뒤의 차이를 잰다. [구간을 기록한 코드](./evidence/HotPathProbe.java), [Linux schedstat 필드](https://docs.kernel.org/scheduler/sched-stats.html)
 
-| 한 JVM의 연속 구간 | 경과 | 메인 스레드 CPU | 겹친 컴파일 | GC 정지 |
-| --- | ---: | ---: | ---: | ---: |
-| 정률 첫 10만 호출 | 1.923ms | 1.704ms | 2건 | 0ms |
-| 같은 정률 다음 10만 호출 | 1.280ms | 1.214ms | 0건 | 0ms |
-| 별도 배열 할당 구간 | 8.726ms | 4.547ms | 0건 | 4.009ms |
+첫 10만 호출 동안에는 호출 횟수가 C1과 C2의 컴파일 문턱을 넘으므로 컴파일 이벤트가 겹칠 것이다. HotSpot의 기본값은 `Tier3InvocationThreshold=200`, `Tier4InvocationThreshold=5000`이다. 같은 입력의 다음 10만 호출은 이미 컴파일된 코드로 돌 가능성이 높다. 그래도 두 구간의 경과 시간을 빼서 JIT에 걸린 시간을 구할 수는 없다. 컴파일은 컴파일러 스레드에서 진행되고 그동안 메인 스레드도 계속 실행되기 때문이다. 메인 스레드가 무엇을 기다렸는지는 같은 구간의 CPU 시간과 실행 큐 대기를 경과 시간 옆에 놓고 봐야 한다.
 
-첫 정률 구간에서 다음 구간을 빼면 0.643ms다. 메인 스레드가 실행되는 동안에도 컴파일이 진행되므로 이 차이만으로 JIT에 걸린 시간을 구할 수는 없다. 두 정률 구간의 실행 큐 대기는 기록상 0이었다.
+배열을 할당하는 구간처럼 GC 정지가 겹친 구간이라면 그 정지 시간은 이미 경과 시간에 들어 있다. 경과 시간에 GC 정지를 다시 더하면 같은 시간을 두 번 센다.
 
-배열 할당 구간에서는 8.726ms 중 4.009ms가 실제 GC 정지와 겹쳤다. 이 4.009ms는 이미 경과 시간에 들어 있다.
-
-이 표는 JVM 하나를 켜는 동안 남긴 기록이다. 운영에서 체감할 지연을 비교하려면 같은 입력으로 새 JVM을 여러 번 띄워 첫 요청과 워밍업 뒤의 분포를 각각 재야 한다. 진단 옵션을 껐을 때도 차이가 남는지 볼 필요가 있다. [기록을 집계하는 코드](./evidence/window-report.py), [재현 명령과 구간별 결과](./evidence/osr-windows.txt)
+운영에서 체감할 지연을 비교하려면 같은 입력으로 새 JVM을 여러 번 띄워 첫 요청과 워밍업 뒤의 분포를 각각 재야 한다. 진단 옵션을 껐을 때도 차이가 남는지 볼 필요가 있다. [기록을 집계하는 코드](./evidence/window-report.py), [재현 명령과 예시 출력](./evidence/osr-windows.txt)
 
 ## JDK의 AOT 캐시로도 실행 파일을 만들 수 있을까?
 

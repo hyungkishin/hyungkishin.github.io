@@ -1,8 +1,8 @@
 ---
 title: "같은 JAR의 같은 클래스끼리 형변환이 실패한 이유"
-description: "plug.Entry를 plug.Entry로 바꿀 수 없다는 예외가 나왔다. JAR과 로더를 하나씩 바꿔 보며 JVM이 호출할 메서드를 찾는 기준과 플러그인이 언로드되는 조건을 확인했다."
+description: "같은 JAR에서 읽은 plug.Entry를 plug.Entry로 바꿀 수 없다는 예외는 왜 날까. JAR과 로더를 하나씩 바꾸는 예제로 JVM이 호출할 메서드를 찾는 기준과 플러그인이 언로드되는 조건을 짚는다."
 date: 2026-11-12
-update: 2026-11-15
+update: 2026-12-08
 tags:
   - JVM
   - 클래스 로더
@@ -10,9 +10,9 @@ tags:
   - 런타임 상수 풀
 ---
 
-`Cannot cast plug.Entry to plug.Entry`. 예외 메시지의 앞뒤를 다시 읽어도 이름이 똑같다. 실험에 쓴 JAR도 하나뿐이었다. 달랐던 건 그 파일을 읽은 클래스 로더였다.
+`Cannot cast plug.Entry to plug.Entry`. 예외 메시지의 앞뒤를 다시 읽어도 이름이 똑같다. 예제에 쓰는 JAR도 하나뿐이다. 다른 건 그 파일을 읽은 클래스 로더다.
 
-실험에서는 두 조건을 따로 바꿨다. 첫째, 같은 `Caller.class`에 다른 버전의 JAR을 연결하면 클래스 이름은 맞아도 호출할 메서드의 이름과 타입이 맞지 않을 수 있다. 둘째, 같은 JAR을 두고도 누가 클래스를 정의했는지에 따라 형 변환 결과가 달라진다.
+아래 예제는 두 조건을 따로 바꾼다. 첫째, 같은 `Caller.class`에 다른 버전의 JAR을 연결하면 클래스 이름은 맞아도 호출할 메서드의 이름과 타입이 맞지 않을 수 있다. 둘째, 같은 JAR을 두고도 누가 클래스를 정의했는지에 따라 형 변환 결과가 달라진다.
 
 ## 소스에서 첫 호출까지
 
@@ -24,7 +24,7 @@ tags:
 
 어느 클래스 로더가 `Entry.class`를 읽을까? 기본 `ClassLoader.loadClass`는 이미 로드한 클래스인지 확인한 뒤 부모 로더에 조회를 위임한다. 거기서도 찾지 못하면 현재 로더의 `findClass`를 호출한다.
 
-예제에서 애플리케이션 로더의 부모를 출력하니 `platform`이 나왔다. `String.class.getClassLoader()`를 찍은 값은 `null`이었다. API가 부트스트랩 로더를 이렇게 표시한다. 이름 있는 모듈의 경우에는 그 모듈을 맡은 로더도 탐색에 관여한다. [ClassLoader의 기본 위임 규칙](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ClassLoader.html), [모듈과 내장 로더의 위임](https://openjdk.org/jeps/261)
+애플리케이션 로더의 부모를 출력하면 `platform`이 찍힌다. JDK 9부터 애플리케이션 로더의 부모는 플랫폼 로더다. `String.class.getClassLoader()`는 `null`을 돌려준다. API 문서는 부트스트랩 로더를 `null`로 표시할 수 있다고 적는다. 이름 있는 모듈의 경우에는 그 모듈을 맡은 로더도 탐색에 관여한다. [ClassLoader의 기본 위임 규칙](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ClassLoader.html), [모듈과 내장 로더의 위임](https://openjdk.org/jeps/261)
 
 Java 8 자료에는 가운데에 확장(extension) 로더가 나온다. 당시에는 애플리케이션 로더에서 확장 로더를 거쳐 부트스트랩 로더로 올라갔다. JDK 9에서 확장 메커니즘이 사라지고 플랫폼 로더가 들어왔다. 그래서 JDK 25 서버에서 표준 클래스가 어디 있나 찾아볼 때도, 예전 `rt.jar`가 있던 디렉터리를 뒤질 필요가 없다. 클래스와 리소스가 있는 모듈 이미지(`jrt:/`)를 보면 된다. [JDK 런타임 이미지의 변화](https://openjdk.org/jeps/220), [모듈 시스템 도입](https://openjdk.org/jeps/261)
 
@@ -64,22 +64,22 @@ v2를 넣은 마지막 줄에서 좀 더 볼 게 있다. v2에도 `Entry`가 있
 
 ## 첫 초기화와 두 번째 접근의 예외가 다른 이유
 
-JAR을 빼지 않고도 `NoClassDefFoundError`를 낼 수 있다. 정적 필드 초기화식에 `Integer.parseInt("broken")`을 넣고 같은 로더에서 두 번 접근했다. 처음에는 `NumberFormatException`을 원인으로 둔 `ExceptionInInitializerError`가 나왔다. 두 번째가 `NoClassDefFoundError`였다. 그 사이 파일은 건드리지 않았다. 첫 번째 실패 때 JVM이 이 클래스의 초기화를 실패로 기록했기 때문이다. 두 번째 로그만 읽고 JAR부터 다시 배포하면 원인은 그대로 남는다. [JLS의 상세 초기화 절차](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2)
+JAR을 빼지 않고도 `NoClassDefFoundError`를 낼 수 있다. 정적 필드 초기화식에 `Integer.parseInt("broken")`을 넣고 같은 로더에서 두 번 접근하면 확인할 수 있다. JLS의 초기화 절차대로라면 처음에는 `NumberFormatException`을 원인으로 둔 `ExceptionInInitializerError`가 나고, 두 번째는 `NoClassDefFoundError`다. 그 사이 파일을 건드리지 않아도 그렇다. 첫 번째 실패 때 JVM이 이 클래스를 초기화 오류 상태로 표시하기 때문이다. 두 번째 로그만 읽고 JAR부터 다시 배포하면 원인은 그대로 남는다. [JLS의 상세 초기화 절차](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2)
 
 ![첫 방문자 때 서랍 열기에 실패해 표시를 붙인 직원이 두 번째 방문자에게는 서랍이 그대로 있는데도 열지 않고 고개를 젓는다.](./scene-tagged-broken-drawer.webp)
 
-초기화 도중에 같은 스레드가 자기 클래스의 값을 읽는 경우도 돌려 봤다. `static final int value = read() + 1`에서 `read()`가 읽은 값은 0이다. 아직 대입 전인데 같은 스레드가 재진입했으니 자신을 기다리지 않고 기본값을 읽었다. 그래서 최종값이 1이 된다.
+초기화 도중에 같은 스레드가 자기 클래스의 값을 읽으면 어떨까. `static final int value = read() + 1`에서 `read()`가 읽는 값은 0이다. 아직 대입 전인데 같은 스레드가 재진입했으니 자신을 기다리지 않고 기본값을 읽는다. 그래서 최종값이 1이 된다.
 
-스레드를 둘로 늘리니 결과가 달랐다. A의 정적 초기화식은 B의 값을 읽고 B의 초기화식은 A의 값을 읽게 했다. 두 플랫폼 스레드를 동시에 진입시키고 덤프를 뜨니 `init-A`는 B의 초기화 완료를, `init-B`는 A의 초기화 완료를 기다리고 있었다. 다른 스레드가 시작한 초기화는 끝날 때까지 기다려야 한다. 이 경우에는 둘 다 돌아올 수 없다. 상대 클래스나 외부 작업을 기다리는 일을 정적 초기화식에서 빼면 기다림의 고리를 끊을 수 있다. [실제 스레드 덤프](./evidence/loader-output.txt)
+스레드를 둘로 늘리면 결과가 달라진다. A의 정적 초기화식은 B의 값을 읽고 B의 초기화식은 A의 값을 읽게 한다. 두 플랫폼 스레드를 동시에 진입시킨 뒤 `jcmd <pid> Thread.print`로 덤프를 뜨면 `init-A`는 B의 초기화 완료를, `init-B`는 A의 초기화 완료를 기다리는 모습을 확인할 수 있다. 다른 스레드가 시작한 초기화는 끝날 때까지 기다려야 한다. 이 경우에는 둘 다 돌아올 수 없다. 상대 클래스나 외부 작업을 기다리는 일을 정적 초기화식에서 빼면 기다림의 고리를 끊을 수 있다. [예시 스레드 덤프](./evidence/loader-output.txt)
 
 ## 플러그인을 내렸는데 클래스가 남는 경우
 
-마지막으로 플러그인 인스턴스를 만들고 JAR을 닫았다. 메서드가 끝난 뒤 G1에 수집을 요청했는데도 로더의 약한 참조로 다시 로더를 얻을 수 있었다. 어디서 계속 붙잡고 있었을까? 호스트의 정적 레지스트리에 등록한 플러그인 로더가 남아 있었다.
+마지막으로 플러그인 인스턴스를 만들고 JAR을 닫는 경우를 보자. 호스트의 정적 레지스트리에 플러그인 로더를 등록해 뒀다면, 메서드가 끝난 뒤 G1에 수집을 요청해도 로더의 약한 참조로 다시 로더를 얻을 수 있다. 레지스트리가 그 로더를 계속 붙잡고 있기 때문이다.
 
-레지스트리에서 그 항목까지 빼고 다시 수집을 요청했다. 이번에는 `unloading class plug.Entry`가 찍혔고 약한 참조도 지워졌다. 인스턴스와 파일을 정리한 뒤에도 호스트에 **그 클래스를 정의한 로더**의 참조가 남으면 일반 클래스는 언로딩 대상이 되지 않는다. 로더가 회수 대상이 된 뒤 실제 언로딩 시점은 JVM 구현에 달려 있다. [클래스 언로딩의 조건](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.7)
+레지스트리에서 그 항목까지 빼고 다시 수집을 요청하면 `-Xlog:class+unload` 로그에 `unloading class plug.Entry`가 찍히고 약한 참조도 지워질 수 있다. 인스턴스와 파일을 정리한 뒤에도 호스트에 **그 클래스를 정의한 로더**의 참조가 남으면 일반 클래스는 언로딩 대상이 되지 않는다. 로더가 회수 대상이 된 뒤 실제 언로딩 시점은 JVM 구현에 달려 있다. [클래스 언로딩의 조건](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.7)
 
 실서비스에서 재배포할 때마다 메타스페이스가 늘면 `jcmd <pid> VM.classloader_stats`로 이전 로더 종류의 개수와 클래스 수를 배포 전후에 비교한다. 같은 부하에서 여러 차례 수집 후에도 오래된 로더가 늘어나는지 `class+unload` 로그와 맞춰 본다. 원인을 확정하려면 안전하게 수집한 힙 덤프에서 오래된 로더까지의 **GC 루트 경로**를 찾는다. 예제에서는 정적 레지스트리가 한 경로이고, 실제 서비스에서는 장수 스레드의 context class loader나 정리하지 않은 콜백도 조사 대상이다. [jcmd 진단 명령](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html)
 
-실험은 macOS ARM64의 Temurin 25.0.4.1에서 실행했다. Python 3와 같은 JDK의 `java`, `javac`, `javap`, `jar`, `jcmd`가 있는 macOS나 Linux에서 두 파일을 같은 폴더에 두고 `python3 run-loaders.py`를 실행하면 된다. 스크립트는 임시 폴더 안에서 두 JAR을 만들고 순환 초기화용 JVM의 덤프를 얻은 뒤 프로세스를 종료한다. [Java 실험 소스](./evidence/LoaderLab.java), [재현 스크립트](./evidence/run-loaders.py), [실행 결과](./evidence/loader-output.txt)
+예제는 JDK 25 기준으로 썼다. Python 3와 같은 JDK의 `java`, `javac`, `javap`, `jar`, `jcmd`가 있는 macOS나 Linux에서 두 파일을 같은 폴더에 두고 `python3 run-loaders.py`를 실행하면 위 결과를 직접 확인할 수 있다. 스크립트는 임시 폴더 안에서 두 JAR을 만들고 순환 초기화용 JVM의 덤프를 얻은 뒤 프로세스를 종료한다. [Java 예제 소스](./evidence/LoaderLab.java), [재현 스크립트](./evidence/run-loaders.py), [예시 출력](./evidence/loader-output.txt)
 
 호출 대상이 `Entry.text()`로 정해졌다. 이제 그 메서드의 바이트코드를 실행할 때 무슨 일이 일어나는지 볼 차례다. [피연산자 스택과 JIT 인라이닝](/backend/transfer-performance/02-jvm-execution/)

@@ -1,8 +1,8 @@
 ---
 title: "System.arraycopy 한 번이면 배열 복사는 O(1)일까?"
-description: "int 1만 개를 옮기던 호출에 10만 개를 넘겼다. 길이를 바꾼 실험에서 시작해, 겹치는 네 칸을 HotSpot이 어떤 순서로 읽고 쓰는지 기계어에서 확인했다."
+description: "int 1만 개를 옮기던 호출에 10만 개를 넘기면 시간도 열 배일까. 복사 길이에서 시작해, 겹치는 네 칸을 HotSpot이 어떤 순서로 읽고 쓰는지 기계어로 짚는다."
 date: 2026-11-12
-update: 2026-11-15
+update: 2026-12-08
 tags:
   - Java
   - JVM
@@ -20,26 +20,21 @@ tags:
 
 OpenJDK 25의 ARM64용 HotSpot 소스에서 큰 구간을 복사하는 코드를 읽다 보면 `again`이라는 레이블이 있다. 한 바퀴에 64바이트를 옮긴 다음 남은 양에서 8워드를 뺀다. 옮길 게 더 있으면 `again`으로 돌아간다. 자바에서 한 번 호출한 복사가 여기서는 루프로 반복된다. 한 번에 여러 원소를 옮겨도 배열이 길어지면 이 루프를 더 많이 돌아야 한다. [큰 복사를 워드 단위로 넘기는 코드](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/cpu/aarch64/stubGenerator_aarch64.cpp#L1435-L1453), [ARM64용 복사 루프 생성부](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/cpu/aarch64/stubGenerator_aarch64.cpp#L902-L924)
 
-그렇다면 열 배 더 옮기는 데 시간도 대략 열 배가 들까. 측정에 배열 생성 시간이 섞이지 않게 `int[100_000]` 두 개를 먼저 만들어 두었다. JMH에서 매번 같은 배열의 앞부분을 복사하고 길이만 바꿨다. Apple M4 Pro의 Linux ARM64 컨테이너에 Temurin 25.0.5+8을 띄웠다. 길이마다 새 JVM 세 개에서 각각 3초 워밍업한 뒤 1초씩 다섯 번 쟀다.
+그렇다면 열 배 더 옮기는 데 시간도 대략 열 배가 들까. JMH로 확인할 수 있다. 측정에 배열 생성 시간이 섞이지 않게 `int[100_000]` 두 개를 먼저 만들어 두고, 매번 같은 배열의 앞부분을 복사하며 길이만 바꾼다. 길이마다 새 JVM을 여러 개 띄워 워밍업한 뒤 여러 번 잰다.
 
-| 한 번에 복사한 원소 | 목적지에 쓰는 데이터 | 평균 시간(JMH) |
-| --- | ---: | ---: |
-| `int` 1만 개 | 40,000바이트 | 341.336 ns |
-| `int` 10만 개 | 400,000바이트 | 6,867.716 ns |
-
-10만 개 쪽이 약 **20.1배** 오래 걸렸다. 쓰는 바이트 수는 정확히 열 배인데 시간은 열 배를 훌쩍 넘었다. Θ(n)으로 말할 수 있는 건 원소를 얼마나 옮겨야 하는지까지다. 이 표만 갖고는 어디서 시간을 더 썼는지, 특히 캐시가 얼마나 영향을 줬는지 짚기 어렵다. [측정 코드](./evidence/CopyLengthBench.java), [재현 명령과 JVM별 측정값](./evidence/copy-length.txt)
+쓰는 바이트 수는 정확히 열 배다. 그래도 시간이 꼭 열 배로 나온다는 보장은 없다. 1만 개는 입력과 출력을 합쳐 80,000바이트를, 10만 개는 800,000바이트를 만진다. 장비의 캐시 용량에 따라 두 길이가 서로 다른 캐시 계층에 걸칠 수 있다. Θ(n)으로 말할 수 있는 건 원소를 얼마나 옮겨야 하는지까지다. 두 시간의 비율만 갖고는 어디서 시간을 더 썼는지, 특히 캐시가 얼마나 영향을 줬는지 짚기 어렵다. [측정 코드](./evidence/CopyLengthBench.java), [재현 명령](./evidence/copy-length.txt)
 
 ### 4KiB씩 복사하고 다시 찾는 주소만 바꾸면
 
-그래서 두 번째 JMH 실험에서는 길이를 `int` 1,024개로 고정했다. 매번 똑같이 **4KiB**를 옮기되, 같은 주소로 되돌아올 때까지 만지는 메모리 범위만 바꿨다. 미리 채운 두 배열에서 한 블록을 계속 복사하거나, 일정한 보폭으로 블록을 바꿔 가며 끝까지 순회한다. 표의 작업 집합은 입력과 출력에서 방문하는 데이터를 합한 크기다.
+그래서 두 번째 JMH 벤치마크에서는 길이를 `int` 1,024개로 고정한다. 매번 똑같이 **4KiB**를 옮기되, 같은 주소로 되돌아올 때까지 만지는 메모리 범위만 바꾼다. 미리 채운 두 배열에서 한 블록을 계속 복사하거나, 일정한 보폭으로 블록을 바꿔 가며 끝까지 순회한다. 표의 작업 집합은 입력과 출력에서 방문하는 데이터를 합한 크기다.
 
-| 순회하는 블록 수 | 입력과 출력의 작업 집합 | 복사 한 번의 평균 |
-| ---: | ---: | ---: |
-| 1 | 8KiB | 35.8ns |
-| 256 | 2MiB | 83.4ns |
-| 16,384 | 128MiB | 377.0ns |
+| 순회하는 블록 수 | 입력과 출력의 작업 집합 |
+| ---: | ---: |
+| 1 | 8KiB |
+| 256 | 2MiB |
+| 16,384 | 128MiB |
 
-같은 블록을 다시 쓸 때는 35.8ns였고 128MiB를 돌아 같은 블록으로 돌아올 때는 377.0ns였다. M4 Pro의 성능 코어에서 L1 데이터 캐시는 128KiB, 해당 클러스터의 L2는 16MiB다. 세 작업 집합은 이 용량 안팎에 걸친다. 다만 게스트 vCPU가 어느 코어에 있었는지, 어디서 캐시 적중이 났는지까지는 재지 않았다. 어느 계층의 미스 때문인지 알려면 스레드를 한 코어로 고정하고 같은 실험과 대조 루프에서 캐시와 TLB의 하드웨어 카운터를 함께 봐야 한다. [블록 순회 코드](./evidence/CopyWindowBench.java), [작업 집합 크기, CPU 조건과 fork별 결과](./evidence/jni-window.txt)
+8KiB는 흔한 L1 데이터 캐시 안에 들어가고, 128MiB는 데스크톱 CPU 대부분의 캐시보다 크다. 복사 길이는 셋 다 같으니 작업 집합이 커질수록 시간이 늘어난다면, 늘어난 몫은 옮긴 양이 아니라 다시 찾는 주소에서 왔다고 볼 수 있다. 다만 시간만으로는 어느 계층에서 미스가 났는지 고를 수 없다. 어느 계층의 미스 때문인지 알려면 스레드를 한 코어로 고정하고 같은 벤치마크와 대조 루프에서 캐시와 TLB의 하드웨어 카운터를 함께 봐야 한다. [블록 순회 코드](./evidence/CopyWindowBench.java), [작업 집합 크기와 재현 명령](./evidence/jni-window.txt)
 
 ## 원본과 목적지가 겹치면 어느 쪽부터 쓸까?
 
@@ -108,13 +103,7 @@ HotSpot이 만든 복사 루틴까지 봤으니, C의 `memcpy`를 직접 불러�
 
 다른 C 함수는 256원소짜리 스택 버퍼를 두고 `GetIntArrayRegion`과 `SetIntArrayRegion`으로 구간을 옮겼다. [JNI 배열 접근 계약](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/functions.html#getprimitivetypearrayelements-routines), [HotSpot의 복사본 생성](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/prims/jni.cpp#L2418-L2446), [목적지 반영과 버퍼 해제](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/prims/jni.cpp#L2478-L2493)
 
-| 같은 두 배열 사이의 복사 한 번 | 16개(64바이트) | 4,096개(16KiB) |
-| --- | ---: | ---: |
-| `System.arraycopy` | 1.46ns | 144.6ns |
-| JNI 전체 배열 접근 후 `memcpy` | 34.19ns | 947.4ns |
-| JNI로 구간을 읽고 쓰기 | 29.65ns | 801.2ns |
-
-복사가 아주 짧을 때는 C로 건너가는 시간만 해도 무시하기 어렵다. 같은 정수 하나를 그대로 돌려주는 대조 실험에서 자바는 평균 0.30ns, JNI 함수는 3.92ns였다. 이 장비에서는 정수 하나를 JNI로 돌려받은 시간이 `arraycopy`로 16개를 복사한 시간보다 길었다. 4,096개로 늘려도 임시 버퍼의 할당과 데이터 왕복에 드는 비용이 붙어 두 JNI 방법 모두 느렸다. 계산을 여러 개 묶거나 입력을 네이티브 메모리에 오래 둔다면 조건이 달라진다. **한 번 건너가서 줄이는 계산 시간**이 호출과 데이터 왕복에 든 시간을 넘는지 다시 재야 한다. [JMH 호출 코드](./evidence/JniCopyBench.java), [실제로 컴파일한 C 함수](./evidence/copybench.c), [분리한 실험과 측정 오차](./evidence/jni-window.txt)
+복사가 아주 짧을 때는 C로 건너가는 시간만 해도 무시하기 어렵다. 같은 정수 하나를 그대로 돌려주는 자바 메서드와 JNI 함수를 대조군으로 함께 재면 그 몫을 따로 볼 수 있다. JNI 호출은 자바 프레임에서 네이티브 프레임으로 넘어가며 스레드 상태를 바꾸고, C2가 그 안을 인라이닝할 수도 없다. `GetIntArrayElements`가 사본을 돌려준다면 4,096개로 늘려도 임시 버퍼의 할당과 데이터 왕복이 붙는다. 두 JNI 방법이 `arraycopy`보다 빠르리라고 기대하기 어려운 이유다. 계산을 여러 개 묶거나 입력을 네이티브 메모리에 오래 둔다면 조건이 달라진다. **한 번 건너가서 줄이는 계산 시간**이 호출과 데이터 왕복에 든 시간을 넘는지 다시 재야 한다. [JMH 호출 코드](./evidence/JniCopyBench.java), [실제로 컴파일한 C 함수](./evidence/copybench.c), [분리한 대조군과 재현 명령](./evidence/jni-window.txt)
 
 `GetPrimitiveArrayCritical`로 접근할 때 이 HotSpot은 배열을 이동하지 못하게 고정(pin)한 뒤 주소를 준다. 사용 후 즉시 해제하면 배열의 이동 제한이 풀린다. JNI 명세는 critical 구간을 짧게 유지하고 다른 JNI 호출이나 다른 자바 스레드를 기다리는 블로킹을 피하도록 제한한다. 이 방식은 위 벤치마크에 넣지 않았다. [JNI critical 배열 접근](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/functions.html#getprimitivearraycritical-releaseprimitivearraycritical), [HotSpot의 고정과 해제](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/prims/jni.cpp#L2804-L2826)
 
@@ -130,7 +119,7 @@ System.arraycopy(src, 0, dst, 0, 3);
 
 ![0번의 문자열은 써지고 1번의 정수 42에서 복사가 멈춘다. 예외 직후 목적지에는 ok, y, z가 남는다.](./02-store-check.svg)
 
-이 차이는 컴파일 결과에도 보였다. `String[] → String[]`를 받는 메서드에는 참조를 한꺼번에 복사하는 루틴이, `Object[] → String[]`를 받는 메서드의 재컴파일 결과에는 개별 타입을 확인하는 `checkcast_arraycopy` 경로도 있었다. [두 호출을 비교한 Java 코드](./evidence/ReferencePaths.java), [C2의 타입 검사 루틴 호출](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/opto/macroArrayCopy.cpp#L1125-L1155), [실험 로그](./evidence/intrinsic.txt)
+이 차이는 컴파일 결과에서도 확인할 수 있다. `String[] → String[]`를 받는 메서드에는 참조를 한꺼번에 복사하는 루틴이, `Object[] → String[]`를 받는 메서드의 재컴파일 결과에는 개별 타입을 확인하는 `checkcast_arraycopy` 경로도 들어간다. 원소마다 타입 검사가 필요할 때 C2가 이 루틴을 고르기 때문이다. [두 호출을 비교한 Java 코드](./evidence/ReferencePaths.java), [C2의 타입 검사 루틴 호출](https://github.com/openjdk/jdk25u/blob/fda231468e56663992785ec199a6efb8eca3cc7a/src/hotspot/share/opto/macroArrayCopy.cpp#L1125-L1155), [예시 로그](./evidence/intrinsic.txt)
 
 | 입력을 하나만 바꾸면 | 결과와 이유 |
 | --- | --- |

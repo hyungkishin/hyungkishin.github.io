@@ -2,7 +2,7 @@
 title: "JVM 메모리 구조와 객체의 생명주기"
 description: "스레드가 하나 늘면 메모리 그림에서 무엇을 더 그려야 할까. 힙과 스택을 나눠 그린 뒤, 메서드 밖에서 수수료 100원이 찍힌 영수증을 다시 읽어 봤다."
 date: 2026-11-11
-update: 2026-11-15
+update: 2026-12-08
 tags:
   - JVM
   - Java
@@ -84,18 +84,18 @@ JIT가 필요한 필드 값만으로 계산을 끝낼 수 있으면 실제 할�
 
 실제로 빈 공간을 만드는 방식은 수집기마다 다르다. **G1**은 힙을 같은 크기의 리전(region)으로 나눈다. 작은 새 객체는 보통 Eden 리전에 들어간다. 젊은 세대 수집에서 살아남은 객체는 Survivor나 Old 리전으로 옮긴다. 일반적인 대피(evacuation) 과정에서는 선택한 리전의 살아 있는 객체를 다른 리전으로 복사하고 참조를 고친다. 대피를 마친 리전은 통째로 다시 할당에 쓸 수 있다. [JDK 25 G1의 힙 배치와 회수 과정](https://docs.oracle.com/en/java/javase/25/gctuning/garbage-first-g1-garbage-collector1.html)
 
-## 짧은 실험으로 확인한 객체의 수명
+## 영수증 예제로 보는 객체의 수명
 
-`Box`를 수수료 100원이 찍힌 영수증으로 바꿔서 실행했다. `saveForLater` 안에서 영수증을 만들고 그 참조를 `static` 필드 `saved`에 넣었다. 메서드 밖에서 `saved.feeWon()`을 찍어 보니 100이 나왔다.
+`Box`를 수수료 100원이 찍힌 영수증으로 바꿔 보자. `saveForLater` 안에서 영수증을 만들고 그 참조를 `static` 필드 `saved`에 넣는다. 메서드 밖에서 `saved.feeWon()`을 찍으면 100이 나온다. 메서드의 프레임은 사라져도 `static` 필드가 영수증을 계속 가리키기 때문이다.
 
-그다음에는 `saved = null`로 마지막 강한 참조를 끊었다. 영수증을 확인하려고 강한 참조를 하나 더 남겨 두면 그 참조 때문에 영수증이 살아남는다. 미리 걸어 둔 `WeakReference`가 큐에 들어오는지만 최대 2초 기다렸다. [실행할 Java 소스](./evidence/ReceiptMemoryDemo.java), [바이트코드 발췌](./evidence/receipt-javap.txt)
+그다음에는 `saved = null`로 마지막 강한 참조를 끊는다. 영수증을 확인하려고 강한 참조를 하나 더 남겨 두면 그 참조 때문에 영수증이 살아남는다. 그래서 미리 걸어 둔 `WeakReference`가 큐에 들어오는지만 최대 2초 기다린다. [실행할 Java 소스](./evidence/ReceiptMemoryDemo.java), [바이트코드 발췌](./evidence/receipt-javap.txt)
 
 | 같은 코드, 다른 실행 조건 | 2초 안에 큐에서 약한 참조를 받았나? |
 | --- | --- |
-| G1에서 `System.gc()` 요청 허용 | 새 JVM에서 다섯 번 모두 받았다. |
-| `-XX:+DisableExplicitGC`로 명시적 요청 무시 | 한 번 실행했다. 기다리는 동안 통지는 없었다. |
+| G1에서 `System.gc()` 요청 허용 | 받을 것으로 예상한다. 이 요청으로 GC가 돌면 약하게만 도달 가능한 영수증의 참조가 지워지고 큐에 들어간다. |
+| `-XX:+DisableExplicitGC`로 명시적 요청 무시 | `System.gc()`가 무시되므로, 2초 안에 다른 이유로 GC가 돌지 않으면 통지가 오지 않는다. |
 
-두 JVM 모두 Temurin 25.0.4.1, 힙 32MiB에서 `saved = null`을 실행했다. 한쪽에서는 큐에 통지가 왔지만 다른 쪽에서는 2초가 지나도 통지가 없었다. 한 변수에서 참조를 없앤 뒤에도 그 객체에 닿는 길이 남았는지가 두 실행의 차이다.
+두 실행 모두 `saved = null`로 영수증에 닿는 강한 참조는 끊겼다. 차이는 그 뒤 2초 안에 GC가 돌았느냐다. 약한 참조는 GC가 그 객체를 약하게만 도달 가능하다고 판단한 뒤에야 지워지고 큐에 들어간다. [java.lang.ref의 도달 가능성](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/package-summary.html), [DisableExplicitGC 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html)
 
 ![같은 영수증을 버린 두 우편함 중 한쪽에만 통지 카드가 꽂히고 다른 쪽은 시계가 2초를 지나도 비어 있다.](./scene-one-empty-mailbox.webp)
 
@@ -111,4 +111,4 @@ Pratik T의 예제를 보면서 “그럼 `int`는 스택에 있나?”라는 �
 
 `return`을 실행했을 때 사라진 것은 메서드의 프레임 하나였다. 영수증을 가리키는 마지막 강한 참조는 그 뒤에 `saved = null`을 실행했을 때 사라졌다. [JVM 면접 연습 25문항과 『자바 최적화』 6장과 7장 복습](./evidence/interview.html)
 
-참조를 하나 더 만들어도 `Box`는 여전히 하나였다. 배열에서는 어떨까. 참조를 다른 칸에 복사할 때, 특히 아직 읽지 않은 원본 칸과 목적지가 겹칠 때 무슨 일이 생기는지 이어서 실험했다. [System.arraycopy에서 CPU의 복사 명령까지](/backend/transfer-performance/system-arraycopy/)
+참조를 하나 더 만들어도 `Box`는 여전히 하나였다. 배열에서는 어떨까. 참조를 다른 칸에 복사할 때, 특히 아직 읽지 않은 원본 칸과 목적지가 겹칠 때 무슨 일이 생기는지 이어서 살펴본다. [System.arraycopy에서 CPU의 복사 명령까지](/backend/transfer-performance/system-arraycopy/)

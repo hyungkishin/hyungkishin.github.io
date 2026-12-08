@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
   <title id="title">Outbox 재전송과 소비자 중복 제거</title>
-  <desc id="desc">업무 DB와 outbox를 함께 커밋한다. 발행기가 이벤트 E-42를 브로커에 전달하고 소비자는 inbox와 업무 변경을 같은 트랜잭션으로 커밋한다. 발행기가 발행 완료 기록 전에 종료되면 같은 E-42가 재전송될 수 있다. 소비자는 이미 처리한 식별자를 확인해 업무 효과를 반복하지 않는다. 애니메이션의 시간은 실측이 아니다. 움직임 감소 설정에서는 세 단계 설명과 연결 구조를 정적으로 표시한다.</desc>
+  <desc id="desc">업무 DB와 outbox를 함께 커밋한다. 발행기가 이벤트 E-42를 브로커에 전달하고 소비자는 inbox와 업무 변경을 같은 트랜잭션으로 커밋한다. 발행기가 발행 완료 기록 전에 종료되면 같은 E-42가 재전송될 수 있다. 소비자는 이미 처리한 식별자를 확인해 업무 효과를 반복하지 않는다. 애니메이션의 시간은 실제 시간이 아니다. 움직임 감소 설정에서는 세 단계 설명과 연결 구조를 정적으로 표시한다.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>
   </defs>
@@ -91,5 +91,5 @@
   <text x="64" y="607" class="body">이미 처리한 E-42를 확인해 업무 효과를 반복하지 않음</text>
 
   <text x="42" y="669" class="small muted">전제: inbox 기록과 업무 변경은 원자적으로 커밋한다.</text>
-  <text x="42" y="700" class="small muted">외부 송금 API에는 별도의 멱등 계약이 필요하다. 애니메이션은 실측이 아니다.</text>
+  <text x="42" y="700" class="small muted">외부 송금 API에는 별도의 멱등 계약이 필요하다. 애니메이션 속도는 실제 시간이 아니다.</text>
 </svg>
