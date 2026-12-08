@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="tc-title tc-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#171717">
+  <title id="tc-title">마킹 중에 바뀐 참조와 쓰기 장벽</title>
+  <desc id="tc-desc">루트 R이 A와 B를 가리키고 B가 C를 가리킨다. 마킹은 R을 회색으로 칠하고 시작해 R을 검은색, A와 B를 회색으로 만든다. A는 흰색 자식이 없어 검은색이 된다. 이때 애플리케이션이 A가 C를 가리키게 하고 B에서 C로 가던 참조를 지운다. B는 흰색 자식이 없으니 검은색이 되고 마킹이 끝난다. C는 흰색으로 남아 수거 대상이 되지만 검은색 A가 C를 가리키고 있다. 쓰기 장벽이 있으면 A가 C를 가리키게 쓰는 순간 C를 회색으로 칠하고, C도 검은색이 되어 살아남는다. 움직임을 줄이는 설정에서는 쓰기 장벽이 있을 때의 마지막 모습만 보인다.</desc>
+  <rect width="680" height="340" fill="#ffffff"/>
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .r { animation: r 16s steps(1, end) infinite both; }
+      .a { animation: a 16s steps(1, end) infinite both; }
+      .b { animation: b 16s steps(1, end) infinite both; }
+      .c { animation: c 16s steps(1, end) infinite both; }
+      .rt { animation: rt 16s steps(1, end) infinite both; }
+      .at { animation: at 16s steps(1, end) infinite both; }
+      .bt { animation: bt 16s steps(1, end) infinite both; }
+      .ct { animation: ct 16s steps(1, end) infinite both; }
+      .edge-bc { animation: edge-bc 16s steps(1, end) infinite both; }
+      .edge-ac { animation: edge-ac 16s steps(1, end) infinite both; }
+      .s1 { animation: s1 16s steps(1, end) infinite both; }
+      .s2 { animation: s2 16s steps(1, end) infinite both; }
+      .s3 { animation: s3 16s steps(1, end) infinite both; }
+      .s4 { animation: s4 16s steps(1, end) infinite both; }
+      .s5 { animation: s5 16s steps(1, end) infinite both; }
+      .s6 { animation: s6 16s steps(1, end) infinite both; }
+      .s7 { animation: s7 16s steps(1, end) infinite both; }
+      /* 0~10 R 회색 / 10~20 R 검정, A B 회색 / 20~30 A 검정 / 30~40 참조 변경 / 40~52 B 검정, C 흰색 경고
+         52~62 다시: 장벽 있는 경우, 참조 변경 순간 C 회색 / 62~100 C 검정 */
+      @keyframes r { 0% { fill: #9ca3af; } 10% { fill: #171717; } 52% { fill: #171717; } }
+      @keyframes rt { 0% { fill: #171717; } 10%, 100% { fill: #ffffff; } }
+      @keyframes a { 0% { fill: #ffffff; } 10% { fill: #9ca3af; } 20%, 100% { fill: #171717; } }
+      @keyframes at { 0%, 10% { fill: #171717; } 20%, 100% { fill: #ffffff; } }
+      @keyframes b { 0% { fill: #ffffff; } 10% { fill: #9ca3af; } 40% { fill: #171717; } 52% { fill: #9ca3af; } 62%, 100% { fill: #171717; } }
+      @keyframes bt { 0%, 39% { fill: #171717; } 40% { fill: #ffffff; } 52% { fill: #171717; } 62%, 100% { fill: #ffffff; } }
+      @keyframes c { 0% { fill: #ffffff; } 52% { fill: #ffffff; } 56% { fill: #9ca3af; } 66%, 100% { fill: #171717; } }
+      @keyframes ct { 0%, 65% { fill: #171717; } 66%, 100% { fill: #ffffff; } }
+      @keyframes edge-bc { 0% { opacity: 1; } 30% { opacity: 0; } 52% { opacity: 1; } 56%, 100% { opacity: 0; } }
+      @keyframes edge-ac { 0% { opacity: 0; } 30% { opacity: 1; } 52% { opacity: 0; } 56%, 100% { opacity: 1; } }
+      @keyframes s1 { 0% { opacity: 1; } 10%, 100% { opacity: 0; } }
+      @keyframes s2 { 0% { opacity: 0; } 10% { opacity: 1; } 20%, 100% { opacity: 0; } }
+      @keyframes s3 { 0% { opacity: 0; } 20% { opacity: 1; } 30%, 100% { opacity: 0; } }
+      @keyframes s4 { 0% { opacity: 0; } 30% { opacity: 1; } 40%, 100% { opacity: 0; } }
+      @keyframes s5 { 0% { opacity: 0; } 40% { opacity: 1; } 52%, 100% { opacity: 0; } }
+      @keyframes s6 { 0% { opacity: 0; } 52% { opacity: 1; } 62%, 100% { opacity: 0; } }
+      @keyframes s7 { 0% { opacity: 0; } 62%, 100% { opacity: 1; } }
+    }
+  </style>
+  <defs>
+    <marker id="tc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="34" font-size="16" font-weight="600">tri-color marking: 검은색은 다시 보지 않는다</text>
+
+  <!-- 간선 -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#tc-arrow)">
+    <path d="M128 168 L222 112"/>
+    <path d="M128 182 L222 238"/>
+    <path class="edge-bc" d="M298 238 L432 186" opacity="0"/>
+    <path class="edge-ac" d="M298 112 L432 164" stroke="#b91c1c"/>
+  </g>
+  <text class="edge-ac" x="330" y="122" font-size="13" fill="#b91c1c">A.f = C</text>
+
+  <!-- 노드 -->
+  <g stroke="#171717" stroke-width="2">
+    <circle class="r" cx="100" cy="175" r="30" fill="#171717"/>
+    <circle class="a" cx="260" cy="100" r="30" fill="#171717"/>
+    <circle class="b" cx="260" cy="250" r="30" fill="#171717"/>
+    <circle class="c" cx="470" cy="175" r="30" fill="#171717"/>
+  </g>
+  <g font-size="18" font-weight="600" text-anchor="middle">
+    <text class="rt" x="100" y="181" fill="#ffffff">R</text>
+    <text class="at" x="260" y="106" fill="#ffffff">A</text>
+    <text class="bt" x="260" y="256" fill="#ffffff">B</text>
+    <text class="ct" x="470" y="181" fill="#ffffff">C</text>
+  </g>
+  <text x="100" y="226" font-size="12" text-anchor="middle" fill="#475569">GC 루트</text>
+
+  <!-- 범례 -->
+  <g font-size="12" fill="#334155">
+    <circle cx="540" cy="70" r="8" fill="#ffffff" stroke="#171717" stroke-width="1.5"/><text x="554" y="74">흰색: 아직 못 찾음</text>
+    <circle cx="540" cy="94" r="8" fill="#9ca3af" stroke="#171717" stroke-width="1.5"/><text x="554" y="98">회색: 찾았고 자식 확인 중</text>
+    <circle cx="540" cy="118" r="8" fill="#171717" stroke="#171717" stroke-width="1.5"/><text x="554" y="122">검은색: 확인 끝</text>
+  </g>
+
+  <!-- 단계 설명 -->
+  <g font-size="14" font-weight="600">
+    <text class="s1" x="24" y="306" opacity="0">마킹 시작: 루트 R을 회색으로 칠한다</text>
+    <text class="s2" x="24" y="306" opacity="0">R의 자식 A와 B를 회색으로, R은 검은색</text>
+    <text class="s3" x="24" y="306" opacity="0">A는 흰색 자식이 없어 검은색이 된다</text>
+    <text class="s4" x="24" y="306" opacity="0" fill="#b91c1c">애플리케이션이 A.f = C를 쓰고 B에서 C로 가던 참조를 지운다</text>
+    <text class="s5" x="24" y="306" opacity="0" fill="#b91c1c">B도 검은색, 마킹 끝. C는 흰색이라 수거 대상인데 A가 가리킨다</text>
+    <text class="s6" x="24" y="306" opacity="0" fill="#1e3a8a">쓰기 장벽이 있으면: A.f = C를 쓰는 순간 C를 회색으로</text>
+    <text class="s7" x="24" y="306" fill="#1e3a8a">쓰기 장벽이 칠한 C도 검은색이 되어 살아남는다</text>
+  </g>
+</svg>

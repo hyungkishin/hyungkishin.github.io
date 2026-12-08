@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-labelledby="ic-title ic-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#171717">
+  <title id="ic-title">호출 카운터와 128번마다 오는 알림</title>
+  <desc id="ic-desc">호출 카운터가 0부터 오른다. 128번째 호출에서 컴파일 정책이 카운터를 보지만 128은 임계값 200보다 작아 인터프리터로 계속 돈다. 카운터가 200을 지나도 다음 알림까지는 아무 일이 없다. 256번째 호출에서 다시 보고 200을 넘었으니 C1 컴파일을 요청해 실행 수준이 0에서 3으로 오른다. 그 뒤 C1 코드가 프로파일을 쌓아 C2인 수준 4로 올라간다. JVM이 재시작되면 카운터와 수준이 모두 0으로 돌아간다. 움직임을 줄이는 설정에서는 256번째 호출까지의 표시가 모두 보이는 그림이 나온다.</desc>
+  <rect width="680" height="350" fill="#ffffff"/>
+  <style>
+    .bar { transform-box: fill-box; transform-origin: left center; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .bar { animation: bar 15s linear infinite both; }
+      .chk128 { animation: chk128 15s steps(1, end) infinite both; }
+      .pass200 { animation: pass200 15s steps(1, end) infinite both; }
+      .chk256 { animation: chk256 15s steps(1, end) infinite both; }
+      .lv0 { animation: lv0 15s steps(1, end) infinite both; }
+      .lv3 { animation: lv3 15s steps(1, end) infinite both; }
+      .lv4 { animation: lv4 15s steps(1, end) infinite both; }
+      .restart { animation: restart 15s steps(1, end) infinite both; }
+      @keyframes bar { 0% { transform: scaleX(0); } 24% { transform: scaleX(0.5); } 30% { transform: scaleX(0.5); } 50%, 84% { transform: scaleX(1); } 86%, 100% { transform: scaleX(0); } }
+      @keyframes chk128 { 0% { opacity: 0; } 24%, 84% { opacity: 1; } 86%, 100% { opacity: 0; } }
+      @keyframes pass200 { 0% { opacity: 0; } 41%, 84% { opacity: 1; } 86%, 100% { opacity: 0; } }
+      @keyframes chk256 { 0% { opacity: 0; } 50%, 84% { opacity: 1; } 86%, 100% { opacity: 0; } }
+      @keyframes lv0 { 0% { fill: #fde68a; } 54% { fill: #ffffff; } 86%, 100% { fill: #fde68a; } }
+      @keyframes lv3 { 0% { fill: #ffffff; } 54% { fill: #fde68a; } 70% { fill: #ffffff; } }
+      @keyframes lv4 { 0% { fill: #ffffff; } 70% { fill: #fde68a; } 86%, 100% { fill: #ffffff; } }
+      @keyframes restart { 0% { opacity: 0; } 86%, 100% { opacity: 1; } }
+    }
+  </style>
+
+  <text x="24" y="34" font-size="16" font-weight="600">메서드 handle()의 호출 카운터 (기본 설정)</text>
+
+  <!-- 카운터 축: 호출 1번 = 2px, 0은 x=40 -->
+  <rect x="40" y="70" width="512" height="28" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <rect class="bar" x="40" y="70" width="512" height="28" rx="4" fill="#93c5fd"/>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="40" y="118">0</text>
+    <text x="296" y="118">128</text>
+    <text x="440" y="118">200</text>
+    <text x="552" y="118">256</text>
+  </g>
+  <path d="M440 58V104" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="446" y="56" font-size="12" fill="#b91c1c">임계값 200</text>
+  <path d="M296 62V104M552 62V104" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- 128번째 확인 -->
+  <g class="chk128">
+    <rect x="200" y="132" width="192" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a"/>
+    <text x="210" y="151" font-size="12" fill="#1e3a8a" font-weight="600">128번째: 정책이 카운터를 본다</text>
+    <text x="210" y="168" font-size="12" fill="#1e3a8a">128 &lt; 200, 인터프리터 유지</text>
+  </g>
+  <!-- 200 통과 -->
+  <text class="pass200" x="404" y="194" font-size="12" fill="#b91c1c">200을 지나도 알림 전이라 그대로</text>
+  <!-- 256번째 확인 -->
+  <g class="chk256">
+    <rect x="452" y="206" width="208" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a"/>
+    <text x="462" y="225" font-size="12" fill="#1e3a8a" font-weight="600">256번째: 다시 본다</text>
+    <text x="462" y="242" font-size="12" fill="#1e3a8a">256 ≥ 200, C1 컴파일 요청</text>
+  </g>
+
+  <!-- 실행 수준 -->
+  <text x="24" y="232" font-size="14" font-weight="600">실행 수준</text>
+  <g stroke="#475569" stroke-width="1.2">
+    <rect class="lv0" x="24" y="244" width="120" height="40" rx="6" fill="#ffffff"/>
+    <rect class="lv3" x="164" y="244" width="130" height="40" rx="6" fill="#ffffff"/>
+    <rect class="lv4" x="314" y="244" width="120" height="40" rx="6" fill="#fde68a"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="84" y="269">0 인터프리터</text>
+    <text x="229" y="269">3 C1, 프로파일</text>
+    <text x="374" y="269">4 C2</text>
+  </g>
+  <path d="M144 264h16m-5-5 5 5-5 5M294 264h16m-5-5 5 5-5 5" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <text x="314" y="302" font-size="12" fill="#475569">C1 코드가 프로파일을 쌓아 5,000번 기준으로 판단</text>
+
+  <text class="restart" x="24" y="334" font-size="14" font-weight="600" fill="#9a3412">JVM 재시작: 카운터와 프로파일이 사라지고 0부터 다시 센다</text>
+</svg>
