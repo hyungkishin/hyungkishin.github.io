@@ -1,6 +1,6 @@
 {
-  "sha256": "3c5630d780be983332a07aa6de536e83d7599b8f51e82b29d63a668e089291a9",
+  "sha256": "5a127f954fbca8c064d7320448b42e173afb3b76ecc38c4fcd019ab8dd6f1f6d",
   "before": "1400m는 여기에 못 미친다.",
   "after": "컨테이너의 CPU와 메모리 한도는 리눅스 커널의 cgroup이 건다.",
-  "reason": "JVM이 메모리를 1400m로 본다고 했으니 독자는 그 값을 어디서 읽는지 묻는다. cgroup이 한도를 건다는 문장이 그 다음에 와야 memory.max와 cpu.max로 넘어갈 수 있다."
+  "reason": "JVM이 메모리를 1400m로 본다고 했으니 독자는 그 값을 어디서 읽는지 묻는다. cgroup이 한도를 건다는 문장이 와야 memory.max와 cpu.max로 넘어갈 수 있다."
 }
