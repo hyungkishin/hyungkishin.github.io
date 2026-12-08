@@ -11,7 +11,7 @@ tags:
 
 `System.out.println("Hello, World!");` 한 줄을 컴파일해서 `javap`로 열면 명령이 네 개 나온다. 그중 `println`을 부르는 명령은 세 번째 하나뿐이다.
 
-자바로 개발할 때는 다 쓴 객체의 메모리를 직접 반납할 일이 없다. 자주 호출하는 메서드가 있으면 JVM이 그 메서드를 기계어로 컴파일하기도 한다. 『Optimizing Cloud Native Java』 3장 첫머리는 이런 일을 개발자 대신 JVM이 맡는다고 말한 뒤 바로 단서를 단다. 성능에 관심이 있다면 "JVM 기술 스택의 기본"은 알아야 한다.
+자바로 개발할 때는 다 쓴 객체의 메모리를 직접 반납할 일이 없다. 자주 호출하는 메서드가 있으면 JVM이 그 메서드를 기계어로 컴파일하기도 한다. 『Optimizing Cloud Native Java』 3장은 이런 일을 JVM이 대신 맡는다고 하면서도, 성능에 관심이 있다면 "JVM 기술 스택의 기본"은 알아야 한다고 한다.
 
 여기서 말하는 기술 스택의 기본이 뭘까?
 
@@ -63,9 +63,9 @@ javap -c HelloWorld
 
 ## 인터프리팅과 클래스 로딩
 
-여기까지 JVM이라고 불렀는데, `java HelloWorld`를 실행할 때 실제로 동작하는 건 OpenJDK에 들어 있는 **HotSpot**이다. JVM 명세가 `.class` 파일의 형식과 각 명령의 동작을 정하고, HotSpot은 그 명세를 구현한다.
+`java HelloWorld`를 실행할 때 실제로 동작하는 건 OpenJDK에 들어 있는 JVM 구현체 **HotSpot**이다.
 
-`main`을 호출하려면 먼저 `HelloWorld` 클래스를 읽어야 한다. 책은 이 일을 클래스 로더의 사슬로 설명한다. 맨 앞의 Bootstrap 로더가 `java.lang.Object` 같은 핵심 클래스가 든 `java.base` 모듈을 올린다. 나머지 JDK 모듈은 Platform 로더가, `HelloWorld`처럼 클래스패스에 있는 내 클래스는 Application 로더가 맡는다. 클래스를 읽은 뒤 HotSpot이 클래스를 준비하고 초기화하면 그제야 `main`이 호출된다.
+`main`을 호출하려면 먼저 `HelloWorld` 클래스를 읽어야 한다. `java.lang.Object` 같은 핵심 클래스는 Bootstrap 로더가, `HelloWorld` 같은 내 클래스는 Application 로더가 읽는다. 클래스를 읽고 초기화까지 끝나야 `main`이 호출된다.
 
 메서드를 호출하면 그 스레드의 JVM 스택에 **프레임**이 생긴다. 프레임 안에는 명령을 실행하면서 값을 잠시 올려 두는 **피연산자 스택**이 있다. 인터프리터는 바이트코드를 한 명령씩 읽어서 실행한다.
 
@@ -104,47 +104,13 @@ static int add(int a, int b) {
 
 덧셈 바로 위의 두 줄은 그 값을 읽어 오는 명령이다. `iload_0`이 0번 자리의 2를 스택에 올리고, `iload_1`이 그 위에 1번 자리의 3을 올린다. `iadd`는 스택에서 그 둘을 꺼내 더하고 5를 올린다. 다음 명령이 바로 `ireturn`이다. 스택에 남은 5를 꺼내 호출자에게 돌려준다.
 
-더할 값도 결과도 피연산자 스택에 있으니 명령 옆에 변수 이름이 필요 없다. 책에서 JVM을 **스택 기반** 인터프리터라고 부르는 이유다.
+더할 값도 결과도 피연산자 스택에 있으니 명령 옆에 변수 이름이 필요 없다. 그래서 JVM을 **스택 기반** 인터프리터라고 한다.
 
 <figure data-play-on-view>
 
 ![add(2, 3)을 실행하면 피연산자 스택에 2와 3이 쌓이고, iadd 뒤에는 5가 남는다. ireturn은 5를 호출자에게 반환한다.](./interpreter-loop.svg)
 
 </figure>
-
-<details>
-<summary>RISC-V의 덧셈 명령과 비교하면</summary>
-
-RISC-V의 덧셈 명령은 `add x5, x6, x7`처럼 쓴다. `x6`와 `x7`에서 값을 읽어 더하고 `x5`에 쓰라는 뜻이다. JVM의 `iadd`에서는 두 입력값과 결과가 놓일 자리가 피연산자 스택으로 정해져 있다.
-
-</details>
-
-<details>
-<summary>인터프리터는 이 네 명령을 어떻게 실행할까?</summary>
-
-`iload_1`에서는 값을 올리고, 바로 다음 줄 `iadd`에서는 두 개를 꺼낸다. 책은 인터프리터의 이 동작을 `while` 안의 `switch`로 설명한다. 루프를 한 번 돌 때마다 명령을 하나 읽고, 그 명령에 맞는 `case`로 간다.
-
-```text
-while (실행할 명령이 남아 있다) {
-    switch (다음 명령을 읽는다) {
-        case iload_0:
-            stack.push(locals[0])
-            break
-        case iload_1:
-            stack.push(locals[1])
-            break
-        case iadd:
-            b = stack.pop()
-            a = stack.pop()
-            stack.push(a + b)
-            break
-        case ireturn:
-            return stack.pop()
-    }
-}
-```
-
-</details>
 
 <details>
 <summary>객체 하나를 반환할 때는 왜 dup이 나올까?</summary>
@@ -176,27 +142,17 @@ static Object make() {
 
 ## 왜 이렇게 돌아서 갈까
 
-`iadd` 하나를 실행하려고 값을 스택에 올렸다 내리는 건 CPU 입장에서 돌아가는 길이다. RISC-V라면 레지스터 세 개로 한 번에 끝난다. 그런데도 JVM은 왜 이렇게 만들어졌을까?
+`iadd` 하나를 실행하려고 값을 스택에 올렸다 내린다. 레지스터를 쓰는 CPU라면 명령 하나로 끝난다([키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 3-05).
 
-책은 「Introducing HotSpot」 절에서 C++과 나란히 놓고 답한다. C++은 비야네 스트롭스트룹이 말한 zero-overhead 원칙을 따른다. 쓰지 않는 기능에는 비용을 내지 않고, 쓰는 기능은 손으로 짜도 더 낫게 만들 수 없어야 한다. 그러려면 소스를 빌드할 때 특정 CPU용 기계어로 미리 컴파일해야 하고, 개발자가 운영체제와 하드웨어의 사정을 직접 알아야 한다. 인터프리터나 가상 머신은 이 원칙과 맞지 않는다.
+C++이라면 빌드할 때 특정 CPU용 기계어로 미리 컴파일했을 것이다. 자바는 그 대신 HotSpot이 프로그램이 도는 모습을 지켜보다가 자주 실행되는 메서드와 루프를 기계어로 컴파일한다. JIT 컴파일이다(3-08).
 
-> Java has never subscribed to the zero-overhead abstraction philosophy.
-
-자바는 반대쪽을 골랐다. HotSpot은 프로그램이 실행되는 모습을 지켜보고, 성능에 가장 도움이 될 곳에 최적화를 건다. 이 절의 마지막 문장이 3장의 태도를 요약한다. HotSpot의 목표는 JVM에 맞춰 프로그램을 비트는 대신, 관용적인 자바를 쓰고 좋은 설계 원칙을 따르게 하는 것이다.
-
-지켜본 결과로 하는 일이 JIT 컴파일이다. HotSpot이 컴파일하는 단위는 메서드와 루프다. 인터프리터로 돌리면서 자주 실행되는 곳을 찾고, 그 실행 기록을 근거로 기계어를 만든다. 책은 여기에 경고를 하나 붙인다.
-
-> JIT-compiled code executing on the JVM may well look nothing like the original Java source code.
-
-`javap`로 본 네 명령도 실제로 CPU가 실행하는 모양은 아닐 수 있다는 얘기다. 1장에서 옛 성능 팁이 지금 JVM에서 해가 된다고 했던 이유가 여기서 이어진다. 소스를 보고 성능을 짐작하면 틀리기 쉽다. 그래서 이 책은 재고 나서 판단하라고 거듭 말한다. 실제 컴파일 과정은 6장에서 다시 나온다.
-
-3장의 뒷부분은 메모리 관리, 스레드와 자바 메모리 모델, 모니터링 도구, JDK 배포판과 릴리스 주기를 한 절씩 소개하고 넘어간다. 그중 메모리는 바로 위의 예제로 한 가지를 짚을 수 있다.
+그래서 `javap`로 본 네 명령이 CPU가 실제로 실행하는 모양과 같다는 보장은 없다. 컴파일 과정은 6장에서 다시 나온다.
 
 ## HotSpot이 클래스와 객체를 따로 관리하는 이유
 
 `add(2, 3)`이 5를 돌려주면 그 호출에 쓴 프레임은 사라진다. 그다음에 `add(4, 5)`를 호출하면 인수 4와 5가 들어갈 프레임은 새로 생긴다. 두 호출에서 실행할 `iadd`는 이미 로딩한 같은 메서드에 들어 있다.
 
-앞에서 출력한 `"Hello, World!"`는 자바 힙에 있는 `String` 객체다. `add`의 바이트코드는 어디에 있을까? HotSpot은 `HelloWorld`를 로딩할 때 메서드 정보와 바이트코드를 힙 밖의 **메타스페이스**에 둔다. 이 정보는 클래스를 읽은 로더별로 묶어서 관리한다. 그래서 `add` 호출이 끝나도 메서드는 남고, 나중에 클래스 로더가 회수될 때 그 메모리도 함께 정리할 수 있다.
+앞에서 출력한 `"Hello, World!"`는 자바 힙에 있는 `String` 객체다. `add`의 바이트코드는 힙이 아니라 힙 밖의 **메타스페이스**에 있다. HotSpot이 `HelloWorld`를 로딩할 때 메서드 정보와 바이트코드를 그곳에 둔다. 그래서 `add` 호출이 끝나도 메서드는 남는다.
 
 ![add를 두 번 호출하면 프레임은 새로 생긴다. 인수와 반환값은 달라도 두 호출이 쓰는 바이트코드는 메타스페이스의 같은 메서드에 있다.](./hotspot-process-memory.svg)
 
@@ -209,15 +165,9 @@ static Object make() {
 #14 = Utf8               Hello, World!
 ```
 
-`#13`은 문자열 상수이고, 실제 글자는 `#14`의 UTF-8 항목에 있다. `invokevirtual #15`도 같은 식으로 따라가면 `Methodref`에서 `PrintStream` 클래스와 `println:(Ljava/lang/String;)V`라는 이름과 디스크립터로 이어진다.
+`#13`은 문자열 상수이고, 실제 글자는 `#14`의 UTF-8 항목에 있다.
 
-어느 로더가 어떤 클래스를 어디서 읽었는지는 `-Xlog:class+load`로 볼 수 있다.
-
-```sh
-java -Xlog:class+load HelloWorld
-```
-
-출력에는 `java.lang.Object`나 `java.io.PrintStream`이 JDK의 공유 아카이브(`source: shared objects file`)에서 왔다는 줄과, `HelloWorld`가 `source: file:` 뒤의 디렉터리에서 왔다는 줄이 섞여 나온다. 운영에서 `ClassNotFoundException`이 났다면 이 로그로 클래스가 어느 경로에서 올라왔는지부터 본다.
+클래스가 어느 경로에서 올라왔는지는 `-Xlog:class+load`로 볼 수 있다(3-01).
 
 ## 처음 틀리게 이해했던 것
 
@@ -225,15 +175,17 @@ java -Xlog:class+load HelloWorld
 
 > invokestatic은 런타임에 실제 타입을 봐야 함
 
-실제 타입을 보는 쪽은 `invokevirtual`이다. 위의 `println` 호출을 다시 보면 된다. `invokevirtual #15`는 스택에서 인수를 꺼낸 다음, 그 아래에 있던 `System.out` 객체의 런타임 클래스를 보고 실행할 `println`을 고른다. 받는 쪽 객체(receiver)가 있어야 하는 이유도 이 선택 때문이다. `invokestatic`은 받는 쪽 객체가 없다. 어떤 메서드를 부를지가 클래스 이름과 메서드 디스크립터로 이미 정해져 있어서 런타임 타입을 볼 일이 없다. `make()`의 `invokespecial`은 생성자처럼 재정의와 상관없이 정확히 그 메서드를 불러야 할 때 쓴다.
+실제 타입을 보는 쪽은 `invokevirtual`이다. 위의 `invokevirtual #15`는 스택에서 인수를 꺼낸 다음, 그 아래에 있던 `System.out` 객체의 런타임 클래스를 보고 실행할 `println`을 고른다.
 
-3장 키워드는 [키워드 학습 2편](/books/keyword-study/02-jvm-gc/)의 3-01부터 3-18까지에 문제로 모아 두었다.
+`invokestatic`은 받는 쪽 객체가 없다. 어떤 메서드를 부를지가 클래스 이름과 메서드 디스크립터로 이미 정해져 있다. `make()`의 `invokespecial`은 생성자처럼 재정의와 상관없이 정확히 그 메서드를 불러야 할 때 쓴다.
+
+3장 키워드는 키워드 학습 2편의 3-01부터 3-18까지에 문제로 모아 두었다.
 
 ## 아직 모르는 것
 
-책은 `while` 안의 `switch`가 받아들일 만한 그림이라고 하면서도, HotSpot의 실제 인터프리터는 더 복잡하다고 적는다. 6장에 따르면 HotSpot은 시작할 때마다 인터프리터를 새로 만들어 내는 template interpreter다. 그렇게 만든 코드가 `iload_0`에서 `iadd`로 어떻게 넘어가는지는 아직 따라가 보지 못했다.
+인터프리터를 `while` 안의 `switch`로 생각하면 이해는 쉽다(3-06). 그런데 6장에 따르면 HotSpot의 인터프리터는 시작할 때마다 새로 만들어 내는 template interpreter다. 그렇게 만든 코드가 `iload_0`에서 `iadd`로 어떻게 넘어가는지는 아직 따라가 보지 못했다.
 
-3장 뒷부분의 자바 메모리 모델은 한 스레드가 쓴 값이 다른 스레드에 언제 보이는지를 다루는데, 이 장에서는 소개만 하고 넘어간다. `volatile`이 실제로 어떤 명령을 만들어 내는지는 아직 확인하지 못했다.
+자바 메모리 모델은 3장에서 소개만 하고 넘어간다. `volatile`이 실제로 어떤 명령을 만들어 내는지는 아직 확인하지 못했다(3-10).
 
 ## 참고자료
 
