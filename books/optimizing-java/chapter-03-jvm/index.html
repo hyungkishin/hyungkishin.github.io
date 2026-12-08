@@ -220,7 +220,7 @@ data-styled.g28[id="Article-sc-1nlddrt-0"]{content:"bjYHST,"}/*!sc*/
 .chUkMH small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;}/*!sc*/
 data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
 </style><title data-react-helmet="true">3장. JVM은 내 코드를 어떻게 실행할까</title><link data-react-helmet="true" rel="canonical" href="https://hyungkishin.github.io/books/optimizing-java/chapter-03-jvm/"/><script data-react-helmet="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://hyungkishin.github.io/books/optimizing-java/chapter-03-jvm/"},"url":"https://hyungkishin.github.io/books/optimizing-java/chapter-03-jvm/","headline":"3장. JVM은 내 코드를 어떻게 실행할까","description":"System.out.println 한 줄은 javap로 열면 명령 네 개가 되고, println을 부르는 건 그중 하나뿐이다. 나머지 셋이 피연산자 스택에 무엇을 올리는지 따라가며 『Optimizing Cloud Native Java』 3장이 왜 C++의 zero-overhead 원칙과 다른 길을 갔는지 읽었다.","image":"https://hyungkishin.github.io/og-image.png","inLanguage":"ko-KR","datePublished":"2026-11-14T00:00:00.000Z","dateModified":"2026-12-08T00:00:00.000Z","author":{"@type":"Person","name":"hyungkishin","url":"https://github.com/hyungkishin"},"publisher":{"@type":"Person","name":"hyungkishin","url":"https://github.com/hyungkishin"},"keywords":"독서, JVM, 바이트코드"}</script><link rel="icon" href="/favicon-32x32.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12" type="image/png"/><link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous"/><link rel="apple-touch-icon" sizes="48x48" href="/icons/icon-48x48.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="256x256" href="/icons/icon-256x256.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png?v=7a89315ce3b6bb2e9b1e6cbcc1abcc12"/><link rel="sitemap" type="application/xml" href="/sitemap-index.xml"/><link rel="alternate" type="application/rss+xml" title="hyungkishin.blog RSS" href="/rss.xml"/><script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2692445439426078" crossorigin="anonymous"></script></head><body><div id="___gatsby"><div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper"><header class="journal-header"><a class="journal-skip" href="#main-content">본문으로 이동</a><div class="journal-bar"><a class="journal-brand" aria-label="hyungkishin.blog 홈" href="/"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>hyungkishin.blog</a><nav aria-label="주 메뉴"><a class="nav-archive" href="/#posts">글 목록</a><a class="nav-series" href="/#series">시리즈</a><a class="nav-tags" href="/tags/">태그</a><a class="nav-search" aria-label="글 검색" href="/search/"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>검색</span></a><button type="button" class="nav-theme" title="어두운 화면으로 전환" aria-label="어두운 화면으로 전환"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></nav></div></header><main id="main-content" tabindex="-1" class="journal-main article"><article class="Article-sc-1nlddrt-0 bjYHST"><header class="Header__Wrapper-sc-ctpcr6-0 gFFBUi"><a href="/books/optimizing-java/">자바 최적화를 읽으며</a><h1>3장. JVM은 내 코드를 어떻게 실행할까</h1><p><span>@<!-- -->hyungkishin</span><time dateTime="2026-11-14T00:00:00.000Z">2026년 11월 14일</time></p></header><div class="Body__Wrapper-sc-16q266i-0 kbIocU"><div class="Body__RightRail-sc-16q266i-2 hNsntu"><div class="Body__RightRailSticky-sc-16q266i-3 cBLGRT"></div></div><div class="Body__LeftRail-sc-16q266i-4 kMyoJj"><div class="Body__LeftRailSticky-sc-16q266i-5 hyhybu"></div></div><div id="article-body" itemProp="articleBody" class="StyledMarkdown-sc-1j51qct-0 eRruZy"><p><code class="language-text">System.out.println("Hello, World!");</code> 한 줄을 컴파일해서 <code class="language-text">javap</code>로 열면 명령이 네 개 나온다. 그중 <code class="language-text">println</code>을 부르는 명령은 세 번째 하나뿐이다.</p>
-<p>자바로 개발할 때는 다 쓴 객체의 메모리를 직접 반납할 일이 없다. 자주 호출하는 메서드가 있으면 JVM이 그 메서드를 기계어로 컴파일하기도 한다. 『Optimizing Cloud Native Java』 3장 첫머리는 이런 일을 개발자 대신 JVM이 맡는다고 말한 뒤 바로 단서를 단다. 성능에 관심이 있다면 "JVM 기술 스택의 기본"은 알아야 한다.</p>
+<p>자바로 개발할 때는 다 쓴 객체의 메모리를 직접 반납할 일이 없다. 자주 호출하는 메서드가 있으면 JVM이 그 메서드를 기계어로 컴파일하기도 한다. 『Optimizing Cloud Native Java』 3장은 이런 일을 JVM이 대신 맡는다고 하면서도, 성능에 관심이 있다면 "JVM 기술 스택의 기본"은 알아야 한다고 한다.</p>
 <p>여기서 말하는 기술 스택의 기본이 뭘까?</p>
 <h2>JVM 기술 스택의 개괄</h2>
 <p>자바 프로그램 하나를 실행할 때 각 layer가 맡는 일은 다음과 같다.</p>
@@ -250,8 +250,8 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
 8: return</code></pre></div>
 <p>소스에 한 줄 쓴 <code class="language-text">println</code>은 세 번째 명령에 나온다. 그 앞의 두 줄은 어디에 쓰일까?</p>
 <h2>인터프리팅과 클래스 로딩</h2>
-<p>여기까지 JVM이라고 불렀는데, <code class="language-text">java HelloWorld</code>를 실행할 때 실제로 동작하는 건 OpenJDK에 들어 있는 <strong>HotSpot</strong>이다. JVM 명세가 <code class="language-text">.class</code> 파일의 형식과 각 명령의 동작을 정하고, HotSpot은 그 명세를 구현한다.</p>
-<p><code class="language-text">main</code>을 호출하려면 먼저 <code class="language-text">HelloWorld</code> 클래스를 읽어야 한다. 책은 이 일을 클래스 로더의 사슬로 설명한다. 맨 앞의 Bootstrap 로더가 <code class="language-text">java.lang.Object</code> 같은 핵심 클래스가 든 <code class="language-text">java.base</code> 모듈을 올린다. 나머지 JDK 모듈은 Platform 로더가, <code class="language-text">HelloWorld</code>처럼 클래스패스에 있는 내 클래스는 Application 로더가 맡는다. 클래스를 읽은 뒤 HotSpot이 클래스를 준비하고 초기화하면 그제야 <code class="language-text">main</code>이 호출된다.</p>
+<p><code class="language-text">java HelloWorld</code>를 실행할 때 실제로 동작하는 건 OpenJDK에 들어 있는 JVM 구현체 <strong>HotSpot</strong>이다.</p>
+<p><code class="language-text">main</code>을 호출하려면 먼저 <code class="language-text">HelloWorld</code> 클래스를 읽어야 한다. <code class="language-text">java.lang.Object</code> 같은 핵심 클래스는 Bootstrap 로더가, <code class="language-text">HelloWorld</code> 같은 내 클래스는 Application 로더가 읽는다. 클래스를 읽고 초기화까지 끝나야 <code class="language-text">main</code>이 호출된다.</p>
 <p>메서드를 호출하면 그 스레드의 JVM 스택에 <strong>프레임</strong>이 생긴다. 프레임 안에는 명령을 실행하면서 값을 잠시 올려 두는 <strong>피연산자 스택</strong>이 있다. 인터프리터는 바이트코드를 한 명령씩 읽어서 실행한다.</p>
 <p>첫 줄의 <code class="language-text">getstatic</code>은 <code class="language-text">System.out</code> 필드에서 표준 출력에 쓰는 <code class="language-text">PrintStream</code> 객체의 참조를 읽어 스택에 올린다. 두 번째 줄의 <code class="language-text">ldc</code>는 문자열 <code class="language-text">"Hello, World!"</code>의 참조를 그 위에 올린다.</p>
 <figure data-play-on-view id="diagram-println">
@@ -271,35 +271,10 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
 <p><code class="language-text">iadd</code>는 <code class="language-text">int</code> 두 개를 더하라는 명령이다. 그런데 옆에는 <code class="language-text">a</code>도 <code class="language-text">b</code>도 없다. 그럼 뭘 더하라는 걸까?</p>
 <p><code class="language-text">add(2, 3)</code>으로 호출해 보자. 첫 번째 인수 2는 프레임의 지역 변수 0번 자리에, 두 번째 인수 3은 1번 자리에 들어간다.</p>
 <p>덧셈 바로 위의 두 줄은 그 값을 읽어 오는 명령이다. <code class="language-text">iload_0</code>이 0번 자리의 2를 스택에 올리고, <code class="language-text">iload_1</code>이 그 위에 1번 자리의 3을 올린다. <code class="language-text">iadd</code>는 스택에서 그 둘을 꺼내 더하고 5를 올린다. 다음 명령이 바로 <code class="language-text">ireturn</code>이다. 스택에 남은 5를 꺼내 호출자에게 돌려준다.</p>
-<p>더할 값도 결과도 피연산자 스택에 있으니 명령 옆에 변수 이름이 필요 없다. 책에서 JVM을 <strong>스택 기반</strong> 인터프리터라고 부르는 이유다.</p>
+<p>더할 값도 결과도 피연산자 스택에 있으니 명령 옆에 변수 이름이 필요 없다. 그래서 JVM을 <strong>스택 기반</strong> 인터프리터라고 한다.</p>
 <figure data-play-on-view>
 <p><img src="/static/interpreter-loop-4df9d19c34e8c3766a70e44404c0cd3c.svg" alt="add(2, 3)을 실행하면 피연산자 스택에 2와 3이 쌓이고, iadd 뒤에는 5가 남는다. ireturn은 5를 호출자에게 반환한다." id="diagram-interpreter-loop"></p>
 </figure>
-<details>
-<summary>RISC-V의 덧셈 명령과 비교하면</summary>
-<p>RISC-V의 덧셈 명령은 <code class="language-text">add x5, x6, x7</code>처럼 쓴다. <code class="language-text">x6</code>와 <code class="language-text">x7</code>에서 값을 읽어 더하고 <code class="language-text">x5</code>에 쓰라는 뜻이다. JVM의 <code class="language-text">iadd</code>에서는 두 입력값과 결과가 놓일 자리가 피연산자 스택으로 정해져 있다.</p>
-</details>
-<details>
-<summary>인터프리터는 이 네 명령을 어떻게 실행할까?</summary>
-<p><code class="language-text">iload_1</code>에서는 값을 올리고, 바로 다음 줄 <code class="language-text">iadd</code>에서는 두 개를 꺼낸다. 책은 인터프리터의 이 동작을 <code class="language-text">while</code> 안의 <code class="language-text">switch</code>로 설명한다. 루프를 한 번 돌 때마다 명령을 하나 읽고, 그 명령에 맞는 <code class="language-text">case</code>로 간다.</p>
-<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">while (실행할 명령이 남아 있다) {
-    switch (다음 명령을 읽는다) {
-        case iload_0:
-            stack.push(locals[0])
-            break
-        case iload_1:
-            stack.push(locals[1])
-            break
-        case iadd:
-            b = stack.pop()
-            a = stack.pop()
-            stack.push(a + b)
-            break
-        case ireturn:
-            return stack.pop()
-    }
-}</code></pre></div>
-</details>
 <details>
 <summary>객체 하나를 반환할 때는 왜 dup이 나올까?</summary>
 <p><code class="language-text">HelloWorld</code>에 아래 메서드를 추가한 다음 다시 컴파일한다.</p>
@@ -316,40 +291,30 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
 <p><code class="language-text">invokespecial</code>은 그중 하나를 꺼내 <code class="language-text">Object()</code> 생성자를 호출한다. 생성자는 아무 값도 반환하지 않는다. 마지막 <code class="language-text">areturn</code>이 호출자에게 돌려주는 건 <code class="language-text">dup</code> 덕분에 스택에 남아 있던 참조다.</p>
 </details>
 <h2>왜 이렇게 돌아서 갈까</h2>
-<p><code class="language-text">iadd</code> 하나를 실행하려고 값을 스택에 올렸다 내리는 건 CPU 입장에서 돌아가는 길이다. RISC-V라면 레지스터 세 개로 한 번에 끝난다. 그런데도 JVM은 왜 이렇게 만들어졌을까?</p>
-<p>책은 「Introducing HotSpot」 절에서 C++과 나란히 놓고 답한다. C++은 비야네 스트롭스트룹이 말한 zero-overhead 원칙을 따른다. 쓰지 않는 기능에는 비용을 내지 않고, 쓰는 기능은 손으로 짜도 더 낫게 만들 수 없어야 한다. 그러려면 소스를 빌드할 때 특정 CPU용 기계어로 미리 컴파일해야 하고, 개발자가 운영체제와 하드웨어의 사정을 직접 알아야 한다. 인터프리터나 가상 머신은 이 원칙과 맞지 않는다.</p>
-<blockquote>
-<p>Java has never subscribed to the zero-overhead abstraction philosophy.</p>
-</blockquote>
-<p>자바는 반대쪽을 골랐다. HotSpot은 프로그램이 실행되는 모습을 지켜보고, 성능에 가장 도움이 될 곳에 최적화를 건다. 이 절의 마지막 문장이 3장의 태도를 요약한다. HotSpot의 목표는 JVM에 맞춰 프로그램을 비트는 대신, 관용적인 자바를 쓰고 좋은 설계 원칙을 따르게 하는 것이다.</p>
-<p>지켜본 결과로 하는 일이 JIT 컴파일이다. HotSpot이 컴파일하는 단위는 메서드와 루프다. 인터프리터로 돌리면서 자주 실행되는 곳을 찾고, 그 실행 기록을 근거로 기계어를 만든다. 책은 여기에 경고를 하나 붙인다.</p>
-<blockquote>
-<p>JIT-compiled code executing on the JVM may well look nothing like the original Java source code.</p>
-</blockquote>
-<p><code class="language-text">javap</code>로 본 네 명령도 실제로 CPU가 실행하는 모양은 아닐 수 있다는 얘기다. 1장에서 옛 성능 팁이 지금 JVM에서 해가 된다고 했던 이유가 여기서 이어진다. 소스를 보고 성능을 짐작하면 틀리기 쉽다. 그래서 이 책은 재고 나서 판단하라고 거듭 말한다. 실제 컴파일 과정은 6장에서 다시 나온다.</p>
-<p>3장의 뒷부분은 메모리 관리, 스레드와 자바 메모리 모델, 모니터링 도구, JDK 배포판과 릴리스 주기를 한 절씩 소개하고 넘어간다. 그중 메모리는 바로 위의 예제로 한 가지를 짚을 수 있다.</p>
+<p><code class="language-text">iadd</code> 하나를 실행하려고 값을 스택에 올렸다 내린다. 레지스터를 쓰는 CPU라면 명령 하나로 끝난다(<a href="/books/keyword-study/02-jvm-gc/">키워드 학습 2편</a>의 3-05).</p>
+<p>C++이라면 빌드할 때 특정 CPU용 기계어로 미리 컴파일했을 것이다. 자바는 그 대신 HotSpot이 프로그램이 도는 모습을 지켜보다가 자주 실행되는 메서드와 루프를 기계어로 컴파일한다. JIT 컴파일이다(3-08).</p>
+<p>그래서 <code class="language-text">javap</code>로 본 네 명령이 CPU가 실제로 실행하는 모양과 같다는 보장은 없다. 컴파일 과정은 6장에서 다시 나온다.</p>
 <h2>HotSpot이 클래스와 객체를 따로 관리하는 이유</h2>
 <p><code class="language-text">add(2, 3)</code>이 5를 돌려주면 그 호출에 쓴 프레임은 사라진다. 그다음에 <code class="language-text">add(4, 5)</code>를 호출하면 인수 4와 5가 들어갈 프레임은 새로 생긴다. 두 호출에서 실행할 <code class="language-text">iadd</code>는 이미 로딩한 같은 메서드에 들어 있다.</p>
-<p>앞에서 출력한 <code class="language-text">"Hello, World!"</code>는 자바 힙에 있는 <code class="language-text">String</code> 객체다. <code class="language-text">add</code>의 바이트코드는 어디에 있을까? HotSpot은 <code class="language-text">HelloWorld</code>를 로딩할 때 메서드 정보와 바이트코드를 힙 밖의 <strong>메타스페이스</strong>에 둔다. 이 정보는 클래스를 읽은 로더별로 묶어서 관리한다. 그래서 <code class="language-text">add</code> 호출이 끝나도 메서드는 남고, 나중에 클래스 로더가 회수될 때 그 메모리도 함께 정리할 수 있다.</p>
+<p>앞에서 출력한 <code class="language-text">"Hello, World!"</code>는 자바 힙에 있는 <code class="language-text">String</code> 객체다. <code class="language-text">add</code>의 바이트코드는 힙이 아니라 힙 밖의 <strong>메타스페이스</strong>에 있다. HotSpot이 <code class="language-text">HelloWorld</code>를 로딩할 때 메서드 정보와 바이트코드를 그곳에 둔다. 그래서 <code class="language-text">add</code> 호출이 끝나도 메서드는 남는다.</p>
 <p><img src="/static/hotspot-process-memory-a854b4955198a3e701bc73809c41980e.svg" alt="add를 두 번 호출하면 프레임은 새로 생긴다. 인수와 반환값은 달라도 두 호출이 쓰는 바이트코드는 메타스페이스의 같은 메서드에 있다." id="diagram-hotspot-process-memory"></p>
 <h2>확인하는 법</h2>
 <p><code class="language-text">javap -c</code>의 <code class="language-text">#7</code>, <code class="language-text">#13</code>, <code class="language-text">#15</code>는 클래스 파일의 상수 풀 번호다. <code class="language-text">-v</code>를 붙이면 상수 풀까지 보인다. <code class="language-text">ldc #13</code>이 가리키는 항목은 이런 모양이다.</p>
 <div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">#13 = String             #14            // Hello, World!
 #14 = Utf8               Hello, World!</code></pre></div>
-<p><code class="language-text">#13</code>은 문자열 상수이고, 실제 글자는 <code class="language-text">#14</code>의 UTF-8 항목에 있다. <code class="language-text">invokevirtual #15</code>도 같은 식으로 따라가면 <code class="language-text">Methodref</code>에서 <code class="language-text">PrintStream</code> 클래스와 <code class="language-text">println:(Ljava/lang/String;)V</code>라는 이름과 디스크립터로 이어진다.</p>
-<p>어느 로더가 어떤 클래스를 어디서 읽었는지는 <code class="language-text">-Xlog:class+load</code>로 볼 수 있다.</p>
-<div class="gatsby-highlight" data-language="sh"><pre class="language-sh"><code class="language-sh"><span class="token function">java</span> -Xlog:class+load HelloWorld</code></pre></div>
-<p>출력에는 <code class="language-text">java.lang.Object</code>나 <code class="language-text">java.io.PrintStream</code>이 JDK의 공유 아카이브(<code class="language-text">source: shared objects file</code>)에서 왔다는 줄과, <code class="language-text">HelloWorld</code>가 <code class="language-text">source: file:</code> 뒤의 디렉터리에서 왔다는 줄이 섞여 나온다. 운영에서 <code class="language-text">ClassNotFoundException</code>이 났다면 이 로그로 클래스가 어느 경로에서 올라왔는지부터 본다.</p>
+<p><code class="language-text">#13</code>은 문자열 상수이고, 실제 글자는 <code class="language-text">#14</code>의 UTF-8 항목에 있다.</p>
+<p>클래스가 어느 경로에서 올라왔는지는 <code class="language-text">-Xlog:class+load</code>로 볼 수 있다(3-01).</p>
 <h2>처음 틀리게 이해했던 것</h2>
 <p>호출 명령이 왜 <code class="language-text">invokestatic</code>, <code class="language-text">invokevirtual</code>, <code class="language-text">invokespecial</code>로 나뉘는지 답할 때 나는 근거를 거꾸로 댔다.</p>
 <blockquote>
 <p>invokestatic은 런타임에 실제 타입을 봐야 함</p>
 </blockquote>
-<p>실제 타입을 보는 쪽은 <code class="language-text">invokevirtual</code>이다. 위의 <code class="language-text">println</code> 호출을 다시 보면 된다. <code class="language-text">invokevirtual #15</code>는 스택에서 인수를 꺼낸 다음, 그 아래에 있던 <code class="language-text">System.out</code> 객체의 런타임 클래스를 보고 실행할 <code class="language-text">println</code>을 고른다. 받는 쪽 객체(receiver)가 있어야 하는 이유도 이 선택 때문이다. <code class="language-text">invokestatic</code>은 받는 쪽 객체가 없다. 어떤 메서드를 부를지가 클래스 이름과 메서드 디스크립터로 이미 정해져 있어서 런타임 타입을 볼 일이 없다. <code class="language-text">make()</code>의 <code class="language-text">invokespecial</code>은 생성자처럼 재정의와 상관없이 정확히 그 메서드를 불러야 할 때 쓴다.</p>
-<p>3장 키워드는 <a href="/books/keyword-study/02-jvm-gc/">키워드 학습 2편</a>의 3-01부터 3-18까지에 문제로 모아 두었다.</p>
+<p>실제 타입을 보는 쪽은 <code class="language-text">invokevirtual</code>이다. 위의 <code class="language-text">invokevirtual #15</code>는 스택에서 인수를 꺼낸 다음, 그 아래에 있던 <code class="language-text">System.out</code> 객체의 런타임 클래스를 보고 실행할 <code class="language-text">println</code>을 고른다.</p>
+<p><code class="language-text">invokestatic</code>은 받는 쪽 객체가 없다. 어떤 메서드를 부를지가 클래스 이름과 메서드 디스크립터로 이미 정해져 있다. <code class="language-text">make()</code>의 <code class="language-text">invokespecial</code>은 생성자처럼 재정의와 상관없이 정확히 그 메서드를 불러야 할 때 쓴다.</p>
+<p>3장 키워드는 키워드 학습 2편의 3-01부터 3-18까지에 문제로 모아 두었다.</p>
 <h2>아직 모르는 것</h2>
-<p>책은 <code class="language-text">while</code> 안의 <code class="language-text">switch</code>가 받아들일 만한 그림이라고 하면서도, HotSpot의 실제 인터프리터는 더 복잡하다고 적는다. 6장에 따르면 HotSpot은 시작할 때마다 인터프리터를 새로 만들어 내는 template interpreter다. 그렇게 만든 코드가 <code class="language-text">iload_0</code>에서 <code class="language-text">iadd</code>로 어떻게 넘어가는지는 아직 따라가 보지 못했다.</p>
-<p>3장 뒷부분의 자바 메모리 모델은 한 스레드가 쓴 값이 다른 스레드에 언제 보이는지를 다루는데, 이 장에서는 소개만 하고 넘어간다. <code class="language-text">volatile</code>이 실제로 어떤 명령을 만들어 내는지는 아직 확인하지 못했다.</p>
+<p>인터프리터를 <code class="language-text">while</code> 안의 <code class="language-text">switch</code>로 생각하면 이해는 쉽다(3-06). 그런데 6장에 따르면 HotSpot의 인터프리터는 시작할 때마다 새로 만들어 내는 template interpreter다. 그렇게 만든 코드가 <code class="language-text">iload_0</code>에서 <code class="language-text">iadd</code>로 어떻게 넘어가는지는 아직 따라가 보지 못했다.</p>
+<p>자바 메모리 모델은 3장에서 소개만 하고 넘어간다. <code class="language-text">volatile</code>이 실제로 어떤 명령을 만들어 내는지는 아직 확인하지 못했다(3-10).</p>
 <h2>참고자료</h2>
 <ul>
 <li>『Optimizing Cloud Native Java』 3장, 「Interpreting and Classloading」, 「Executing Bytecode」, 「Introducing HotSpot」, 「Introducing Just-in-Time Compilation」, 「JVM Memory Management」</li>
@@ -378,4 +343,4 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
           >
             window.___chunkMapping="{\"app\":[\"/app-1023b324fe93153b1947.js\"],\"component---src-pages-404-jsx\":[\"/component---src-pages-404-jsx-9f8a72d2ed2a45ceab73.js\"],\"component---src-pages-index-jsx\":[\"/component---src-pages-index-jsx-97a9887acf8ece3c5733.js\"],\"component---src-pages-search-jsx\":[\"/component---src-pages-search-jsx-4e18011dfc37e4849bed.js\"],\"component---src-pages-tags-jsx\":[\"/component---src-pages-tags-jsx-aabe6ace5b38b6a66f5d.js\"],\"component---src-templates-post-jsx\":[\"/component---src-templates-post-jsx-a00a3e0a236e38740e50.js\"],\"component---src-templates-resume-jsx\":[\"/component---src-templates-resume-jsx-8ff92a2c23e4e010df0e.js\"],\"component---src-templates-series-index-jsx\":[\"/component---src-templates-series-index-jsx-57a1b5f4d8ea2b44c660.js\"]}";
           </script>
-        <script>window.___webpackCompilationHash="ff9d811cbd44b4a17824";</script><script src="/webpack-runtime-63fa4778dcc026efd3ea.js" async></script><script src="/framework-89f49a7f766ec31641df.js" async></script><script src="/app-1023b324fe93153b1947.js" async></script><!-- slice-end id="_gatsby-scripts-1" --></body></html>
+        <script>window.___webpackCompilationHash="02b1df9e0324d10f5d17";</script><script src="/webpack-runtime-63fa4778dcc026efd3ea.js" async></script><script src="/framework-89f49a7f766ec31641df.js" async></script><script src="/app-1023b324fe93153b1947.js" async></script><!-- slice-end id="_gatsby-scripts-1" --></body></html>
