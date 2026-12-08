@@ -55,7 +55,7 @@ jdk.VirtualThreadPinned duration_ms=153
 java=25.0.4.1+1-LTS mode=native matching_events=1
 
 코루틴
-실측은 Kotlin 2.3.21의 K2JVMCompiler와 같은 버전의 stdlib을 사용했다.
+예제는 Kotlin 2.3.21의 K2JVMCompiler와 같은 버전의 stdlib을 사용했다.
 같은 버전의 kotlinc/kotlin CLI로 재현할 때의 명령이다.
 
 curl -fsSL --max-time 60 -o coroutines.jar https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2.jar

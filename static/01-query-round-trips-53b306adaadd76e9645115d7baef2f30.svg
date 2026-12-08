@@ -65,5 +65,5 @@
   <circle cx="242" cy="716" r="8" fill="#368a62" class="token"/>
 
   <text x="42" y="808" class="small">SQL 수와 함께 반환 행 수, 전송량, 실행 계획도 확인한다.</text>
-  <text x="42" y="846" class="small muted">움직임은 왕복 순서만 표현한다. 이동 속도와 총 실행 시간은 실측값이 아니다.</text>
+  <text x="42" y="846" class="small muted">움직임은 왕복 순서만 표현한다. 이동 속도와 총 실행 시간은 실제 값이 아니다.</text>
 </svg>

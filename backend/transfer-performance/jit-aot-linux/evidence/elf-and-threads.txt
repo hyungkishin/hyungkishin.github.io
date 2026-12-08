@@ -1,4 +1,4 @@
-같은 Linux aarch64 실험의 파일 헤더 및 스레드 이름. 실행 파일에 지정된 인터프리터는 ELF 동적 로더다.
+같은 Linux aarch64 예제의 파일 헤더 및 스레드 이름. 실행 파일에 지정된 인터프리터는 ELF 동적 로더다.
 
 Temurin 컨테이너에서 java 런처 원본을 복사한 뒤 binutils의 readelf로 조사했다.
 $ cp -L "$(command -v java)" temurin-java-launcher
