@@ -20,15 +20,15 @@ const SERIES_RULES = [
   {
     id: "keyword-study",
     name: "키워드 학습",
-    tagline: "루프만 도는 main은 한 번 호출됐는데 C2까지 컴파일됐다. 성능 책에서 뽑은 키워드 119개를 스스로 묻고, 플래그와 출력으로 답을 확인한 노트",
+    tagline: "Tomcat accept-count를 10배로 늘리면 처리량은 몇 배가 될까? 『Optimizing Cloud Native Java』 1장부터 8장까지의 키워드를 번호 붙은 문제로 풀고, 접힌 답을 플래그 값과 책으로 확인하는 문제집",
     indexSlug: "/books/keyword-study/",
     // 옛 주소 /books/optimizing-java/keywords-0N-*/ 는 static/ 의 리다이렉트 페이지가 이쪽으로 보낸다.
+    // 옛 4편(04-deep-dive)과 5편(05-blocking-io)은 "JVM 아래를 읽다" 시리즈로 옮겼고, static/ 의 리다이렉트 페이지가 보낸다.
     slugs: [
       "/books/keyword-study/01-performance/",
       "/books/keyword-study/02-jvm-gc/",
       "/books/keyword-study/03-jit-hardware/",
-      "/books/keyword-study/04-deep-dive/",
-      "/books/keyword-study/05-blocking-io/",
+      "/books/keyword-study/04-cloud-stack/",
     ],
   },
   {
