@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="lpp-title lpp-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .lpp-m1, .lpp-i2 { animation: lpp-own1 6s steps(1, end) infinite both; }
+      .lpp-i1, .lpp-m2 { animation: lpp-own2 6s steps(1, end) infinite both; }
+      @keyframes lpp-own1 { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes lpp-own2 { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+      .lpp-w1 { animation: lpp-w1 6s ease-in-out infinite both; }
+      @keyframes lpp-w1 { 0%, 8% { opacity: 0; } 12%, 40% { opacity: 1; } 46%, 100% { opacity: 0; } }
+      .lpp-w2 { animation: lpp-w2 6s ease-in-out infinite both; }
+      @keyframes lpp-w2 { 0%, 58% { opacity: 0; } 62%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+      .lpp-t1 { offset-path: path('M100 236 C100 300 260 300 260 236'); offset-rotate: 0deg; animation: lpp-t1 6s ease-in-out infinite both; }
+      @keyframes lpp-t1 { 0%, 44% { opacity: 0; offset-distance: 0%; } 45% { opacity: 1; offset-distance: 0%; } 55% { opacity: 1; offset-distance: 100%; } 56%, 100% { opacity: 0; offset-distance: 100%; } }
+      .lpp-t2 { offset-path: path('M260 236 C260 300 100 300 100 236'); offset-rotate: 0deg; animation: lpp-t2 6s ease-in-out infinite both; }
+      @keyframes lpp-t2 { 0%, 94% { opacity: 0; offset-distance: 0%; } 95% { opacity: 1; offset-distance: 0%; } 99.9% { opacity: 1; offset-distance: 100%; } 100% { opacity: 0; offset-distance: 100%; } }
+      .lpp-p { animation: lpp-p 3s ease-in-out infinite both; }
+      @keyframes lpp-p { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    }
+  </style>
+  <title id="lpp-title">같은 cache line을 두 코어가 번갈아 쓸 때와 다른 라인을 쓸 때</title>
+  <desc id="lpp-desc">왼쪽은 변수 a와 b가 같은 cache line에 있다. 코어 1이 a를 쓰면 코어 1의 라인이 M(Modified)이 되고 코어 2의 사본은 I(Invalid)가 된다. 코어 2가 b를 쓰려면 라인을 다시 가져와야 하고, 이번에는 코어 2가 M, 코어 1이 I가 된다. 두 코어는 서로 다른 변수만 쓰는데도 라인이 계속 오간다. 오른쪽은 a와 b를 다른 라인에 떼어 놓았다. 두 코어가 각자 자기 라인을 M 상태로 계속 쥐고 쓰며, 라인이 오가지 않는다.</desc>
+  <defs><marker id="lpp-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="720" height="390" rx="14" fill="#ffffff"/>
+
+  <text x="180" y="36" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="600">a와 b가 같은 라인</text>
+  <text x="540" y="36" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="600">a와 b를 다른 라인으로</text>
+  <line x1="360" y1="20" x2="360" y2="370" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- 왼쪽: 코어 -->
+  <rect x="40" y="58" width="120" height="48" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="100" y="80" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="600">코어 1</text>
+  <text x="100" y="97" font-size="12" fill="#1e3a8a" text-anchor="middle">a만 쓴다</text>
+  <rect x="200" y="58" width="120" height="48" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="260" y="80" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="600">코어 2</text>
+  <text x="260" y="97" font-size="12" fill="#1e3a8a" text-anchor="middle">b만 쓴다</text>
+  <path d="M100 106 L100 150" stroke="#64748b" stroke-width="2" marker-end="url(#lpp-m0)"/>
+  <path d="M260 106 L260 150" stroke="#64748b" stroke-width="2" marker-end="url(#lpp-m0)"/>
+  <text class="lpp-w1" x="108" y="134" font-size="12" fill="#1e3a8a">쓰기</text>
+  <text class="lpp-w2" x="268" y="134" font-size="12" fill="#1e3a8a">쓰기</text>
+
+  <!-- 왼쪽: L1 라인 -->
+  <text x="40" y="168" font-size="12" fill="#64748b">L1의 라인</text>
+  <rect x="40" y="176" width="120" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="52" y="186" width="30" height="24" rx="3" fill="#dbe7fb" stroke="#3b6fd1"/><text x="67" y="203" font-size="12" fill="#1e3a8a" text-anchor="middle">a</text>
+  <rect x="84" y="186" width="30" height="24" rx="3" fill="#fff7ed" stroke="#c2410c"/><text x="99" y="203" font-size="12" fill="#9a3412" text-anchor="middle">b</text>
+  <text class="lpp-m1" x="140" y="204" font-size="16" fill="#15803d" text-anchor="middle" font-weight="700">M</text>
+  <text class="lpp-i1" x="140" y="204" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="700" opacity="0">I</text>
+  <rect x="200" y="176" width="120" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="212" y="186" width="30" height="24" rx="3" fill="#dbe7fb" stroke="#3b6fd1"/><text x="227" y="203" font-size="12" fill="#1e3a8a" text-anchor="middle">a</text>
+  <rect x="244" y="186" width="30" height="24" rx="3" fill="#fff7ed" stroke="#c2410c"/><text x="259" y="203" font-size="12" fill="#9a3412" text-anchor="middle">b</text>
+  <text class="lpp-i2" x="300" y="204" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="700">I</text>
+  <text class="lpp-m2" x="300" y="204" font-size="16" fill="#15803d" text-anchor="middle" font-weight="700" opacity="0">M</text>
+  <text x="100" y="228" font-size="11" fill="#64748b" text-anchor="middle">한 줄</text>
+  <text x="260" y="228" font-size="11" fill="#64748b" text-anchor="middle">같은 줄의 사본</text>
+
+  <path d="M100 240 C100 300 260 300 260 240" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-start="url(#lpp-m0)" marker-end="url(#lpp-m0)"/>
+  <text x="180" y="318" font-size="13" fill="#9a3412" text-anchor="middle" font-weight="600">쓸 때마다 상대 사본을 무효화하고</text>
+  <text x="180" y="336" font-size="13" fill="#9a3412" text-anchor="middle" font-weight="600">라인 전체를 다시 가져온다</text>
+  <circle class="lpp-t1" r="7" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+  <circle class="lpp-t2" r="7" cx="0" cy="0" fill="#fb923c" stroke="#ffffff" stroke-width="2" opacity="0"/>
+
+  <!-- 오른쪽 -->
+  <rect x="400" y="58" width="120" height="48" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="460" y="80" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="600">코어 1</text>
+  <text x="460" y="97" font-size="12" fill="#1e3a8a" text-anchor="middle">a만 쓴다</text>
+  <rect x="560" y="58" width="120" height="48" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="620" y="80" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="600">코어 2</text>
+  <text x="620" y="97" font-size="12" fill="#1e3a8a" text-anchor="middle">b만 쓴다</text>
+  <path d="M460 106 L460 150" stroke="#64748b" stroke-width="2" marker-end="url(#lpp-m0)"/>
+  <path d="M620 106 L620 150" stroke="#64748b" stroke-width="2" marker-end="url(#lpp-m0)"/>
+  <text x="400" y="168" font-size="12" fill="#64748b">L1의 라인</text>
+  <rect x="400" y="176" width="120" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="412" y="186" width="30" height="24" rx="3" fill="#dbe7fb" stroke="#3b6fd1"/><text x="427" y="203" font-size="12" fill="#1e3a8a" text-anchor="middle">a</text>
+  <rect x="444" y="186" width="54" height="24" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 3"/><text x="471" y="202" font-size="10.5" fill="#64748b" text-anchor="middle">패딩</text>
+  <text class="lpp-p" x="510" y="228" font-size="16" fill="#15803d" text-anchor="middle" font-weight="700">M</text>
+  <rect x="560" y="176" width="120" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="572" y="186" width="30" height="24" rx="3" fill="#fff7ed" stroke="#c2410c"/><text x="587" y="203" font-size="12" fill="#9a3412" text-anchor="middle">b</text>
+  <rect x="604" y="186" width="54" height="24" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 3"/><text x="631" y="202" font-size="10.5" fill="#64748b" text-anchor="middle">패딩</text>
+  <text class="lpp-p" x="670" y="228" font-size="16" fill="#15803d" text-anchor="middle" font-weight="700">M</text>
+  <text x="540" y="318" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">각자 자기 라인을 M으로 쥐고 쓴다</text>
+  <text x="540" y="336" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">라인이 오가지 않는다</text>
+</svg>

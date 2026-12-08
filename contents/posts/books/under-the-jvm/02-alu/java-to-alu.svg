@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="jta-title jta-desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .jta-r0 { animation: jta-r0 10s ease-in-out infinite both; }
+      @keyframes jta-r0 { 0%, 2% { opacity: 0.2; } 6%, 24% { opacity: 1; } 28%, 100% { opacity: 0.2; } }
+      .jta-r1 { animation: jta-r1 10s ease-in-out infinite both; }
+      @keyframes jta-r1 { 0%, 26% { opacity: 0.2; } 30%, 60% { opacity: 1; } 64%, 100% { opacity: 0.2; } }
+      .jta-r2 { animation: jta-r2 10s ease-in-out infinite both; }
+      @keyframes jta-r2 { 0%, 62% { opacity: 0.2; } 66%, 94% { opacity: 1; } 98%, 100% { opacity: 0.2; } }
+      .jta-a0 { animation: jta-a0 10s ease-in-out infinite both; }
+      @keyframes jta-a0 { 0%, 12% { fill: #ffffff; } 16%, 24% { fill: #dcfce7; } 28%, 100% { fill: #ffffff; } }
+      .jta-a1 { animation: jta-a1 10s ease-in-out infinite both; }
+      @keyframes jta-a1 { 0%, 38% { fill: #ffffff; } 42%, 60% { fill: #dcfce7; } 64%, 100% { fill: #ffffff; } }
+      .jta-a2 { animation: jta-a2 10s ease-in-out infinite both; }
+      @keyframes jta-a2 { 0%, 38% { fill: #ffffff; } 42%, 60% { fill: #dcfce7; } 64%, 100% { fill: #ffffff; } }
+      .jta-a3 { animation: jta-a3 10s ease-in-out infinite both; }
+      @keyframes jta-a3 { 0%, 74% { fill: #ffffff; } 78%, 94% { fill: #dcfce7; } 98%, 100% { fill: #ffffff; } }
+    }
+  </style>
+  <title id="jta-title">자바 한 줄이 바이트코드와 arm64 명령을 거쳐 ALU 연산이 되는 흐름</title>
+  <desc id="jta-desc">a + b는 바이트코드 iadd가 되고, arm64에서는 ADD 명령으로 ALU의 산술 연산을 쓴다. sum &amp; 0xFF와 masked &lt;&lt; 2는 바이트코드 iand와 ishl 두 개지만, arm64에는 하위 비트를 잘라 왼쪽으로 옮겨 놓는 UBFIZ 명령이 있어 한 명령으로 논리와 시프트를 함께 할 수 있다. shifted &gt; b는 if_icmple이 되고, arm64에서는 CMP로 비교한 뒤 조건 분기 B.cond나 조건부 선택 CSEL이 그 결과를 쓴다. arm64 칸은 대응할 수 있는 명령의 예이고, 실제로 어떤 명령이 나오는지는 JIT이 정한다.</desc>
+  <rect width="720" height="360" rx="14" fill="#ffffff"/>
+  <g font-size="13" fill="#475569" font-weight="600" text-anchor="middle">
+    <text x="105" y="36">자바</text><text x="285" y="36">바이트코드</text><text x="455" y="36">arm64 명령의 예</text><text x="625" y="36">ALU 연산</text>
+  </g>
+  <defs><marker id="jta-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+
+  <g class="jta-r0">
+    <rect x="30" y="56" width="150" height="44" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="105" y="83" font-size="14" fill="#1e3a8a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">a + b</text>
+    <path d="M180 78 L218 78" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <rect x="220" y="56" width="130" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="285" y="83" font-size="14" fill="#334155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">iadd</text>
+    <path d="M350 78 L388 78" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <rect x="390" y="56" width="130" height="44" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="455" y="83" font-size="14" fill="#9a3412" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">ADD</text>
+    <path d="M520 78 L558 78" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+  </g>
+
+  <g class="jta-r1">
+    <rect x="30" y="124" width="150" height="44" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="105" y="151" font-size="14" fill="#1e3a8a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sum &amp; 0xFF</text>
+    <rect x="30" y="176" width="150" height="44" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="105" y="203" font-size="14" fill="#1e3a8a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">masked &lt;&lt; 2</text>
+    <path d="M180 146 L218 146" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <path d="M180 198 L218 198" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <rect x="220" y="124" width="130" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="285" y="151" font-size="14" fill="#334155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">iand</text>
+    <rect x="220" y="176" width="130" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="285" y="203" font-size="14" fill="#334155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">ishl</text>
+    <path d="M350 146 C370 146 370 172 388 172" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <path d="M350 198 C370 198 370 172 388 172" fill="none" stroke="#64748b" stroke-width="2"/>
+    <rect x="390" y="150" width="130" height="44" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="455" y="177" font-size="14" fill="#9a3412" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">UBFIZ</text>
+    <path d="M520 166 L558 152" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <path d="M520 178 L558 192" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+  </g>
+
+  <g class="jta-r2">
+    <rect x="30" y="246" width="150" height="44" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="105" y="273" font-size="14" fill="#1e3a8a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">shifted &gt; b</text>
+    <path d="M180 268 L218 268" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <rect x="220" y="246" width="130" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="285" y="273" font-size="14" fill="#334155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">if_icmple</text>
+    <path d="M350 268 L388 268" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+    <rect x="390" y="246" width="130" height="44" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="455" y="267" font-size="14" fill="#9a3412" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">CMP</text>
+    <text x="455" y="283" font-size="11" fill="#9a3412" text-anchor="middle">뒤에 B.cond 또는 CSEL</text>
+    <path d="M520 268 L558 268" stroke="#64748b" stroke-width="2" marker-end="url(#jta-m0)"/>
+  </g>
+
+  <rect x="560" y="52" width="130" height="248" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <rect class="jta-a0" x="572" y="62" width="106" height="32" rx="6" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="625" y="83" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">산술</text>
+  <rect class="jta-a1" x="572" y="136" width="106" height="32" rx="6" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="625" y="157" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">논리</text>
+  <rect class="jta-a2" x="572" y="176" width="106" height="32" rx="6" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="625" y="197" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">시프트</text>
+  <rect class="jta-a3" x="572" y="252" width="106" height="32" rx="6" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="625" y="273" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">비교</text>
+  <text x="360" y="332" font-size="12" fill="#64748b" text-anchor="middle">arm64 칸은 대응할 수 있는 명령의 예다. 실제로 어떤 명령을 고를지는 JIT이 정한다</text>
+</svg>

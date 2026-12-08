@@ -32,6 +32,18 @@ const SERIES_RULES = [
     ],
   },
   {
+    id: "under-the-jvm",
+    name: "JVM 아래를 읽다",
+    tagline: "소켓 read()에서 자는 스레드를 jstack은 RUNNABLE이라 하고 vmstat의 b는 0이라 한다. 자바 코드 아래의 캐시와 ALU, 커널까지 책과 소스로 따라간 노트",
+    indexSlug: "/books/under-the-jvm/",
+    // 옛 주소 /books/keyword-study/04-deep-dive/, 05-blocking-io/ 는 키워드 시리즈 쪽 리다이렉트가 이쪽으로 보낸다.
+    slugs: [
+      "/books/under-the-jvm/01-false-sharing/",
+      "/books/under-the-jvm/02-alu/",
+      "/books/under-the-jvm/03-blocking-io/",
+    ],
+  },
+  {
     id: "transfer-performance",
     name: "송금 한 건으로 읽는 백엔드",
     tagline: "송금 요청에 걸린 시간을 재려고 보니 어디서 타이머를 끌지부터 정해야 했다. 수수료를 계산하는 JVM 안에서도, 은행에 보낸 요청의 응답을 기다릴 때도 재는 구간이 달라진다.",
