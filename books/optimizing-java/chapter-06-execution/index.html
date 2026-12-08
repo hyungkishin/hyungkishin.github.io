@@ -223,28 +223,21 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
 <blockquote>
 <p>JIT은 자주 쓰는 메서드를 바이트코드로 변환+캐싱</p>
 </blockquote>
-<p>몇 번 호출되면 컴파일되느냐는 질문에는 "256번 실행하면 Temurin이 캐싱"이라고 답했다. 둘 다 틀렸다. 그런데 기본 설정에서 C1 컴파일 요청이 실제로 나가는 것도 256번째 호출이다.</p>
-<h2>왜 실행해 보고 나서 컴파일할까</h2>
-<p>바이트코드를 만드는 건 <code class="language-text">javac</code>나 <code class="language-text">kotlinc</code>다. JIT은 이미 있는 바이트코드를 CPU의 기계어로 바꾸고, 그 결과를 코드 캐시에 둔다.</p>
-<p>HotSpot은 인터프리터로 돌리면서 어떤 메서드가 자주 쓰이는지 프로파일을 쌓고, 기준을 넘긴 메서드를 컴파일한다. 그럼 컴파일 결과를 저장해 뒀다가 다음 실행에 쓰면 되지 않을까?</p>
-<p>책에는 미국 비농업 고용 지표 발표일(NFP) 예가 나온다. 한 달에 한 번 이날 트레이딩 시스템에는 평소에 없는 트래픽이 몰린다. 다른 날 쌓은 프로파일로 컴파일한 코드는 이날의 트래픽에 맞지 않을 수 있다. 그래서 HotSpot은 프로파일을 저장하지 않고 VM이 끝날 때 버린다.</p>
-<h2>200인데 왜 256일까</h2>
-<p><code class="language-text">-XX:+PrintFlagsFinal</code>로 보면 <code class="language-text">Tier3InvocationThreshold</code>는 200이다. 메서드를 200번 호출하면 C1 컴파일 대상이 된다. 실행 수준은 0이 인터프리터, 3이 프로파일을 쌓는 C1, 4가 C2다.</p>
+<p>몇 번 호출되면 컴파일되느냐는 질문에는 "256번 실행하면 Temurin이 캐싱"이라고 답했다. 둘 다 틀렸다.</p>
+<p>바이트코드를 만드는 건 <code class="language-text">javac</code>나 <code class="language-text">kotlinc</code>다. JIT은 이미 있는 바이트코드를 CPU의 기계어로 바꾸고, 그 결과를 코드 캐시에 둔다. 컴파일하는 주체도 Temurin이 아니라 HotSpot의 C1과 C2다. Temurin은 OpenJDK를 빌드해 배포하는 배포판 이름이다.</p>
+<h2>128번에 한 번만 본다</h2>
+<p><code class="language-text">Tier3InvocationThreshold</code>의 기본값은 200이다. 메서드를 200번 호출하면 C1 컴파일 대상이 된다. 실행 수준은 0이 인터프리터, 3이 프로파일을 쌓는 C1, 4가 C2다.</p>
 <p>OpenJDK 25의 <code class="language-text">compilationPolicy.cpp</code>에서 0에서 3으로 올라가는 조건은 이렇다.</p>
 <div class="gatsby-highlight" data-language="cpp"><pre class="language-cpp"><code class="language-cpp"><span class="token keyword">return</span> <span class="token punctuation">(</span>i <span class="token operator">>=</span> Tier3InvocationThreshold <span class="token operator">*</span> scale<span class="token punctuation">)</span> <span class="token operator">||</span>
        <span class="token punctuation">(</span>i <span class="token operator">>=</span> Tier3MinInvocationThreshold <span class="token operator">*</span> scale <span class="token operator">&amp;&amp;</span> i <span class="token operator">+</span> b <span class="token operator">>=</span> Tier3CompileThreshold <span class="token operator">*</span> scale<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div>
 <p><code class="language-text">i</code>는 호출 횟수, <code class="language-text">b</code>는 루프가 뒤로 돌아간 횟수(back-edge)다. 호출이 200번을 넘거나, 호출이 100번을 넘고 루프 회전까지 합쳐 2,000번을 넘으면 C1으로 간다.</p>
-<p>그런데 이 조건을 매 호출마다 보지는 않는다. <code class="language-text">methodCounters.cpp</code>는 인터프리터용 알림 마스크를 이렇게 만든다.</p>
+<p>그런데 이 조건을 매 호출마다 보지는 않는다. <code class="language-text">methodCounters.cpp</code>의 이 줄이 알림 주기를 정한다.</p>
 <div class="gatsby-highlight" data-language="cpp"><pre class="language-cpp"><code class="language-cpp">_invoke_mask <span class="token operator">=</span> <span class="token function">right_n_bits</span><span class="token punctuation">(</span><span class="token class-name">CompilerConfig</span><span class="token double-colon punctuation">::</span><span class="token function">scaled_freq_log</span><span class="token punctuation">(</span>Tier0InvokeNotifyFreqLog<span class="token punctuation">,</span> scale<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> InvocationCounter<span class="token double-colon punctuation">::</span>count_shift<span class="token punctuation">;</span></code></pre></div>
 <p><code class="language-text">Tier0InvokeNotifyFreqLog</code>의 기본값은 7이다. 카운터의 아래 7비트가 모두 0이 될 때, 즉 128번에 한 번만 정책을 부른다.</p>
-<p>128번째 호출에서 보면 카운터는 128이라 200에 못 미친다. 다음 알림은 256번째다. 200을 넘긴 걸 처음 확인하는 게 256번째 호출이다.</p>
+<p>128번째 호출에서 보면 카운터는 128이라 200에 못 미친다. 다음 알림은 256번째다.</p>
 <p><img src="/static/invocation-counter-c3ae81e1c106bc5eec43b03e69fecc45.svg" alt="호출 카운터가 0부터 오른다. 128번째 호출에서 컴파일 정책이 카운터를 보지만 128은 200보다 작아 그냥 넘어간다. 256번째 호출에서 다시 보고 200을 넘었으니 C1 컴파일을 요청한다. 그 뒤 C1 코드가 프로파일을 쌓아 C2로 올라간다. JVM이 재시작되면 카운터와 프로파일은 모두 0에서 다시 시작한다." id="diagram-invocation-counter"></p>
-<p>내가 댔던 256은 바이트코드 opcode가 1바이트라 256가지라는 데서 끌어온 숫자였다. 컴파일 임계값과는 아무 상관이 없다. 컴파일하는 주체도 Temurin이 아니라 HotSpot의 C1과 C2다. Temurin은 OpenJDK를 빌드해 배포하는 배포판 이름이다.</p>
-<h2>확인하는 법</h2>
-<p>기본 임계값은 플래그로 볼 수 있다.</p>
-<div class="gatsby-highlight" data-language="sh"><pre class="language-sh"><code class="language-sh"><span class="token function">java</span> <span class="token parameter variable">-XX:+PrintFlagsFinal</span> <span class="token parameter variable">-version</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token parameter variable">-E</span> <span class="token string">' Tier(0InvokeNotifyFreqLog|3InvocationThreshold|3MinInvocationThreshold|3CompileThreshold|4InvocationThreshold|4CompileThreshold|3BackEdgeThreshold|4BackEdgeThreshold) '</span></code></pre></div>
-<p>출력은 플래그 이름순으로 나온다. <code class="language-text">compiler_globals.hpp</code>의 기본값대로라면 알림 주기 7, C1 쪽 임계값 200, 100, 2000, C2 쪽 5000, 15000, back-edge 임계값 60000, 40000이 보여야 한다.</p>
-<p>256번째가 맞는지는 호출 횟수를 인수로 받는 프로그램으로 볼 수 있다.</p>
+<p>내가 댔던 256은 바이트코드 opcode가 1바이트라 256가지라는 데서 끌어온 숫자였다. 요청이 256번째에 나가는 건 200과 128 때문이다.</p>
+<p>이 경계는 호출 횟수를 인수로 받는 프로그램에 <code class="language-text">-XX:+PrintCompilation</code>을 붙여 255번과 256번으로 각각 돌려 보면 드러날 것이다.</p>
 <div class="gatsby-highlight" data-language="java"><pre class="language-java"><code class="language-java"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Calls</span> <span class="token punctuation">{</span>
     <span class="token keyword">static</span> <span class="token keyword">int</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">int</span> x<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> x <span class="token operator">*</span> <span class="token number">31</span> <span class="token operator">+</span> <span class="token number">7</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
     <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">void</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token class-name">String</span><span class="token punctuation">[</span><span class="token punctuation">]</span> args<span class="token punctuation">)</span> <span class="token punctuation">{</span>
@@ -256,16 +249,14 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
 <span class="token punctuation">}</span></code></pre></div>
 <div class="gatsby-highlight" data-language="sh"><pre class="language-sh"><code class="language-sh"><span class="token function">java</span> <span class="token parameter variable">-XX:+PrintCompilation</span> Calls <span class="token number">255</span> <span class="token operator">|</span> <span class="token function">grep</span> handle
 <span class="token function">java</span> <span class="token parameter variable">-XX:+PrintCompilation</span> Calls <span class="token number">256</span> <span class="token operator">|</span> <span class="token function">grep</span> handle</code></pre></div>
-<p>소스대로라면 255번에서는 <code class="language-text">Calls::handle</code>이 나오지 않고, 256번에서 처음 이런 줄이 나와야 한다.</p>
+<p>소스대로라면 256번 쪽에만 이런 줄이 나와야 한다.</p>
 <div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">&lt;시각>  &lt;컴파일 번호>       3       Calls::handle (8 bytes)</code></pre></div>
-<h2>나머지 틀린 답</h2>
-<p>하루에 세 번 호출되는 메서드는 언제 컴파일되느냐는 질문에는 "하루에 3번이어도 횟수는 똑같으니 일반 컴파일"이라고 답했다.</p>
+<p>세 번째 칸의 3을 "루프를 탄 횟수"로 읽은 적도 있다. 그 칸은 실행 수준이고, 3은 C1이다(<a href="/books/keyword-study/03-jit-hardware/">키워드 학습 3편</a>의 6-01, 6-02).</p>
+<h2>하루 세 번 호출되는 메서드</h2>
+<p>이 메서드는 언제 컴파일되느냐는 질문에는 "하루에 3번이어도 횟수는 똑같으니 일반 컴파일"이라고 답했다.</p>
 <p>카운터는 JVM이 시작된 뒤로 누적된다. 하루 세 번이면 256번째 호출까지 85일이 넘게 걸린다. 그 전에 배포로 JVM이 재시작되면 카운터는 0부터 다시 센다. 이런 메서드는 계속 인터프리터로 돈다.</p>
-<p><code class="language-text">PrintCompilation</code> 출력의 세 번째 칸을 "루프를 탄 횟수"로 읽은 적도 있다. 그 칸은 실행 수준이다. 위 출력의 3은 C1이라는 뜻이다(<a href="/books/keyword-study/03-jit-hardware/">키워드 학습 3편</a>의 6-01, 6-02).</p>
-<p>JIT이 AOT보다 빠를 수 있는 근거는 6-08에 있고, 6장 키워드는 키워드 학습 3편의 6-01부터 6-15까지에 문제로 모아 두었다.</p>
-<h2>아직 모르는 것</h2>
-<p>HotSpot이 프로파일을 저장하지 않는다고 했는데, <code class="language-text">compilationPolicy.cpp</code>에는 <code class="language-text">MethodTrainingData::have_data()</code>로 시작하는 분기가 있다. 훈련 실행에서 모은 프로파일을 보고 수준을 정하는 길이다. JDK 25의 JEP 515(Ahead-of-Time Method Profiling)인 것 같은데, NFP처럼 훈련 때와 운영 트래픽이 다르면 어떻게 되는지 궁금하다.</p>
-<p>3에서 4로 갈 때도 알림 주기가 따로 있다. C1 코드 안의 주기는 <code class="language-text">Tier3InvokeNotifyFreqLog</code>(기본 10, 1,024번)다. 이게 5,000이라는 임계값과 만나면 몇 번째 호출에서 C2 요청이 나가는지는 아직 계산해 보지 못했다.</p>
+<p>프로파일을 저장해 뒀다가 다음 실행에 쓰면 되지 않을까? HotSpot은 프로파일을 VM이 끝날 때 버리는데, 책은 그 이유로 미국 비농업 고용 지표 발표일(NFP)을 든다. 한 달에 한 번 이날 트레이딩 시스템에는 평소에 없는 트래픽이 몰린다. 다른 날 쌓은 프로파일로 컴파일한 코드는 이날의 트래픽에 맞지 않을 수 있다.</p>
+<p>그런데 <code class="language-text">compilationPolicy.cpp</code>에는 훈련 실행에서 모은 프로파일을 보는 <code class="language-text">MethodTrainingData::have_data()</code> 분기가 있다. JDK 25의 JEP 515인 것 같은데, 훈련 때와 운영 트래픽이 다르면 어떻게 되는지는 모른다.</p>
 <h2>참고자료</h2>
 <ul>
 <li>『Optimizing Cloud Native Java』 6장, 「Lifecycle of a Traditional Java Application」, 「HotSpot-Specific Details」, 「Profile-Guided Optimization」, 「Compilers Within HotSpot」, 「Logging JIT Compilation」, 「Simple JIT Tuning」</li>
@@ -289,4 +280,4 @@ data-styled.g29[id="TagList__Tags-sc-1a02q9k-0"]{content:"chUkMH,"}/*!sc*/
           >
             window.___chunkMapping="{\"app\":[\"/app-1023b324fe93153b1947.js\"],\"component---src-pages-404-jsx\":[\"/component---src-pages-404-jsx-9f8a72d2ed2a45ceab73.js\"],\"component---src-pages-index-jsx\":[\"/component---src-pages-index-jsx-97a9887acf8ece3c5733.js\"],\"component---src-pages-search-jsx\":[\"/component---src-pages-search-jsx-4e18011dfc37e4849bed.js\"],\"component---src-pages-tags-jsx\":[\"/component---src-pages-tags-jsx-aabe6ace5b38b6a66f5d.js\"],\"component---src-templates-post-jsx\":[\"/component---src-templates-post-jsx-a00a3e0a236e38740e50.js\"],\"component---src-templates-resume-jsx\":[\"/component---src-templates-resume-jsx-8ff92a2c23e4e010df0e.js\"],\"component---src-templates-series-index-jsx\":[\"/component---src-templates-series-index-jsx-57a1b5f4d8ea2b44c660.js\"]}";
           </script>
-        <script>window.___webpackCompilationHash="02b1df9e0324d10f5d17";</script><script src="/webpack-runtime-63fa4778dcc026efd3ea.js" async></script><script src="/framework-89f49a7f766ec31641df.js" async></script><script src="/app-1023b324fe93153b1947.js" async></script><!-- slice-end id="_gatsby-scripts-1" --></body></html>
+        <script>window.___webpackCompilationHash="9d950bbf10eebd300e46";</script><script src="/webpack-runtime-63fa4778dcc026efd3ea.js" async></script><script src="/framework-89f49a7f766ec31641df.js" async></script><script src="/app-1023b324fe93153b1947.js" async></script><!-- slice-end id="_gatsby-scripts-1" --></body></html>
