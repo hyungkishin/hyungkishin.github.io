@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 425" role="img" aria-labelledby="title desc">
-  <title id="title">같은 호출 위치를 두 JVM이 컴파일한 결과</title>
-  <desc id="desc">FeeDemo.quote의 바이트코드 오프셋 2에 FeePolicy.fee 인터페이스 호출이 있다. 두 JVM 모두 레벨 3에서는 그 구현을 인라인하지 않았다. 레벨 4에서 정률 수수료만 받은 JVM은 같은 위치에 RateFee.fee를 인라인했고, 정액 수수료만 받은 JVM은 FlatFee.fee를 인라인했다. 두 로그의 @ 2가 바이트코드의 위치 2를 가리킨다. 강조 표시가 바이트코드 위치에서 두 로그의 같은 위치로 함께 옮겨 간다.</desc>
+  <title id="title">같은 호출 위치를 두 JVM이 컴파일한 예상 결과</title>
+  <desc id="desc">FeeDemo.quote의 바이트코드 오프셋 2에 FeePolicy.fee 인터페이스 호출이 있다. 예상 출력 예시다. 두 JVM 모두 레벨 3에서는 그 구현을 인라인하지 않는다. 레벨 4에서 정률 수수료만 받은 JVM은 같은 위치에 RateFee.fee를, 정액 수수료만 받은 JVM은 FlatFee.fee를 인라인할 것으로 예상한다. 두 로그의 @ 2가 바이트코드의 위치 2를 가리킨다. 강조 표시가 바이트코드 위치에서 두 로그의 같은 위치로 함께 옮겨 간다.</desc>
   <style>
     text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #101d35; }
     .title { font-size: 24px; font-weight: 750; letter-spacing: -.7px; }
@@ -30,7 +30,7 @@
     }
   </style>
   <rect width="500" height="425" fill="#fff"/>
-  <text x="20" y="35" class="title">같은 호출 위치를 두 JVM이 컴파일한 결과</text>
+  <text x="20" y="35" class="title">같은 호출 위치를 두 JVM이 컴파일한 예상 결과</text>
 
   <rect x="19" y="55" width="462" height="82" rx="9" fill="#f8faff" stroke="#c6d5eb"/>
   <text x="34" y="82" class="label">FeeDemo.quote의 바이트코드</text>
@@ -41,7 +41,7 @@
     <text x="276" y="117">FeePolicy.fee</text>
   </g>
 
-  <text x="20" y="170" class="note">레벨 3에서는 두 JVM 모두 이 호출을 인라인하지 않았다.</text>
+  <text x="20" y="170" class="note">레벨 3에서는 두 JVM 모두 이 호출을 인라인하지 않는다.</text>
 
   <rect x="48" y="190" width="433" height="87" rx="9" fill="#eaf1ff" stroke="#a5bdf3"/>
   <text x="63" y="219" class="label">정률 수수료만 호출한 JVM (레벨 4)</text>

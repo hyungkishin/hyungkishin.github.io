@@ -88,7 +88,7 @@ JIT가 필요한 필드 값만으로 계산을 끝낼 수 있으면 실제 할�
 
 `Box`를 수수료 100원이 찍힌 영수증으로 바꿔 보자. `saveForLater` 안에서 영수증을 만들고 그 참조를 `static` 필드 `saved`에 넣는다. 메서드 밖에서 `saved.feeWon()`을 찍으면 100이 나온다. 메서드의 프레임은 사라져도 `static` 필드가 영수증을 계속 가리키기 때문이다.
 
-그다음에는 `saved = null`로 마지막 강한 참조를 끊는다. 영수증을 확인하려고 강한 참조를 하나 더 남겨 두면 그 참조 때문에 영수증이 살아남는다. 그래서 미리 걸어 둔 `WeakReference`가 큐에 들어오는지만 최대 2초 기다린다. [실행할 Java 소스](./evidence/ReceiptMemoryDemo.java), [바이트코드 발췌](./evidence/receipt-javap.txt)
+그다음에는 `saved = null`로 마지막 강한 참조를 끊는다. 영수증을 확인하려고 강한 참조를 하나 더 남겨 두면 그 참조 때문에 영수증이 살아남는다. 그래서 미리 걸어 둔 `WeakReference`가 큐에 들어오는지만 최대 2초 기다린다. [실행할 Java 소스](./evidence/ReceiptMemoryDemo.java)
 
 | 같은 코드, 다른 실행 조건 | 2초 안에 큐에서 약한 참조를 받았나? |
 | --- | --- |
@@ -99,15 +99,15 @@ JIT가 필요한 필드 값만으로 계산을 끝낼 수 있으면 실제 할�
 
 ![같은 영수증을 버린 두 우편함 중 한쪽에만 통지 카드가 꽂히고 다른 쪽은 시계가 2초를 지나도 비어 있다.](./scene-one-empty-mailbox.webp)
 
-마지막 강한 참조가 사라진 줄은 코드에서 짚을 수 있다. 큐에서 통지를 받은 시점에는 GC가 약한 참조를 처리했다는 것도 안다. 영수증이 차지했던 자리에 다음 객체를 언제 할당했는지는 이 출력에 없다. [기본 실행 출력](./evidence/receipt-stdout.txt), [G1 로그](./evidence/receipt-gc.txt), [대조 실행 명령과 출력](./evidence/receipt-no-explicit-gc.txt)
+마지막 강한 참조가 사라진 줄은 코드에서 짚을 수 있다. 큐에서 통지를 받은 시점에는 GC가 약한 참조를 처리했다는 것도 안다. 영수증이 차지했던 자리에 다음 객체를 언제 할당했는지는 약한 참조 통지로 알 수 없다.
 
 ## 자료의 그림을 실제 코드와 맞춰 보기
 
-네이버 D2의 2011년 JVM 그림에는 PermGen이 나온다. 그런데 영수증 예제를 실행한 JDK 25의 HotSpot에서는 그 이름을 찾을 수 없다. 지금은 클래스 메타데이터 대부분을 메타스페이스에 둔다. [D2의 JVM Internal](https://d2.naver.com/helloworld/1230)
+네이버 D2의 2011년 JVM 그림에는 PermGen이 나온다. 그런데 JDK 25의 HotSpot에는 그 영역이 없다. JDK 8에서 PermGen을 없앤 뒤로는 클래스 메타데이터 대부분을 메타스페이스에 둔다. [D2의 JVM Internal](https://d2.naver.com/helloworld/1230), [JEP 122](https://openjdk.org/jeps/122)
 
 Pratik T의 예제를 보면서 “그럼 `int`는 스택에 있나?”라는 질문을 다시 생각해 봤다. 위의 `make(7)`에서 메서드 인자도 `int`이고 `Box` 안의 필드도 `int`다. 인자로 받은 값은 프레임에, 인스턴스 필드는 객체 안에 그려야 두 개의 7이 구분된다. 이 그림은 코드의 참조 관계를 나타낸다. JIT가 이 할당을 없앴다면 실제 힙에는 `Box`가 생기지 않는다. [Understanding JVM Memory Allocation](https://medium.com/@pratik.941/understanding-jvm-memory-allocation-a-tutorial-d06e830e615f), [HotSpot의 탈출 분석](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html)
 
-그림에서 클래스마다 따로 그렸던 상수 풀은 언제 만들까? JDK 11의 `ClassFileParser`에서 `ConstantPool::allocate` 호출 다음에 `parse_constant_pool`이 나온다. 먼저 상수 풀이 쓸 자리를 잡고, 그다음 클래스 파일에 기록된 항목을 읽는다. [JDK 11의 상수 풀 할당과 파싱](https://github.com/AdoptOpenJDK/openjdk-jdk11/blob/19fb8f93c59dfd791f62d41f332db9e306bc1422/src/hotspot/share/classfile/classFileParser.cpp#L6061-L6070), [클래스 로딩 오류 재현](/backend/transfer-performance/class-loading/)
+그림에서 클래스마다 따로 그렸던 상수 풀은 언제 만들까? JDK 11의 `ClassFileParser`에서 `ConstantPool::allocate` 호출 다음에 `parse_constant_pool`이 나온다. 먼저 상수 풀이 쓸 자리를 잡고, 그다음 클래스 파일에 기록된 항목을 읽는다. [JDK 11의 상수 풀 할당과 파싱](https://github.com/AdoptOpenJDK/openjdk-jdk11/blob/19fb8f93c59dfd791f62d41f332db9e306bc1422/src/hotspot/share/classfile/classFileParser.cpp#L6061-L6070), [클래스 로딩 오류](/backend/transfer-performance/class-loading/)
 
 `return`을 실행했을 때 사라진 것은 메서드의 프레임 하나였다. 영수증을 가리키는 마지막 강한 참조는 그 뒤에 `saved = null`을 실행했을 때 사라졌다. [JVM 면접 연습 25문항과 『자바 최적화』 6장과 7장 복습](./evidence/interview.html)
 

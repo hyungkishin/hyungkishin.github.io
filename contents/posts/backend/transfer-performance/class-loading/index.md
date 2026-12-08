@@ -28,23 +28,23 @@ tags:
 
 Java 8 자료에는 가운데에 확장(extension) 로더가 나온다. 당시에는 애플리케이션 로더에서 확장 로더를 거쳐 부트스트랩 로더로 올라갔다. JDK 9에서 확장 메커니즘이 사라지고 플랫폼 로더가 들어왔다. 그래서 JDK 25 서버에서 표준 클래스가 어디 있나 찾아볼 때도, 예전 `rt.jar`가 있던 디렉터리를 뒤질 필요가 없다. 클래스와 리소스가 있는 모듈 이미지(`jrt:/`)를 보면 된다. [JDK 런타임 이미지의 변화](https://openjdk.org/jeps/220), [모듈 시스템 도입](https://openjdk.org/jeps/261)
 
-## 같은 호출자에 JAR만 바꿔 끼운 결과
+## 같은 호출자에 JAR만 바꿔 끼우면
 
-`Caller`를 컴파일할 때 쓴 v1에는 `String`을 돌려주는 `plug.Entry.text()`가 있다. `javap -v -c`로 `Caller.class`를 열고 `invokestatic` 옆의 `#21`을 상수 풀에서 찾아봤다. 메서드 이름뿐 아니라 반환 타입도 적혀 있다. JVM은 이 클래스 파일의 상수 풀로부터 클래스별 런타임 상수 풀을 만든다. 오프셋 17에서 호출할 메서드를 가리키는 `#21`이 심볼릭 참조의 한 예다. [JVM의 런타임 상수 풀](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.5)
+`Caller`를 컴파일할 때 쓴 v1에는 `String`을 돌려주는 `plug.Entry.text()`가 있다. `javap -v -c`로 `Caller.class`를 열고 `invokestatic`이 가리키는 상수 풀 항목을 찾으면 메서드 이름뿐 아니라 반환 타입도 적혀 있다. JVM은 이 클래스 파일의 상수 풀로부터 클래스별 런타임 상수 풀을 만든다. 아래 예시의 `#21`처럼 호출할 메서드를 가리키는 항목이 심볼릭 참조의 한 예다. 번호와 오프셋은 소스에 따라 달라진다. [JVM의 런타임 상수 풀](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.5)
 
 ```text
 #21 = Methodref  #22.#23  // plug/Entry.text:()Ljava/lang/String;
  17: invokestatic #21     // Method plug/Entry.text:()Ljava/lang/String;
 ```
 
-| 실행 조건 | 가장 먼저 드러난 결과 |
+| 실행 조건 | 예상 결과 |
 | --- | --- |
-| 클래스패스에 v1이 있다 | `v1` 출력. `-Xlog:class+load=info`에도 `plug.Entry`의 출처가 `v1.jar`로 찍혔다. |
-| JAR을 빼고 `Class.forName("plug.Entry")` 실행 | 이름으로 명시적으로 찾던 코드에 `ClassNotFoundException`이 전달됐다. |
-| JAR을 빼고 위 `invokestatic` 실행 | JVM이 대상 클래스를 연결하지 못해 `NoClassDefFoundError`가 났다. 원인 체인에 `ClassNotFoundException`이 남았다. |
-| 문자열 대신 `int`를 반환하는 v2만 배포 | 클래스는 찾았다. 하지만 `()Ljava/lang/String;`에 맞는 메서드가 없어 `NoSuchMethodError`가 났다. |
+| 클래스패스에 v1이 있다 | `v1` 출력. `-Xlog:class+load=info`에도 `plug.Entry`의 출처가 `v1.jar`로 찍힌다. |
+| JAR을 빼고 `Class.forName("plug.Entry")` 실행 | 이름으로 명시적으로 찾던 코드에 `ClassNotFoundException`이 전달된다. |
+| JAR을 빼고 위 `invokestatic` 실행 | JVM이 대상 클래스를 연결하지 못해 `NoClassDefFoundError`가 난다. 원인 체인에 `ClassNotFoundException`이 남는다. |
+| 문자열 대신 `int`를 반환하는 v2만 배포 | 클래스는 찾는다. 하지만 `()Ljava/lang/String;`에 맞는 메서드가 없어 `NoSuchMethodError`가 난다. |
 
-v2를 넣은 마지막 줄에서 좀 더 볼 게 있다. v2에도 `Entry`가 있고 `text()`라는 메서드까지 있다. 바뀐 건 반환 타입뿐인데 호출자는 여전히 `#21`에 적힌 `String`을 찾는다. 그래서 `NoSuchMethodError`가 난다. 이 로그로 짚을 수 있는 시점은 실패가 호출자에게 드러난 순간까지다. JVM 내부에서 언제부터 심볼을 찾고 있었는지는 나오지 않는다. [심볼릭 참조의 해석과 실패](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3), [명령과 실제 예외 원인 체인](./evidence/loader-output.txt)
+v2를 넣은 마지막 줄에서 좀 더 볼 게 있다. v2에도 `Entry`가 있고 `text()`라는 메서드까지 있다. 바뀐 건 반환 타입뿐인데 호출자는 여전히 `#21`에 적힌 `String`을 찾는다. 그래서 `NoSuchMethodError`가 난다. 이 로그로 짚을 수 있는 시점은 실패가 호출자에게 드러난 순간까지다. JVM 내부에서 언제부터 심볼을 찾고 있었는지는 나오지 않는다. [심볼릭 참조의 해석과 실패](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3)
 
 세 오류 모두 조사할 곳은 실패가 처음 기록된 `Caused by`다. 그 뒤에는 애플리케이션이 뜬 컨테이너에서 같은 사용자 권한으로 실행 중인 JVM과 배포 JAR을 대조한다. 로컬 빌드 폴더를 열어서는 서버의 플러그인 로더가 실제로 읽은 파일을 확인할 수 없다.
 
@@ -56,7 +56,7 @@ v2를 넣은 마지막 줄에서 좀 더 볼 게 있다. v2에도 `Entry`가 있
 
 ![같은 plug.Entry 파일을 A와 B가 각각 정의하면 이름이 같아도 서로 다른 타입이다.](./01-loader-identity.svg)
 
-처음에 본 예외는 `URLClassLoader` 두 개에 같은 `v1.jar`를 건네서 만들었다. 두 로더의 부모는 플랫폼 로더다. 그쪽에는 이 플러그인 JAR이 없다. 결국 A도 B도 직접 `plug.Entry`를 정의했다. `getName()`은 같았고 두 `Class`를 `==`로 비교한 값은 `false`였다. B가 만든 인스턴스를 A의 타입으로 바꾸려니 `Cannot cast plug.Entry to plug.Entry`가 나온다. JVM이 일반 클래스를 구별할 때는 **이진 이름과 그 클래스를 정의한 로더**가 모두 같아야 한다. [JVM 명세의 클래스 생성](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.3)
+처음에 본 예외는 `URLClassLoader` 두 개에 같은 `v1.jar`를 건네면 만들 수 있다. 두 로더의 부모는 플랫폼 로더다. 그쪽에는 이 플러그인 JAR이 없다. 결국 A도 B도 직접 `plug.Entry`를 정의한다. `getName()`은 같지만 두 `Class`를 `==`로 비교하면 `false`다. B가 만든 인스턴스를 A의 타입으로 바꾸려니 `Cannot cast plug.Entry to plug.Entry`가 나온다. JVM이 일반 클래스를 구별할 때는 **이진 이름과 그 클래스를 정의한 로더**가 모두 같아야 한다. [JVM 명세의 클래스 생성](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.3)
 
 플러그인 안에서만 쓰는 라이브러리는 플러그인이 자기 버전부터 찾게 할 수 있다. 문제는 호스트에 넘길 객체다. 양쪽이 공유할 API까지 각 JAR에 복사해 두면 방금 본 예외를 그대로 만들 수 있다. 공유 API와 JDK 클래스는 공통 부모가 한 번 정의하게 두고 먼저 찾을 범위는 플러그인의 자체 패키지로 좁힌다.
 
@@ -70,7 +70,7 @@ JAR을 빼지 않고도 `NoClassDefFoundError`를 낼 수 있다. 정적 필드 
 
 초기화 도중에 같은 스레드가 자기 클래스의 값을 읽으면 어떨까. `static final int value = read() + 1`에서 `read()`가 읽는 값은 0이다. 아직 대입 전인데 같은 스레드가 재진입했으니 자신을 기다리지 않고 기본값을 읽는다. 그래서 최종값이 1이 된다.
 
-스레드를 둘로 늘리면 결과가 달라진다. A의 정적 초기화식은 B의 값을 읽고 B의 초기화식은 A의 값을 읽게 한다. 두 플랫폼 스레드를 동시에 진입시킨 뒤 `jcmd <pid> Thread.print`로 덤프를 뜨면 `init-A`는 B의 초기화 완료를, `init-B`는 A의 초기화 완료를 기다리는 모습을 확인할 수 있다. 다른 스레드가 시작한 초기화는 끝날 때까지 기다려야 한다. 이 경우에는 둘 다 돌아올 수 없다. 상대 클래스나 외부 작업을 기다리는 일을 정적 초기화식에서 빼면 기다림의 고리를 끊을 수 있다. [예시 스레드 덤프](./evidence/loader-output.txt)
+스레드를 둘로 늘리면 결과가 달라진다. A의 정적 초기화식은 B의 값을 읽고 B의 초기화식은 A의 값을 읽게 한다. 두 플랫폼 스레드를 동시에 진입시킨 뒤 `jcmd <pid> Thread.print`로 덤프를 뜨면 `init-A`는 B의 초기화 완료를, `init-B`는 A의 초기화 완료를 기다리는 모습을 확인할 수 있다. 다른 스레드가 시작한 초기화는 끝날 때까지 기다려야 한다. 이 경우에는 둘 다 돌아올 수 없다. 상대 클래스나 외부 작업을 기다리는 일을 정적 초기화식에서 빼면 기다림의 고리를 끊을 수 있다.
 
 ## 플러그인을 내렸는데 클래스가 남는 경우
 
@@ -80,6 +80,6 @@ JAR을 빼지 않고도 `NoClassDefFoundError`를 낼 수 있다. 정적 필드 
 
 실서비스에서 재배포할 때마다 메타스페이스가 늘면 `jcmd <pid> VM.classloader_stats`로 이전 로더 종류의 개수와 클래스 수를 배포 전후에 비교한다. 같은 부하에서 여러 차례 수집 후에도 오래된 로더가 늘어나는지 `class+unload` 로그와 맞춰 본다. 원인을 확정하려면 안전하게 수집한 힙 덤프에서 오래된 로더까지의 **GC 루트 경로**를 찾는다. 예제에서는 정적 레지스트리가 한 경로이고, 실제 서비스에서는 장수 스레드의 context class loader나 정리하지 않은 콜백도 조사 대상이다. [jcmd 진단 명령](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html)
 
-예제는 JDK 25 기준으로 썼다. Python 3와 같은 JDK의 `java`, `javac`, `javap`, `jar`, `jcmd`가 있는 macOS나 Linux에서 두 파일을 같은 폴더에 두고 `python3 run-loaders.py`를 실행하면 위 결과를 직접 확인할 수 있다. 스크립트는 임시 폴더 안에서 두 JAR을 만들고 순환 초기화용 JVM의 덤프를 얻은 뒤 프로세스를 종료한다. [Java 예제 소스](./evidence/LoaderLab.java), [재현 스크립트](./evidence/run-loaders.py), [예시 출력](./evidence/loader-output.txt)
+예제는 JDK 25 기준으로 썼다. Python 3와 같은 JDK의 `java`, `javac`, `javap`, `jar`, `jcmd`가 있는 macOS나 Linux에서 두 파일을 같은 폴더에 두고 `python3 run-loaders.py`를 실행하면 위 결과를 직접 확인할 수 있다. 스크립트는 임시 폴더 안에서 두 JAR을 만들고 순환 초기화용 JVM의 덤프를 얻은 뒤 프로세스를 종료한다. [Java 예제 소스](./evidence/LoaderLab.java), [재현 스크립트](./evidence/run-loaders.py)
 
 호출 대상이 `Entry.text()`로 정해졌다. 이제 그 메서드의 바이트코드를 실행할 때 무슨 일이 일어나는지 볼 차례다. [피연산자 스택과 JIT 인라이닝](/backend/transfer-performance/02-jvm-execution/)

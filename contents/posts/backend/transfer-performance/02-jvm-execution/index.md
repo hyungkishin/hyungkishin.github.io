@@ -1,6 +1,6 @@
 ---
 title: "같은 자바 코드가 실행 중에 달라지는 이유"
-description: "수수료 정책만 바꿔 똑같은 클래스 파일을 두 번 실행했다. javap에 남아 있던 호출이 JIT 로그와 ARM64 기계어에서는 어떻게 보일까."
+description: "수수료 정책만 바꿔 똑같은 클래스 파일을 두 번 실행하면, javap에 남아 있던 호출이 JIT 로그와 ARM64 기계어에서는 어떻게 보일까."
 date: 2026-11-04
 update: 2026-12-08
 tags:
@@ -14,11 +14,11 @@ tags:
 
 `javac`가 남긴 바이트코드와 HotSpot이 실행 중 만드는 기계어는 서로 다른 곳에서 볼 수 있다. 인터프리터는 바이트코드 명령을 하나씩 실행하고, JIT 컴파일러는 자주 실행하는 메서드나 루프를 기계어로 옮길 수 있다.
 
-이때 `fee`의 계산을 호출자 안에 넣을 수 있다. 이게 **인라이닝**이다. 호출 비용을 덜고 두 메서드에 걸친 계산도 함께 줄일 수 있다. 바뀌는 쪽이 실행 중인 JVM이니, 우선 클래스 파일에서 호출 위치를 찾아 두었다가 로그의 같은 자리와 맞춰 보기로 했다.
+이때 `fee`의 계산을 호출자 안에 넣을 수 있다. 이게 **인라이닝**이다. 호출 비용을 덜고 두 메서드에 걸친 계산도 함께 줄일 수 있다. 바뀌는 쪽이 실행 중인 JVM이니, 우선 클래스 파일에서 호출 위치를 찾아 두었다가 로그의 같은 자리와 맞춰 보면 된다.
 
 ## 반복문에서 바이트코드의 주소 읽기
 
-JIT 로그에는 소스의 줄 번호 대신 `@ 2` 같은 숫자가 찍힌다. 이 숫자를 읽기 위해 `Hello World`를 열 번 출력하는 반복문을 골랐다. `javac -g HelloLoop.java`로 컴파일하고 `javap -c -l HelloLoop`로 열어 보니 `for` 한 줄도 꽤 길다. [예제 소스](./evidence/HelloLoop.java), [전체 바이트코드](./evidence/javap.txt), [실행 출력](./evidence/stdout.txt)
+JIT 로그에는 소스의 줄 번호 대신 `@ 2` 같은 숫자가 찍힌다. 이 숫자를 읽는 연습으로 `Hello World`를 열 번 출력하는 반복문을 보자. `javac -g HelloLoop.java`로 컴파일하고 `javap -c -l HelloLoop`로 열면 `for` 한 줄도 꽤 길다. 아래는 javac가 이 반복문에 내놓는 명령을 옮긴 예상 출력이다. `#7` 같은 상수 풀 번호는 클래스 파일마다 달라질 수 있다. [예제 소스](./evidence/HelloLoop.java)
 
 ```java
 for (int i = 0; i < 10; i++) {
@@ -62,7 +62,7 @@ static int quote(FeePolicy policy, int amountWon) {
 }
 ```
 
-`javap -c FeeDemo`로 `quote`만 찾아보면 네 줄이다. 정책 객체와 금액을 스택에 올리고 **오프셋 2**에서 인터페이스 메서드 `fee`를 호출한 다음 7에서 정수를 반환한다. 아래는 주석만 줄인 출력이다. [javap 출력](./evidence/fee-javap.txt)
+`javap -c FeeDemo`로 `quote`만 찾아보면 네 줄이 나온다. 정책 객체와 금액을 스택에 올리고 **오프셋 2**에서 인터페이스 메서드 `fee`를 호출한 다음 7에서 정수를 반환한다. `invokeinterface`는 피연산자까지 5바이트라서 다음 명령이 7번이다. 아래는 예상 출력에서 주석만 줄인 모양이다.
 
 ```text
 0: aload_0
@@ -75,9 +75,9 @@ static int quote(FeePolicy policy, int amountWon) {
 
 ## 두 JVM의 로그에서 같은 호출 찾기
 
-그래서 클래스 파일 하나로 JVM을 두 번 띄웠다. 두 JVM 모두 정률 객체와 정액 객체를 만들어 둔다. 첫 JVM의 `quote`에는 정률 객체만 넘기고 둘째 JVM의 같은 자리에는 정액 객체만 넘겼다. 어떤 수수료 정책을 넘겼는지가 두 로그에서 그대로 드러날까?
+그래서 클래스 파일 하나로 JVM을 두 번 띄워 비교한다. 두 JVM 모두 정률 객체와 정액 객체를 만들어 둔다. 첫 JVM의 `quote`에는 정률 객체만, 둘째 JVM의 같은 자리에는 정액 객체만 넘긴다. 어떤 수수료 정책을 넘겼는지가 두 로그에 드러날까?
 
-Temurin OpenJDK 25.0.4.1에서 소스를 한 번 컴파일하고 송금액을 1원부터 100만 원까지 1원씩 늘리며 호출했다. 합계를 찍어 보니 정률 실행은 4,999,510,000원, 정액 실행은 100,000,000원이었다. [JDK 버전](./evidence/java-version.txt)
+소스를 한 번 컴파일하고 송금액을 1원부터 100만 원까지 1원씩 늘리며 호출한다. 합계는 계산으로 미리 알 수 있다. 정률은 금액을 100으로 나눈 몫의 합이라 4,999,510,000원, 정액은 100원씩 100만 번이라 100,000,000원이다. 두 실행이 이 값을 찍으면 계산은 정책대로 돌았다.
 
 ```bash
 javac -g FeeDemo.java
@@ -87,9 +87,9 @@ java -Xbatch -XX:+UnlockDiagnosticVMOptions -DflatFee=true \
   -XX:+PrintCompilation -XX:+PrintInlining FeeDemo > flat.log
 ```
 
-`PrintCompilation`을 켜면 메서드를 언제 컴파일했는지 나오고 `PrintInlining`까지 켜면 그 안의 호출을 어떻게 처리했는지 보인다. 여기서는 컴파일 결과를 확인하려고 `-Xbatch`로 컴파일을 포그라운드에서 실행했다. 이 옵션을 켜 둔 실행 시간을 운영 지연과 비교하기는 어렵다. [Java 25 진단 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html#advanced-jit-compiler-options-for-java)
+`PrintCompilation`을 켜면 메서드를 언제 컴파일했는지 나오고 `PrintInlining`까지 켜면 그 안의 호출을 어떻게 처리했는지 보인다. 여기서는 컴파일 결과를 확인하려고 `-Xbatch`로 컴파일을 포그라운드에서 실행한다. 이 옵션을 켜 둔 실행 시간을 운영 지연과 비교하기는 어렵다. [Java 25 진단 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html#advanced-jit-compiler-options-for-java)
 
-정률 로그에서 `FeeDemo::quote`를 찾았다. 들여쓴 두 줄은 똑같이 `@ 2`로 시작한다. 아까 클래스 파일에 표시해 둔 `invokeinterface` 자리다. 왼쪽에는 컴파일 레벨만 남겼다. [정률 실행 로그 발췌](./evidence/fee-jit-rate.txt)
+정률 로그에서 `FeeDemo::quote`를 찾으면 아래와 비슷한 줄이 나올 것이다. 실제 로그에는 시각과 컴파일 번호가 붙는데, 아래 예시는 왼쪽에 컴파일 레벨만 남겼다. 들여쓴 두 줄은 똑같이 `@ 2`로 시작한다. 아까 클래스 파일에 표시해 둔 `invokeinterface` 자리다.
 
 ```text
 3  FeeDemo::quote
@@ -98,31 +98,31 @@ java -Xbatch -XX:+UnlockDiagnosticVMOptions -DflatFee=true \
      @ 2  FeeDemo$RateFee::fee     inline (hot)
 ```
 
-첫 기록부터 `failed to inline`이 나온다. 레벨 3에서 HotSpot은 `FeePolicy::fee`의 대상을 하나로 정할 수 없었다. 인라이닝을 건너뛰어도 수수료 계산은 계속된다.
+첫 기록의 `failed to inline`은 레벨 3에서 HotSpot이 `FeePolicy::fee`의 대상을 하나로 정하지 못했다는 뜻이다. 구현 클래스가 둘 다 로드돼 있으니 클래스 계층만 보고는 대상을 고를 수 없다. 인라이닝을 건너뛰어도 수수료 계산은 계속된다.
 
 ![처음에는 수수료 전표를 열어 보지 않고 넘기던 직원이, 같은 전표가 수북이 쌓인 뒤에는 정률 계산기를 전표 받침에 아예 붙여 둔다.](./scene-clerk-tapes-rate-calculator.webp)
 
-같은 `quote`를 레벨 4로 다시 컴파일한 줄에는 `RateFee::fee`라는 구체적인 이름이 붙었다. 뒤의 `inline (hot)`은 자주 실행된 정률 계산을 이번에는 `quote` 안에 넣었다는 뜻이다.
+같은 `quote`를 레벨 4로 다시 컴파일한 줄에는 `RateFee::fee`라는 구체적인 이름이 붙는다. C2는 그동안 프로파일에 기록된 수신 타입을 보고, 정률 객체만 들어왔다면 그 구현을 넣을 수 있다. 뒤의 `inline (hot)`은 자주 실행된 정률 계산을 `quote` 안에 넣었다는 뜻이다.
 
-정액 실행 로그를 같은 방법으로 열었더니 `@ 2` 옆에 `FlatFee::fee inline (hot)`이 찍혔다. 클래스 파일에는 두 번 다 `FeePolicy.fee`라고 적혀 있다. 로그를 대조하니 각 실행에서 실제로 넘긴 정책의 `fee`가 `quote` 안에 인라인됐다. [정액 실행 로그 발췌](./evidence/fee-jit-flat.txt)
+정액 실행 로그라면 같은 `@ 2` 옆에 `FlatFee::fee inline (hot)`이 찍힐 것이다. 클래스 파일에는 두 번 다 `FeePolicy.fee`라고 적혀 있지만, 각 JVM은 자기가 본 정책의 `fee`를 `quote` 안에 인라인한다.
 
 ![두 JVM 모두 바이트코드 오프셋 2에서 수수료를 호출한다. 같은 위치의 JIT 로그에는 각 실행에서 사용한 수수료 정책이 나타난다.](./02-jit-lifecycle.svg)
 
 ## 호출자의 기계어에 무엇이 남았나
 
-로그에는 `inline`이라고 적혔다. 정작 CPU가 실행할 `quote` 안에는 어떤 명령이 남을까. 이번에는 정률 정책과 `FeeDemo.class`를 그대로 두고 `dontinline` 옵션으로 `RateFee.fee`의 인라이닝만 막아 봤다. Linux ARM64의 Temurin 25.0.5+8에서 두 실행 모두 합계는 `4999510000`이었다. 아래는 호출자인 `FeeDemo.quote`의 C2 기계어를 나란히 읽은 결과다.
+로그에 `inline`이라고 적혀도, 정작 CPU가 실행할 `quote` 안에는 어떤 명령이 남을까. 정률 정책과 `FeeDemo.class`를 그대로 두고 `-XX:CompileCommand=dontinline` 옵션으로 `RateFee.fee`의 인라이닝만 막아 비교할 수 있다. 합계는 두 경우 모두 `4999510000`이어야 한다. 호출자인 `FeeDemo.quote`의 C2 기계어는 `-XX:+PrintAssembly`(hsdis 필요)로 볼 수 있고, ARM64라면 아래처럼 갈릴 것으로 예상한다.
 
 | 정률 정책이라는 타입 확인을 통과한 뒤 | 호출자 안에 남은 일 |
 | --- | --- |
 | 인라이닝 허용 | 곱셈(`mul`), 산술 오른쪽 시프트(`asr`), 뺄셈(`sub`)으로 `amountWon / 100`을 계산한다. 이 경로에서 `fee`를 따로 호출하지 않는다. |
 | `RateFee.fee` 인라이닝 금지 | 같은 호출 위치에 ARM64의 호출 명령 `bl`이 남는다. 컴파일 로그에도 인라이닝을 금지한 옵션이 이유로 찍힌다. |
 
-인라이닝을 허용한 쪽에도 `bl`이 남아 있다. `bl`의 개수만 세면 호출을 그대로 뒀다고 읽기 쉽다. 목적지 주소를 따라가 보면 정률 타입이라는 예상이 빗나갔을 때 실행할 런타임 코드(`UncommonTrapBlob`)다. 타입 검사를 통과한 쪽에는 `fee`로 건너가는 호출 없이 100으로 나누는 계산이 들어 있다. 이 비교만으로는 절약한 시간을 알 수 없다. [예제 FeeDemo.java](./evidence/FeeDemo.java), [두 JVM의 컴파일 옵션과 예시 로그, 기계어 출력](./evidence/inline-caller.txt)
+인라이닝을 허용한 쪽에도 `bl`이 남을 수 있다. `bl`의 개수만 세면 호출을 그대로 뒀다고 읽기 쉽다. 목적지 주소를 따라가 보면 정률 타입이라는 예상이 빗나갔을 때 실행할 런타임 코드(`UncommonTrapBlob`)로 이어진다. 타입 검사를 통과한 쪽에는 `fee`로 건너가는 호출 없이 100으로 나누는 계산이 들어 있다. 이 비교만으로는 절약한 시간을 알 수 없다. [예제 FeeDemo.java](./evidence/FeeDemo.java)
 
 ## 송금 시간을 비교할 때의 워밍업
 
-배포 직후 정액 송금으로만 워밍업하고 나중에는 대부분 정률 요청을 받는다고 하자. 워밍업 때 `quote`가 본 호출 대상은 정액 구현뿐이다. 앞에서는 정책마다 JVM을 새로 띄웠다. 실행 도중 들어오는 정책이 바뀌었을 때 어느 시점에 기계어를 다시 만드는지는 그 조건으로 따로 확인해야 한다.
+배포 직후 정액 송금으로만 워밍업하고 나중에는 대부분 정률 요청을 받는다고 하자. 워밍업 때 `quote`가 본 호출 대상은 정액 구현뿐이다. 앞의 비교는 정책마다 JVM을 새로 띄운다. 실행 도중 들어오는 정책이 바뀌었을 때 어느 시점에 기계어를 다시 만드는지는 그 조건으로 따로 확인해야 한다.
 
 [앞 글](/backend/transfer-performance/01-measurement/)에서 첫 송금 응답을 재기로 했다면 첫 요청을 워밍업으로 흘려보낼 수 없다. 반대로 충분히 실행한 서비스의 수수료 계산을 비교할 때는 각 버전을 새 JVM에서 시작하고 실제로 측정할 때와 비슷한 비율로 정률 요청과 정액 요청을 미리 보낸다. JMH의 `fork`는 새 JVM을 띄우고 `warmup` 횟수는 각 JVM에서 측정 전에 돌릴 연습 횟수를 정한다. [OpenJDK JMH의 fork 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_12_Forking.java)
 
-여기서는 각 JVM이 직접 본 수수료 정책을 바탕으로 기계어를 만들었다. 빌드할 때 미리 기계어를 만들면 그 시점에는 정률 요청이 몇 건 들어올지 모른다. [같은 계산을 JIT와 AOT로 실행해 어떤 파일을 배포하는지 비교했다.](/backend/transfer-performance/jit-aot-linux/)
+여기서는 각 JVM이 직접 본 수수료 정책을 바탕으로 기계어를 만든다. 빌드할 때 미리 기계어를 만들면 그 시점에는 정률 요청이 몇 건 들어올지 모른다. [같은 계산을 JIT와 AOT로 실행하면 배포하는 파일이 어떻게 달라질까.](/backend/transfer-performance/jit-aot-linux/)

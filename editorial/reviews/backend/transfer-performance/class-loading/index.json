@@ -1,5 +1,5 @@
 {
-  "sha256": "051545dce711abeebafcdb9711dad9c1bb25665891b6e42b458f642d3c3212b2",
+  "sha256": "11fb4228a9abf0be4631d29c350eee28f4414e82f4c1f5c810269726034b262f",
   "before": "상세 초기화 절차](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2)",
   "after": "초기화 도중에 같은 스레드가 자기 클래스의 값을 읽으면 어떨까. `static final int value = read() + 1`에서",
   "reason": "JAR을 건드리지 않아도 두 번째 접근에서 NoClassDefFoundError가 난다는 문단 끝에서, 첫 실패가 남긴 기록 때문에 서랍이 열리지 않는 장면을 보여 주면 같은 초기화 절차의 다른 갈래인 재진입 질문으로 넘어갈 수 있다. 하지 않은 실행을 돌려 봤다고 쓰지 않으려고 질문으로 바꿨다."
