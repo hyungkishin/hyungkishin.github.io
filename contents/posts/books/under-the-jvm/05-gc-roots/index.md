@@ -1,6 +1,6 @@
 ---
-title: "배열을 비운 뒤에도 남는 순환 참조"
-description: "seats[0]을 비워도 seats[1].pair로 첫 번째 객체를 가져올 수 있다. 두 칸을 다 비운 다음에도 두 객체는 여전히 서로를 가리킨다."
+title: "배열 두 칸을 비우면 순환 참조는 어떻게 될까"
+description: "첫 번째 표를 배열에서 빼고 GC를 했더니 false가 찍혔다. 두 번째 표를 뺐을 때도 확인한 건 첫 번째 표다."
 date: 2026-12-28
 update: 2026-12-28
 tags:
@@ -10,11 +10,9 @@ tags:
   - 메모리 누수
 ---
 
-GC가 안 쓰는 객체를 치워 준다는 말에서 ‘안 쓴다’는 게 좀 애매하다. 캐시에 넣어 놓고 한 번도 안 꺼내 본 객체도 안 쓰는 객체인데.
+`seats[0] = null;` 해 놓고 `seats[0]`을 찍어 봐야 당연히 `null`이다. 내가 방금 넣었는데. 궁금한 건 원래 그 자리에 있던 표가 어떻게 됐느냐다.
 
-[『자바 최적화』 4장](/books/optimizing-java/chapter-04-gc/)에서 어떤 객체가 Old 영역으로 가느냐는 질문에도 많이 읽힌 객체라고 답했다. GC 때마다 살아남아서 가는 건데, 그럼 한 번도 읽히지 않은 객체가 계속 살아남을 수도 있겠다.
-
-아래 코드에서는 `seats` 배열에 표 두 장을 넣어 두고 한 번도 꺼내지 않는다. 한쪽에서 `pair`를 읽으면 다른 쪽 표가 나오게만 해 뒀다.
+표를 두 장 같이 샀다 치자. 첫 번째 표 `a`에서도 `a.pair`로 두 번째 표를 찾을 수 있고 두 번째 표 `b`에서도 `b.pair`로 첫 번째 표를 찾을 수 있게 해 놨다.
 
 ```java
 import java.lang.ref.WeakReference;
@@ -52,11 +50,11 @@ public class Tickets {
 }
 ```
 
-`var a = sell();`에서 `var`를 풀어 쓰면 `WeakReference<Ticket> a`다. `sell()` 안에도 `a`가 있는데 그쪽은 `Ticket`이다.
+`a`를 두 군데다 써 놓고 `var`로 받아서 더 헷갈리게 생겼다. `sell`에서 만든 `a`는 `Ticket`이고 `main`에서 받은 `a`는 `WeakReference<Ticket>`이다.
 
-`sell()`에서 그냥 `return a;`를 하고 `main`에서 GC가 끝난 다음에 `a.pair`를 출력한다고 해 보자. 배열을 다 비워도 다음 줄에서 내가 `a`를 써야 한다. 지워도 되는지 확인하려고 짠 코드 때문에 두 객체를 다 살려 둬야 한다.
+`sell`에서 그냥 `return a;` 하고 GC 끝나고 나서 `a.pair`를 찍겠다고 하면 배열을 다 비우든 말든 표 두 장이 다 필요하다. 표가 없어졌나 확인하겠다고 내가 그 표를 들고 있으니.
 
-그래서 첫 번째 표를 [약한 참조](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/WeakReference.html)에 담아 반환했다. GC가 이 약한 참조를 거쳐야만 표에 닿을 수 있다고 판단하면 그 참조를 비운다. [`a.refersTo(null)`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Reference.html#refersTo(T))은 그때 `true`를 돌려준다. 배열은 0번, 1번 순으로 비우지만 `refersTo`는 두 번 다 첫 번째 표에 걸어 둔 약한 참조를 확인한다.
+그래서 표 대신 [약한 참조](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/WeakReference.html)를 하나 만들어서 돌려받았다. 나중에 GC가 약한 참조로만 닿을 수 있는 객체라고 판단하면 참조를 비워 준다. [`refersTo(null)`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Reference.html#refersTo(T))은 이렇게 비었을 때 `true`다. `i`가 0에서 1로 바뀌면 배열에서 빼는 표만 바뀐다. `println`에서는 줄곧 첫 번째 표를 확인하고 있다.
 
 ```sh
 javac Tickets.java
@@ -64,7 +62,7 @@ java -XX:+UseSerialGC \
   -Xlog:gc::none Tickets
 ```
 
-macOS의 Temurin 25.0.4.1에서 실행한 결과다. Full GC가 끝날 때마다 그 아래에 `refersTo`의 반환값이 한 줄씩 있다. 힙 크기와 시간은 생략했다.
+macOS의 Temurin 25.0.4.1에서 Serial GC로 실행했다. 힙 크기랑 걸린 시간은 생략했다.
 
 ```text
 Using Serial
@@ -74,23 +72,23 @@ GC(1) Pause Full (System.gc()) ...
 true
 ```
 
-`seats[0]`을 비우고 나서도 `false`다. 아직 `seats[1].pair`로 첫 번째 표를 가져올 수 있다. `sell()`에서 `b.pair = a;`를 해 뒀으니까.
+첫 번째는 `false`. `seats[0]`에 넣어 둔 걸 지웠는데도 `seats[1].pair` 하면 고스란히 나온다. 두 번째는 `true`가 나왔다.
 
-`true`가 나온 건 `seats[1]`까지 비운 다음이다. `b.pair`는 여전히 `a`인데, 이제 `b`를 어디서 가져오나. `a.pair`에서 가져오려면 처음에 찾던 `a`가 있어야 한다. 두 표를 만들 때 썼던 지역 변수는 `sell()`이 끝날 때 이미 없어졌다.
+`seats[1]`을 비웠지 `b.pair`까지 `null`로 바꿔 준 적은 없다. 아까처럼 `b.pair`로 가져오면 되는데 이번엔 `b`를 가져올 데가 없다. `b`는 `a.pair`로 가져오면 되는데 그 `a`가 지금 찾고 있는 거다.
 
-## GC 루트
+![배열의 두 번째 칸을 비우기 전과 후. 두 표 사이의 참조는 그대로다.](./couple-seats.svg)
 
-만약 다른 스레드가 `seats[1]`을 미리 꺼내서 잠시 뒤에 쓸 거라면 두 번째도 `false`가 된다. 그 스레드의 스택이나 레지스터에 `b`를 가리키는 참조가 남아 있기 때문이다. 자바 밖에서 [JNI의 강한 전역 참조](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/design.html)로 객체를 들고 있기도 하다. JVM은 이런 참조들을 출발점으로 삼는다. 이게 GC 루트다.
+`sell`에서야 `a`, `b` 하면 둘 다 가져다 쓸 수 있었다. `main`에서 첫 번째 칸을 지우기도 전에 `sell`은 이미 리턴했고 그때 쓴 지역 변수도 없어졌다. 그림에 그린 [강한 참조](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/package-summary.html)만 따라가려면 이제 `Tickets`의 `static` 필드인 `seats`를 거쳐야 한다. 그림 아래쪽에선 배열까지밖에 못 간다.
 
-이 예제에서 두 표로 가는 [강한 참조](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/package-summary.html)를 따라가려면 `Tickets` 클래스의 `static` 필드인 `seats`를 거쳐야 한다. `main`이 실행 중이라 배열 자체는 계속 살아 있다. GC가 처음 만나는 객체에 표시를 하면서 참조를 따라가면 이렇게 된다.
+만약 다른 스레드에서 미리 두 번째 표를 빼다가 나중에 출력할 거라면 얘기가 달라진다. 배열 두 칸이 다 `null`이어도 그 스레드의 스택이나 레지스터에 두 번째 표의 참조가 있으니 첫 번째 표까지 살아 있다. 자바 밖에서 [JNI의 강한 전역 참조](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/design.html)로 잡아 둬도 마찬가지고. GC가 객체를 찾아갈 때 출발점으로 삼는 이런 참조들을 GC 루트라고 한다.
 
-![seats에서 두 표로 이어지는 강한 참조만 그렸다. main에 있는 약한 참조는 생략했다.](./couple-seats.svg)
+[『자바 최적화』 4장](/books/optimizing-java/chapter-04-gc/)에 나오는 Mark and Sweep을 위 그림에 대입하면, 배열에서 `b`로 가서 표시하고 `a`도 표시한다. 그다음 `a.pair`에서 `b`가 또 나오는데 아까 표시해 놨으니 여기서 끝이다. 여기까지가 mark다. 수집할 영역을 훑으면서 표시가 안 된 객체 자리를 다시 쓸 수 있게 하는 게 sweep이다.
 
-위에서는 배열에서 `b`로, `b.pair`에서 `a`로 간다. `a.pair`를 따라가면 아까 표시한 `b`가 또 나온다. 이미 봤으니 더 따라가지 않는다. 아래에서는 배열까지만 표시한다. 두 표가 서로를 참조하는 건 위아래가 똑같다.
+예제에서 쓴 [Serial Full GC 코드](https://github.com/openjdk/jdk25u/blob/jdk-25-ga/src/hotspot/share/gc/serial/serialFullGC.cpp#L697-L738)를 보면 mark를 하고 나서 주소부터 계산한다. 살아 있는 객체들을 한쪽으로 모으느라 옮겨 갈 주소를 구하고, 그 주소로 참조를 고쳐 놓고 옮긴다.
 
-책의 Mark and Sweep에서 여기까지가 mark다. sweep은 수집할 영역을 훑어서 표시가 안 된 객체 자리를 다시 쓸 수 있게 하는 과정이다. 예제에 쓴 [HotSpot의 Serial Full GC](https://github.com/openjdk/jdk25u/blob/jdk-25-ga/src/hotspot/share/gc/serial/serialFullGC.cpp#L697-L738)는 표시를 마친 뒤 살아남은 객체를 옮길 주소를 계산하고, 참조를 고친 뒤 객체를 한쪽으로 모은다.
+## 두 번째도 false가 나올 때
 
-`true`가 찍힌 시점에 약한 참조가 비워진 건 확인했지만 표가 있던 자리를 언제 다시 썼는지는 알 수 없다. 아예 [`System.gc()` 요청](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#gc())을 무시하게 하면 같은 코드에서 결과가 또 달라진다.
+`true`가 찍혀도 약한 참조를 비웠다는 데까지만 알 수 있다. 그 메모리에 다른 걸 갖다 썼는지는 모른다. `false`는 바로 윗줄에 뭐가 찍혔느냐에 따라 읽기가 더 애매해진다.
 
 ```sh
 java -XX:+UseSerialGC \
@@ -104,6 +102,8 @@ false
 false
 ```
 
-이번엔 두 번째도 `false`다. 배열 두 칸을 똑같이 비웠는데 중간에 Full GC를 한 번도 안 했다. 이 출력만 보고 어디선가 두 표를 계속 참조한다고 결론을 내릴 수는 없다.
+똑같이 배열 두 칸을 다 비웠다. 이번엔 [`System.gc()` 요청](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#gc())을 무시하게 했더니 아까 `false`하고 `true` 위에 한 줄씩 있던 `Pause Full`이 둘 다 없다. 두 번째 표를 빼고 나서도 GC를 안 하고 바로 찍었다. 서로 물고 있어서 못 치웠다는 얘기를 하려면 GC라도 한 번 했어야 되는데.
 
-캐시에 넣어 놓고 안 꺼내 보는 건 그림 위쪽에 해당한다. `seats[1].pair`를 실제로 읽은 코드는 위 예제에 한 줄도 없다. 그래도 읽을 수는 있다. 캐시가 살아 있는 동안 이렇게 쓰지 않는 항목을 계속 쌓아 두면 메모리가 샌다.
+자주 쓰는 캐시가 Old에 있길래 [많이 읽혀서 거기로 갔다고 생각했다](/books/keyword-study/02-jvm-gc/). 그런데 위 코드에서 `seats[1].pair`를 실제로 읽은 데는 한 군데도 없다. 이 글에만 몇 번을 썼지.
+
+캐시에 넣고 한 번도 안 꺼내 봐도 캐시가 참조를 들고 있는 한 GC 때마다 살아남는다. 그러다 Old로도 가는 거고. 쓰지도 않는 걸 거기다 계속 쌓아 놓으면 그게 메모리 누수다.

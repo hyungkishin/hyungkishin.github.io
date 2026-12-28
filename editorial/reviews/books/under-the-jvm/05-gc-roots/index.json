@@ -1,6 +1,6 @@
 {
-  "sha256": "9506f8bf1b0f4f2a11ba19442d0e031a5733119ebfd725f7625021ad0c4f38e6",
-  "before": "두 표를 만들 때 썼던 지역 변수는 `sell()`이 끝날 때 이미 없어졌다.",
-  "after": "만약 다른 스레드가 `seats[1]`을 미리 꺼내서 잠시 뒤에 쓸 거라면",
-  "reason": "배열 밖에서 b를 받아 둔 스레드가 있어도 두 번째 결과가 true일까. 배열의 두 칸만 봐서는 빠뜨릴 수 있는 출발점을 스택의 참조로 설명했다."
+  "sha256": "178d01f38c9720685099dca066d7dccb4b96351f1def530c38f9ff0f9a0fd0fb",
+  "before": "표가 없어졌나 확인하겠다고 내가 그 표를 들고 있으니.",
+  "after": "그래서 표 대신 [약한 참조](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/WeakReference.html)를 하나 만들어서 돌려받았다.",
+  "reason": "GC 후에 표를 출력하려고 main에 남겨 둔 참조 하나가 결과를 바꾼다. sell의 반환형을 바꾸면 참조가 비었는지 확인하면서도 표를 계속 살려 두지는 않는다."
 }
