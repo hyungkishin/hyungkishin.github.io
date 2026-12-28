@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="title desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
-  <title id="title">한 번 불렀는데 인라인 기록은 두 줄</title>
+  <title id="title">C1이 main을 컴파일할 때 기록한 두 진입점과 signup 호출 위치</title>
   <desc id="desc">C1이 main의 일반 진입용 코드와 루프 중간에 들어갈 코드를 만들 때 같은 23번 호출을 각각 인라인한다.</desc>
   <style>
     @media screen and (prefers-reduced-motion: no-preference) {

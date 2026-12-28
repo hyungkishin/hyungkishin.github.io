@@ -1,6 +1,6 @@
 ---
-title: "힙을 1기가 늘렸더니 빈칸 백만 개가 400만 바이트 더 먹는다"
-description: "아무것도 안 넣은 Object 배열을 31g와 32g에서 쟀다. 33g에서도 참조를 4바이트로 줄일 수 있었는데, 그랬더니 이번엔 한 칸짜리 배열이 커졌다."
+title: "최대 힙을 32g로 주면 압축 참조를 쓸 수 있을까"
+description: "31g와 33g를 비교하면서 32GB를 넘기면 압축 참조가 꺼진다고 적었다. 정작 32g로 실행했을 때 UseCompressedOops는 이미 false였다."
 date: 2026-12-28
 update: 2026-12-28
 tags:
@@ -10,45 +10,46 @@ tags:
   - Compressed Oops
 ---
 
-[커플석 예제](/books/under-the-jvm/05-gc-roots/)에서 표를 다 취소해도 좌석 배열은 남았다. 그럼 빈자리만 백만 개 만들어 놓으면 얘는 얼마나 먹을까.
+힙이 31GB일 때와 33GB일 때 어느 쪽이 객체를 더 많이 담을 수 있을까. [키워드 학습 4-05번](/books/keyword-study/02-jvm-gc/)에 내가 적어 놓은 답이다.
 
-```java
-new Object[1_000_000]
+> 31GB일 수 있다. 32GB를 넘기면 압축이 꺼져서 참조가 8바이트가 되기 때문이다.
+
+‘넘기면’이라고 써 놨는데 정작 32일 때가 빠져 있다. macOS에서 64비트 Temurin 25.0.4.1로 G1을 쓰고 `-Xmx`를 바꿔 가며 확인한 값이다.
+
+| 최대 힙 | UseCompressedOops |
+| --- | --- |
+| 31g | true |
+| 32g | false |
+| 33g | false |
+
+32g에서도 꺼져 있다. 세 번 다 `-Xms`는 64m였다. 실제로 32기가를 채울 때까지 갈 것도 없이 JVM을 띄울 때 최대 힙을 얼마로 줬느냐에 따라 달라진다.
+
+## 32라는 숫자
+
+[HotSpot에서 oop](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html)는 ordinary object pointer의 약자다. 자바 객체를 가리키는 포인터다. 64비트 주소를 그대로 쓰면 8바이트가 든다. 위에서 `true`였던 31g에서는 객체 배열에 참조 하나를 4바이트로 저장한다.
+
+4바이트는 32비트니까 1바이트씩 주소를 매기면 2³²바이트, 4GiB까지다. 32GiB의 8분의 1이다.
+
+위 JVM의 `ObjectAlignmentInBytes` 값은 8이다. 객체의 시작 주소가 8의 배수라는 얘기다. 기준 주소에서 24바이트 떨어진 곳을 가리키려면 8바이트 단위로는 숫자 3을 저장하면 된다. 25, 26, 27바이트 떨어진 자리에 객체가 시작할 일은 없으니까.
+
+![8바이트로 정렬된 객체의 주소를 계산하는 예. 압축한 값 3에 8을 곱하고 기준 주소를 더한다.](./eight-byte-steps.svg)
+
+이렇게 압축한 참조로 주소를 구할 때 HotSpot은 [값을 왼쪽으로 3비트 밀고 기준 주소를 더한다.](https://github.com/openjdk/jdk25u/blob/jdk-25-ga/src/hotspot/share/oops/compressedOops.inline.hpp) 3비트 미는 게 8을 곱하는 연산이다. 0은 `null`로 따로 처리한다.
+
+여기까지 계산하면 `2³² × 8바이트 = 32GiB`다. 계산대로면 딱 32g까지는 될 것 같은데, [HotSpot이 최대 힙 크기를 구하는 함수](https://github.com/openjdk/jdk25u/blob/jdk-25-ga/src/hotspot/share/runtime/arguments.cpp#L1411-L1442)의 반환식에 뺄셈이 하나 더 있다.
+
+```cpp
+LP64_ONLY(return OopEncodingHeapMax
+  - displacement_due_to_null_page);
 ```
 
-표는 한 장도 안 만들었다. 전부 `null`이다. macOS의 64비트 Temurin 25.0.4.1에서 G1을 쓰고 최대 힙만 바꿔 가며 이 배열의 크기를 쟀다. 단위는 바이트다.
+힙 앞에 널 페이지를 둘 공간이 필요해서 페이지 크기를 힙 정렬 단위에 맞춰 올림한 만큼 뺀다. 32GiB 안에 이 공간과 힙이 같이 들어가야 하니 최대 힙만 32GiB를 달라고 하면 모자란다. 31g와 32g 사이 어디까지 되는지는 위 세 번의 실행으로는 알 수 없다.
 
-| 최대 힙 | Object 백만 칸 | byte 백만 칸 |
-| --- | ---: | ---: |
-| 31g | 4,000,016 | 1,000,016 |
-| 32g | 8,000,016 | 1,000,016 |
-| 33g | 8,000,016 | 1,000,016 |
+## 길이가 1인 배열과 100만인 배열
 
-`byte[]`는 그대로다. 왼쪽도 끝에 붙은 16은 그대로고.
+배열에 들어가는 참조 크기를 보려고 `Object[]`를 썼다. [5편의 `seats`](/books/under-the-jvm/05-gc-roots/)도 두 칸을 다 비우고 나면 각 칸에 `null`이 들어 있다. 그래도 나중에 다른 객체를 가리킬 자리는 두 칸 다 필요하다.
 
-**400만을 백만으로 나누면 딱 4다.** 한 칸에 4바이트씩 더 든다. 도대체 `null`에 뭐가 들었다고..
-
-## 빈칸에 내일은 표가 들어온다
-
-오늘 비어 있어도 내일은 어느 표든 가리킬 수 있어야 한다. 자바 객체 배열은 칸마다 그 참조를 적을 자리를 미리 잡아 둔다. 반면 `byte[]`에는 그 자리에 값 자체가 들어간다.
-
-64비트 주소를 그대로 적으면 8바이트다. 그런데 위 JVM에서 객체 시작 주소는 8바이트 간격으로 정렬돼 있다. 힙의 기준 주소에서 0, 8, 16, 24바이트 떨어진 곳은 객체가 시작할 수 있어도 17바이트 떨어진 곳은 어차피 못 쓴다.
-
-그럼 24라고 쓸 필요가 있나? 세 칸 떨어졌다고 적어 뒀다가 읽을 때 8을 곱하면 되는데.
-
-![기준 주소에서 24바이트 떨어진 객체를 8바이트 단위로 세면 세 칸이다. 참조에 적은 3에 8을 곱하고 기준 주소를 더한다.](./eight-byte-steps.svg)
-
-[HotSpot의 압축 참조](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html)가 이 방법을 쓴다. oop는 ordinary object pointer, 자바 객체를 가리키는 포인터다. 32비트로 칸 번호를 적으면 참조 하나가 4바이트다. 0은 `null`에 쓰고, 나머지는 [칸 번호를 왼쪽으로 3비트 밀어 기준 주소에 더한다](https://github.com/openjdk/jdk25u/blob/jdk-25-ga/src/hotspot/share/oops/compressedOops.inline.hpp). 그림은 이 계산만 보여 주는 예다.
-
-`2³² × 8바이트 = 32 GiB`. 32라는 숫자가 여기서 나온다. 그러면 32g까지는 돼야 하는 거 아닌가?
-
-[HotSpot이 최대 힙을 계산하는 코드](https://github.com/openjdk/jdk25u/blob/jdk-25-ga/src/hotspot/share/runtime/arguments.cpp#L1411-L1442)를 보면 이 범위를 힙에 다 주지 않는다. 힙 앞에 둘 널 페이지에 필요한 공간을 힙 정렬 조건에 맞춰 올림한 뒤 뺀다. 실제로 `-Xmx31g`에서는 `UseCompressedOops`가 켜졌고 32g와 33g에서는 꺼졌다. 31g와 32g 사이에서 정확히 어디까지 되는지는 이 세 번으로 알 수 없다. 32 GiB를 실제로 다 채울 때까지 기다릴 일도 없었다. 시작할 때 준 `-Xms`는 내내 64m였다.
-
-## 저 16을 빼도 되는지부터
-
-배열 크기는 자바 에이전트가 받는 [Instrumentation.getObjectSize](https://docs.oracle.com/en/java/javase/25/docs/api/java.instrument/java/lang/instrument/Instrumentation.html#getObjectSize(java.lang.Object))로 구했다. JVM이 추정한 객체 하나의 크기다. 표까지 채워 넣어도 표 객체들의 크기를 다 더해 주는 메서드는 아니다.
-
-`Slots.java`에 아래 코드를 넣었다. 에이전트가 `main`보다 먼저 실행하는 `premain`에서 길이가 0인 배열과 1인 배열도 같이 쟀다.
+자바 에이전트가 받는 [`Instrumentation`의 `getObjectSize`](https://docs.oracle.com/en/java/javase/25/docs/api/java.instrument/java/lang/instrument/Instrumentation.html#getObjectSize(java.lang.Object))는 JVM이 추정한 객체 하나의 크기를 바이트로 돌려준다. 배열을 넘기면 그 배열이 가리키는 객체들의 크기까지 더하지는 않는다. `Slots.java`의 `main`이 비어 있는 건 그 전에 에이전트의 `premain`에서 다 찍기 때문이다.
 
 ```java
 import java.lang.instrument.*;
@@ -82,8 +83,6 @@ jar cfm slots.jar agent.mf \
   Slots.class
 ```
 
-`-Xmx31g` 자리를 32g, 33g로 바꿔 가며 실행한다. 각 JVM이 큰 주소 공간을 예약하니 여유가 있는 64비트 로컬 환경에서 한 번씩 실행한다.
-
 ```sh
 java -Xms64m -Xmx31g -XX:+UseG1GC \
   -XX:+PrintFlagsFinal \
@@ -94,22 +93,21 @@ grep UseCompressedOops sizes.log
 tail -4 sizes.log
 ```
 
-31g에서 정렬 단위는 8, `UseCompressedOops`는 `true`였다. 맨 아래 네 줄은 이렇다.
+가상 주소 공간을 크게 예약하니 여유가 있는 64비트 환경에서 하나씩 실행한다. `-Xmx31g`를 32g, 33g로 바꿔 가며 출력한 `Object[]` 크기다. 32g와 33g는 네 줄이 다 같아서 같이 적었다. 단위는 바이트다.
 
-```text
-16
-24
-4000016
-1000016
-```
+| 배열 길이 | 31g | 32g와 33g |
+| --- | ---: | ---: |
+| 0 | 16 | 16 |
+| 1 | 24 | 24 |
+| 100만 | 4,000,016 | 8,000,016 |
 
-잠깐. 첫 줄에서 둘째 줄로 가면 딱 한 칸 늘었는데 8바이트나 늘었다. 한 칸에 4바이트라며?
+`Object[1]` 크기에서 `Object[0]` 크기를 빼면 참조 하나의 크기가 나올 것 같은데, 압축을 했든 안 했든 셋 다 8바이트다.
 
-빈 배열 16바이트에 참조 하나를 더하면 20이다. 다음 객체도 8바이트 경계에서 시작하려면 4바이트를 더 비워야 한다. 그래서 24다. 백만 칸은 400만 자체가 8로 나누어떨어진다. 한 칸 대신 백만 칸에서 차이를 보니 그제야 참조 하나 크기가 보인다.
+길이가 백만인 배열에서 빈 배열 크기 16을 빼면 31g에서는 400만, 32g와 33g에서는 800만이 남는다. 백만으로 나눠 보니 여기서야 4바이트와 8바이트로 갈린다. 마지막에 같이 찍은 `byte[1_000_000]`은 각 칸에 1바이트짜리 값을 그대로 넣으니 셋 다 1,000,016바이트였다.
 
-## 8을 곱해서 모자라면 16을 곱하면 되잖아
+그림에서 24바이트 떨어진 곳을 3으로 표시할 수 있었던 건 객체가 8바이트 단위로 시작해서였다. 배열 바로 다음에 만들 객체도 마찬가지다. 31g에서 한 칸짜리 배열은 16에 4를 더하면 20이라 24까지 4바이트를 비워 둬야 한다. 33g에서는 참조가 8바이트라 그 자리를 다 쓴다. 백만 칸이면 400만 바이트가 8로 나누어떨어져서 남는 자리가 없다.
 
-33g에서 이번엔 정렬 단위만 16바이트로 바꿨다.
+33g에서도 정렬 단위를 16바이트로 바꾸면 32비트로 가리킬 수 있는 범위가 두 배가 된다. 똑같은 네 배열을 이 옵션으로 다시 보면 아까까지 차이가 없던 두 번째 줄도 달라진다.
 
 ```sh
 java -Xms64m -Xmx33g -XX:+UseG1GC \
@@ -121,7 +119,7 @@ grep UseCompressedOops aligned.log
 tail -4 aligned.log
 ```
 
-`UseCompressedOops`가 다시 `true`다.
+`UseCompressedOops`가 `true`로 바뀌었다.
 
 ```text
 16
@@ -130,6 +128,6 @@ tail -4 aligned.log
 1000016
 ```
 
-한 칸이 가리키는 간격을 두 배로 늘렸으니 33g에도 32비트 번호가 통한다. 덕분에 백만 칸짜리 배열에서 400만 바이트를 아꼈다. 그런데 두 번째 줄을 보자. 20바이트 다음의 16바이트 경계는 32다.
+참조는 다시 4바이트가 됐다. 이번엔 20바이트 다음의 16바이트 경계가 32라서 한 칸짜리 배열에 빈 공간이 12바이트나 생긴다.
 
-빈 좌석 백만 개를 배열 하나로 만들 거면 반갑다. 한 칸짜리 배열 백만 개로 만들어 뒀으면? 33g에 기본 정렬일 때 하나에 24바이트였으니, **정렬을 16바이트로 바꾸고 오히려 800만 바이트를 더 쓴다.** 배열들만 센 계산이다. 힙을 더 주면 표가 몇 장 더 들어가느냐는 질문에는 좌석을 어떻게 만들어 뒀는지부터 봐야겠다.
+33g에서 `Object[1_000_000]` 하나만 보면 정렬을 바꿔서 400만 바이트를 아꼈다. 같은 백만 칸을 `Object[1]` 백만 개로 만들었다면 하나에 24바이트씩이던 게 32바이트씩이니 배열만 800만 바이트가 더 든다는 계산이 나온다.
