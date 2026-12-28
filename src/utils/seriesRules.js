@@ -48,6 +48,10 @@ const SERIES_RULES = [
       "/books/under-the-jvm/01-false-sharing/",
       "/books/under-the-jvm/02-alu/",
       "/books/under-the-jvm/03-blocking-io/",
+      "/books/under-the-jvm/04-loop-inlining/",
+      "/books/under-the-jvm/05-gc-roots/",
+      "/books/under-the-jvm/06-gc-cpu/",
+      "/books/under-the-jvm/07-compressed-oops/",
     ],
   },
   {

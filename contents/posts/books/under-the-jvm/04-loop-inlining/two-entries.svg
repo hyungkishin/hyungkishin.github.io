@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="title desc" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="title">한 번 불렀는데 인라인 기록은 두 줄</title>
+  <desc id="desc">C1이 main의 일반 진입용 코드와 루프 중간에 들어갈 코드를 만들 때 같은 23번 호출을 각각 인라인한다.</desc>
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .osr { animation: highlight 6s ease-in-out infinite; }
+      .entry { animation: highlight 6s 2.5s ease-in-out infinite; }
+      @keyframes highlight { 0%, 40%, 100% { stroke-width: 1.5; } 15%, 26% { stroke-width: 4; stroke: #2563eb; } }
+    }
+  </style>
+  <rect x="1" y="1" width="498" height="308" rx="18" fill="#fff" stroke="#cbd5e1"/>
+  <g fill="#334155" text-anchor="middle" font-size="19" font-weight="600">
+    <text x="250" y="37" font-size="21">main의 바이트코드</text>
+    <rect x="104" y="53" width="292" height="46" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="250" y="83">23번에서 signup 호출</text>
+    <path d="M250 99V121H132V151 M250 121H368V151" fill="none" stroke="#64748b" stroke-width="2"/>
+    <path d="M126 146l6 9 6-9 M362 146l6 9 6-9" fill="#64748b"/>
+    <rect class="osr" x="22" y="160" width="220" height="124" rx="13" stroke="#93c5fd" stroke-width="1.5" fill="#eff6ff"/>
+    <rect class="entry" x="258" y="160" width="220" height="124" rx="13" stroke="#93c5fd" stroke-width="1.5" fill="#eff6ff"/>
+    <text x="132" y="191" fill="#1e40af">4번에서 진입</text>
+    <text x="368" y="191" fill="#1e40af">처음부터 진입</text>
+    <text x="132" y="220" font-size="18">% main @ 4</text>
+    <text x="368" y="220" font-size="18">main</text>
+    <path d="M39 235H225 M275 235H461" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="132" y="263" fill="#1e40af">@ 23 signup inline</text>
+    <text x="368" y="263" fill="#1e40af">@ 23 signup inline</text>
+  </g>
+</svg>
