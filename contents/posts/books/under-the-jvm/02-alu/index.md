@@ -1,6 +1,6 @@
 ---
-title: "ALU는 어떤 연산을 할까"
-description: "sum & 0xFF로 하위 8비트를 남기고 왼쪽으로 두 칸 민다. 바이트코드로는 iand와 ishl인데 arm64에는 둘을 한 번에 할 수 있는 UBFIZ가 있다."
+title: "자바의 if문이 맥에서 csel이 되기까지"
+description: "ALU가 하는 일을 보려고 덧셈에 AND와 시프트, 비교를 붙였다. 크면 리턴하라고 썼는데 javap에는 작거나 같을 때 건너뛰는 명령이 나왔다."
 date: 2026-12-08
 update: 2026-12-08
 tags:
@@ -9,97 +9,132 @@ tags:
   - JIT
 ---
 
-`sum & 0xFF`로 하위 8비트만 남긴 뒤 `<< 2`로 두 칸 민다. `javap`로 보면 `iand` 따로 `ishl` 따로인데, arm64에는 이 두 가지를 한 번에 하는 `UBFIZ`라는 명령이 있다.
-
-『Optimizing Cloud Native Java』 7장에 나오는 ALU는 CPU 안에서 정수의 덧셈과 뺄셈 같은 산술 연산, AND와 OR 같은 논리 연산을 한다. 비트를 미는 시프트도 하고 두 값을 비교하기도 한다. `&`하고 `<<`에 덧셈 하나, `if` 하나만 보태면 네 가지를 다 써 볼 수 있겠다.
-
-## 자바 한 줄은 먼저 바이트코드가 된다
+`mix(256, 1)`하고 `mix(253, 4)`는 둘 다 4가 나온다. 하나는 `return shifted;`에서 나오고 하나는 맨 밑에 있는 `return b;`까지 간다.
 
 ```java
 static int mix(int a, int b) {
-    int sum = a + b;           // 산술
-    int masked = sum & 0xFF;   // 논리
-    int shifted = masked << 2; // 시프트
-    if (shifted > b) {         // 비교
+    int sum = a + b;
+    int masked = sum & 0xFF;
+    int shifted = masked << 2;
+    if (shifted > b) {
         return shifted;
     }
     return b;
 }
 ```
 
-`javac`는 이 메서드를 JVM 명령으로 바꾼다. JVM 명세 6장의 명령 정의대로라면 연산 하나에 명령 하나씩 대응한다. 두 `int`를 더하는 `iadd`, 비트 AND인 `iand`, 왼쪽 시프트 `ishl`, 그리고 `if (shifted > b)`는 조건을 뒤집어 "작거나 같으면 건너뛴다"는 `if_icmple`이 된다. `javap -c`로 클래스 파일을 열면 아래 같은 줄이 보여야 한다.
+둘 다 합이 257이다. 16진수로 쓰면 `0x101`. 여기에 `0xFF`를 대고 AND를 하면 앞에 있는 1이 떨어져 나가고 맨 뒤에 있는 1만 남는다. 그걸 왼쪽으로 두 칸 밀었으니 `shifted`가 4다. 처음엔 4가 1보다 크니까 그대로 리턴하고, 두 번째는 4가 4보다 크진 않으니 밑으로 내려가서 또 4를 리턴한다.
+
+『Optimizing Cloud Native Java』 7장에서 CPU 안에 있는 ALU(Arithmetic Logic Unit)가 하는 일을 읽고 덧셈, 비트 연산, 시프트하고 비교를 한 메서드에다 써 봤다. `Mix` 클래스 안에 넣고 `javac Mix.java`, `javap -c Mix`로 열었다.
 
 ```text
    2: iadd
    ...
    8: iand
-   ...
+   9: istore_3
+  10: iload_3
+  11: iconst_2
   12: ishl
    ...
   18: if_icmple     24
+  21: iload         4
+  23: ireturn
+  24: iload_1
+  25: ireturn
 ```
 
-여기까지는 아직 JVM이라는 가상의 기계를 위한 명령이다. JVM 명세의 `iadd`는 피연산자 스택에서 값 두 개를 꺼내 더한 값을 다시 올린다고 정의된다. 실제 CPU에는 피연산자 스택이 없다. CPU의 ALU가 받는 건 레지스터를 다루는 기계어다.
+`iadd`, `iand`, `ishl`까지는 순서대로 잘 나왔다. 그다음에 `le`면 less than or equal인데 나는 크다고 썼다.
 
-## 기계어에서는 한 줄이 꼭 한 명령이 되지 않는다
+24번이 어디냐면 `iload_1`, 두 번째 인수로 받은 `b`를 꺼내는 데다. 작거나 같으면 여기로 가라고 해 놔야 큰 것만 21번으로 내려간다. `mix(253, 4)`가 딱 저 24번으로 건너뛰는 경우다. ( 21번 `iload` 옆에 4는 또 값이 4라는 얘기가 아니고 `shifted`를 넣어 둔 지역 변수 번호다. )
 
-인터프리터는 바이트코드를 하나씩 읽어 그때그때 기계어를 실행한다. 자주 불리는 메서드는 JIT이 통째로 기계어로 컴파일한다. 그때 C2는 바이트코드를 한 줄씩 옮기지 않고, 메서드 전체를 보고 CPU에 맞는 명령을 고른다.
+## iand하고 ishl 사이
 
-arm64에서 위 메서드에 대응할 수 있는 명령을 Arm의 A64 명령어 정의에서 찾아 짝지으면 이렇다.
+JVM 명세대로 `iand`를 하면 피연산자 스택에서 257하고 255를 꺼내 AND 한 값 1을 올린다. `istore_3`로 그걸 `masked`에 넣었다가 바로 다음 줄 `iload_3`에서 도로 꺼낸다. 그 뒤에 2를 올리고 `ishl`을 한다.
 
-| 자바 | 바이트코드 | arm64에서 대응할 수 있는 명령 | ALU 연산 |
-| --- | --- | --- | --- |
-| `a + b` | `iadd` | `ADD` | 산술 |
-| `& 0xFF`, `<< 2` | `iand`, `ishl` | `UBFIZ` 하나 | 논리와 시프트 |
-| `shifted > b` | `if_icmple` | `CMP` | 비교 |
-| `if`의 두 갈래 | `ireturn` 두 개 | `B.cond` 분기 또는 `CSEL` | 비교 결과 쓰기 |
+자바에선 중간에 `masked`라고 이름까지 붙여 놨는데 정작 저 1을 갖다 쓰는 데는 한 군데밖에 없다. 앞뒤를 붙여 쓰면 `(sum & 0xFF) << 2`다. arm64 명령 중에 하위 몇 비트를 어디서부터 집어넣을지 한꺼번에 주는 `UBFIZ`가 있다. 나머지는 다 0으로 채워 준다.
 
-![자바의 a + b는 iadd를 거쳐 ADD로, sum & 0xFF와 masked << 2는 iand와 ishl을 거쳐 UBFIZ 한 명령으로, shifted > b는 if_icmple을 거쳐 CMP로 이어진다. 각각 ALU의 산술, 논리와 시프트, 비교 연산을 쓴다. arm64 칸은 대응할 수 있는 명령의 예이고 실제로 어떤 명령이 나올지는 JIT이 정한다.](./java-to-alu.svg)
+![자바 식과 바이트코드, arm64에서 쓸 수 있는 명령을 나란히 놓았다. iand와 ishl 두 줄에 UBFIZ 하나가 걸쳐 있다.](./java-to-alu.svg)
 
-`UBFIZ`(Unsigned Bitfield Insert in Zeros)는 원본 값의 하위 몇 비트를 떼어 내서, 나머지를 0으로 채운 결과의 지정한 위치에 넣는다. 하위 8비트를 떼어 2비트 왼쪽에 놓으면 `(sum & 0xFF) << 2`와 같은 값이 된다. 바이트코드 두 줄이 명령 하나가 될 수 있다는 뜻이다.
+그림 오른쪽은 명령어 뜻을 보고 짝지은 거다. 인터프리터가 바이트코드를 하나씩 읽어 실행할 때하고, HotSpot의 JIT 컴파일러가 `mix`를 기계어로 만들어 놨을 때하고는 사정이 다르다. C2까지 가서 뭘 골랐는지 보려고 `Mix` 안에 `main`을 넣었다.
 
-`CMP`도 흥미롭다. A64 정의에서 `CMP`는 결과를 버리는 뺄셈(`SUBS`)의 별칭이다. 두 값을 빼고 그 결과로 조건 플래그만 남긴다. 비교가 ALU의 뺄셈을 빌려 쓰는 셈이다. 남은 플래그는 다음 명령이 읽는다. 플래그를 보고 점프하면 `B.cond`이고, 플래그를 보고 두 레지스터 중 하나를 고르면 `CSEL`(Conditional Select)이다.
+```java
+public static void main(
+    String[] args) {
+  System.out.println(mix(256, 1));
+  System.out.println(mix(253, 4));
+  long total = 0;
+  for (int i = 0;
+       i < 2_000_000; i++)
+    total += mix(i, i % 1000);
+  System.out.println(total);
+}
+```
 
-`CSEL`은 점프가 없다. 점프가 없으면 분기 예측이 틀릴 일도 없다. 분기 예측이 틀리면 파이프라인에 미리 넣어 둔 명령을 버리고 다시 채워야 한다는 걸 떠올리면, 결과를 고르기만 하면 되는 `if`는 `CSEL`이 유리해 보인다. 그런데 C2가 언제 분기를 남기고 언제 `CSEL` 같은 조건부 선택으로 바꾸는지는 확인하지 못했다. 관련 있어 보이는 플래그는 있다.
+`-XX:+PrintAssembly`를 주면 다른 메서드까지 다 나온다. `-XX:+UnlockDiagnosticVMOptions`를 앞에 줘야 쓸 수 있는 옵션이다. 여기선 `CompileCommand`로 `Mix::mix`만 골라 찍었다.
+
+```sh
+javac Mix.java
+java -Xbatch \
+  -XX:+UnlockDiagnosticVMOptions \
+  -XX:+PrintCompilation \
+  -XX:CompileCommand=print,Mix::mix \
+  Mix > mix.log 2>&1
+```
+
+맥(arm64), Temurin 25.0.4.1에서 나온 첫 컴파일은 C1이었다. 밑에 4단계 `Compiled method (c2)`까지 내려가도 `ADD`고 뭐고 글자가 안 보인다. 앞에 경고가 하나 있었다.
+
+```text
+Loading hsdis library failed
+```
+
+기계어를 읽어서 명령어 이름으로 풀어 주는 [hsdis](https://github.com/openjdk/jdk/blob/jdk-25%2B36/src/utils/hsdis/README.md)가 따로 필요했다. OpenJDK를 빌드할 때 Capstone이나 LLVM, GNU binutils 중 하나를 골라 `make build-hsdis`, `make install-hsdis`로 붙이는 방법이 있다.
+
+기계어 자체는 이미 찍혀 있다. C2 쪽에서 아래 네 덩어리를 떼어 냈다. 첫 줄 맨 끝하고 다음 줄 첫 세 개다.
+
+```text
+2b00 020b | 6a1d 1e53 | 5f01 026b | 40c1 821a
+```
+
+## 6a1d 1e53
+
+두 번째 것만 보면 메모리에 `6a 1d 1e 53` 순으로 들어 있다. 리틀엔디언이라 32비트짜리 수로 읽으면 `0x531e1d6a`다. 바이트를 그대로 쓸 거면 뒤집을 필요가 없다. `mix.s` 파일에다 순서대로 넣고 Xcode 명령줄 도구로 풀었다.
+
+```text
+.text
+.byte 0x2b,0x00,0x02,0x0b
+.byte 0x6a,0x1d,0x1e,0x53
+.byte 0x5f,0x01,0x02,0x6b
+.byte 0x40,0xc1,0x82,0x1a
+```
+
+```sh
+clang -c mix.s -o mix.o
+xcrun llvm-objdump -d mix.o
+```
+
+```text
+0: 0b02002b  add    w11, w1, w2
+4: 531e1d6a  ubfiz  w10, w11, #2, #8
+8: 6b02015f  cmp    w10, w2
+c: 1a82c140  csel   w0, w10, w2, gt
+```
+
+`add`에서 `w1`하고 `w2`를 더해서 `w11`에 넣었다. 처음에 쓴 두 쌍의 수를 여기에 대입해 보면 둘 다 257이다. 바로 밑에서 `w11`의 끝 8비트를 떼다가 `w10`의 2번 비트부터 넣는다. `#2`하고 `#8`이 그거다. `masked`에 들어갈 1은 따로 구경할 새도 없이 `w10`이 벌써 4다.
+
+`cmp`는 뺄셈 명령 `SUBS`의 별칭이다. `w10`에서 `w2`를 빼고 뺀 값은 버린다. 이때 남긴 조건 플래그를 맨 밑의 `csel`이 보고 큰 경우엔 `w10`을, 나머지는 `w2`를 골라 `w0`에 넣는다. 처음에 자바에다 쓴 `>`가 여기 와서 도로 `gt`로 나왔다.
+
+저 비교만 떼어 놓으면 `AtomicInteger.compareAndSet`에도 compare가 있다. 그런데 `cmp` 해 놓고 값이 같으면 메모리에 쓰겠다고 그다음 줄에 따로 적으면 그사이 다른 코어에서 바꿀 수 있다. CAS는 비교해서 바꾸는 데까지 원자적으로 해야 한다. ALU에서 두 수를 빼는 것만으로는 안 된다.
+
+## 뒤에 200만 번을 더 부른 이유
+
+처음 두 번만 호출했으면 `if`의 양쪽은 다 타 봐도 C2로 컴파일한 `mix`를 못 봤을 거다. 뒤에 200만 번 더 부를 때는 `b`에 0부터 999까지 돌아가며 넣었다. 이때 만든 코드엔 저 `if` 때문에 어디로 건너뛰는 명령이 없다.
+
+`cmp` 다음에 조건에 따라 점프하는 `B.cond`가 왔다면 CPU가 그다음에 실행할 쪽을 잘못 짚어서 미리 하던 일을 버릴 수도 있다. 여기선 `csel`로 값만 골랐다. 다른 입력으로 돌려도 C2가 매번 이렇게 만들어 줄까?
 
 ```bash
 java -XX:+PrintFlagsFinal -version | grep -i -E "ConditionalMove|CMove"
 ```
 
-`ConditionalMoveLimit`과 `UseCMoveUnconditionally`가 나온다. 이름만 보면 조건부 이동을 얼마나, 언제 쓸지 정하는 값이다. 이 값들이 어떤 조건에서 어떻게 쓰이는지는 C2 소스를 읽어야 알 수 있는데, 거기까지는 가지 못했다. C2가 실행 중에 모은 프로파일, 그러니까 메서드마다 쌓인 분기별 실행 횟수를 보고 코드를 고른다는 건 알고 있다. 그러니 같은 메서드라도 들어오는 값의 분포가 다르면 다른 기계어가 나올 수 있다는 짐작까지만 해 둔다.
+`ConditionalMoveLimit`하고 `UseCMoveUnconditionally`가 나오긴 한다. C2가 어느 때 분기를 남기고 어느 때 조건부 선택으로 바꾸는지, 그때 이 값들이 어떻게 쓰이는지까지는 확인하지 못했다.
 
-## 그 기계어를 보려면 무엇이 필요할까
-
-위 표의 arm64 칸은 명령어 정의를 보고 내가 짝지은 것이다. JIT이 실제로 무엇을 만들었는지는 JVM에게 출력하게 해야 안다.
-
-```bash
-java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly Mix
-```
-
-`PrintAssembly`는 진단용 플래그라서 `-XX:+UnlockDiagnosticVMOptions`를 먼저 줘야 한다. 순서도 지켜야 한다. 잠금 해제 플래그가 뒤에 오면 JVM이 뜨지 않는다.
-
-플래그를 제대로 줘도 사람이 읽을 어셈블리가 나오려면 hsdis라는 디스어셈블러 라이브러리가 있어야 한다. OpenJDK 소스의 `src/utils/hsdis/README.md`는 hsdis가 HotSpot과 따로 빌드된다고 하고, 빌드 백엔드로 Capstone, LLVM, GNU binutils 셋 중 하나를 고르게 한다. JDK 소스를 configure할 때 `--with-hsdis=capstone`처럼 백엔드를 정하고 `make build-hsdis`와 `make install-hsdis`로 만든다. 배포판 JDK를 받아 쓰는 사람이라면 이 라이브러리를 따로 구해 JVM이 찾는 경로에 둬야 한다는 뜻이다.
-
-hsdis가 없으면 JVM은 라이브러리를 불러오지 못했다는 경고를 찍고, 기계어를 16진수로만 출력한다. 이 16진수를 다른 역어셈블러(macOS라면 Xcode 명령줄 도구의 `llvm-objdump`)로 풀 수도 있다. 그때는 바이트 순서를 조심한다. A64 명령은 메모리에 리틀엔디언으로 놓이니, 출력이 메모리 순서대로 바이트를 묶어 찍었다면 4바이트를 뒤집어야 올바른 명령 워드가 된다. 뒤집지 않고 넣으면 엉뚱한 명령이나 알 수 없는 명령으로 풀린다.
-
-전체 출력이 너무 많으면 메서드 하나만 고른다.
-
-```bash
-java -XX:+UnlockDiagnosticVMOptions -XX:CompileCommand=print,Mix::mix Mix
-```
-
-이때 메서드가 충분히 불려 C2까지 컴파일됐는지도 본다. 호출이 적으면 C1 결과만 찍히는데, C1 코드는 다음 단계 컴파일을 위해 호출과 분기 횟수를 세는 코드가 섞여 있어서 ALU 명령을 찾기가 어렵다. `-XX:+PrintCompilation` 출력에서 tier가 4인 줄이 있어야 C2 결과다.
-
-## CAS의 compare도 ALU일까
-
-`AtomicInteger.compareAndSet`의 compare는 비교다. 그렇다고 CAS가 ALU만으로 끝나지는 않는다. 메모리에 있는 값을 다른 코어가 끼어들지 못하게 읽고 비교하고 바꾸는 원자 명령이라서, 캐시 일관성 장치까지 함께 움직인다. ALU는 그중 값을 비교하는 부분을 맡는다고 이해하고 있다. 원자 명령이 내부에서 어떻게 나뉘는지는 CPU 설계 문서의 영역이라 여기서 멈춘다.
-
-## 운영에서 ALU를 신경 쓸 일이 있을까
-
-거의 없다. 덧셈 하나, 시프트 하나는 CPU에서 가장 싼 일에 속한다. 서비스의 응답 시간은 대부분 메모리를 기다리거나 I/O를 기다리는 데서 나오지, ALU가 바빠서 늦어지지 않는다. 비트 연산으로 바꿔 쓰는 식의 손 최적화보다 코드 가독성을 먼저 본다. 위 표처럼 명령을 고르는 일은 JIT이 한다.
-
-예외는 같은 계산을 쉬지 않고 수억 번 도는 뜨거운 루프다. 압축, 해시, 이미지 처리 같은 코드다. 이런 루프에서 결과가 매번 바뀌는 `if`가 있다면 분기 예측 실패가 쌓일 수 있다. 그때 처음 할 일은 코드를 비틀어 분기를 없애는 게 아니라, JIT이 실제로 무엇을 만들었는지 보는 것이다. 위의 `PrintAssembly`나 JMH의 `perfasm` 프로파일러가 그 도구다. 둘 다 디스어셈블러가 필요하니 hsdis를 갖추는 비용부터 치러야 한다.
-
-그리고 C2가 프로파일을 보고 코드를 고른다면, 벤치마크 입력도 운영에서 들어오는 값과 비슷하게 넣어야 한다. 테스트 데이터의 분기 비율이 운영과 다르면 운영과 다른 기계어를 재는 셈이 된다.
-
-C2가 분기 대신 조건부 선택을 고르는 조건은 소스를 읽어 다시 정리하려고 남겨 둔다.
+예를 들어 `b`에 1024만 넣어 주면 하위 8비트를 다 켜고 두 칸을 밀어 봐야 1020이다. 천만 번을 불러도 `return shifted;`를 한 번도 안 탄다. HotSpot이 실행하면서 모은 분기 횟수부터 달라진다. JMH에 `perfasm`을 붙여 봐도 그건 `b`에 1024만 줬을 때의 기계어다.

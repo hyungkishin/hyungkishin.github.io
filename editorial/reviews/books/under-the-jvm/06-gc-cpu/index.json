@@ -1,6 +1,6 @@
 {
-  "sha256": "2a0243305b1aeceeb48cf68e821bb171c28d3273c54228e4831ec2f20d1344e1",
-  "before": "그 안에 두 번 멈춘 시간도 있고 애플리케이션이 돌 수 있던 시간도 있다.",
-  "after": "그래서 멈춘 시간을 더하려면",
-  "reason": "1.384ms가 적힌 마지막 줄까지 합치면 Remark와 Cleanup을 두 번 센다. 같은 GC 번호에서도 어느 두 줄만 가져올지 먼저 짚었다."
+  "sha256": "cdf9f9c30ad567e396e78aac7054452dae6d3d89dc62f1d32c8a0cee711fcef6",
+  "before": "그 일은 커널에서 해 준다.",
+  "after": "다른 프로세스가 CPU 쓴 건 찾을 수가 없다.",
+  "reason": "GC 도중 커널에서 CPU를 쓸 수 있어도 vmstat의 sy에는 모든 프로세스가 들어간다. 같은 구간에서 JVM 스레드를 따로 보는 pidstat이 필요한 이유다."
 }

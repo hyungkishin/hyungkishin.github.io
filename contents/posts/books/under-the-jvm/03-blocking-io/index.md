@@ -1,6 +1,6 @@
 ---
-title: "blocking I/O는 왜 blocking이 될까"
-description: "소켓 read()에서 데이터가 오기를 기다리는데 jstack에는 RUNNABLE, 리눅스의 /proc에는 S로 나온다. 이 스레드가 아무리 많아도 vmstat의 b가 0일 수 있다."
+title: "소켓 read에서 자고 있는데 jstack엔 RUNNABLE"
+description: "소켓을 기다리는 스레드는 vmstat의 b를 보면 된다고 생각했다. 이 숫자에 누가 들어가는지 찾아보니 read에서 잠든 스레드가 빠져 있었다."
 date: 2026-12-08
 update: 2026-12-08
 tags:
@@ -10,13 +10,21 @@ tags:
   - 가상 스레드
 ---
 
-소켓에서 데이터가 오길 기다리는 것도 I/O 대기니까 `vmstat`의 `b`에 잡힐 줄 알았다. 그런데 `read()`에서 자는 스레드가 수천 개여도 `b`는 0일 수 있다.
+DB에 쿼리를 날리고 한참 동안 응답이 안 온다고 하자. 아래 세 줄 중에 두 번째 줄에 걸려 있을 거다.
 
-게다가 리눅스에서 `/proc`을 열어 보면 `S (sleeping)`인 스레드가 `jstack`에는 `RUNNABLE`로 나온다. 자바에서 `read()`를 부른 다음 어디서 잠들길래 JVM은 자고 있는 줄도 모를까?
+```java
+String request = readLine(in);
+Row row = db.query(request);
+write(out, render(row));
+```
 
-## 막기로 정한 건 JVM이 아니다
+리눅스에서 DB 드라이버가 TCP 소켓의 `InputStream.read`로 응답을 읽는 경우다. 스레드 덤프를 떠 보면 맨 위에 `SocketDispatcher.read0`이 있고 상태는 `RUNNABLE`일 수 있다. [나는 이런 스레드가 얼마나 밀렸는지 `vmstat`의 `b`하고 `wa`를 보면 된다고 했다](/books/keyword-study/03-jit-hardware/). 소켓에서 기다리는 것도 I/O 대기니까.
 
-`read(2)` 매뉴얼의 오류 항목에 답이 있다.
+`vmstat` 매뉴얼에 `b`는 I/O가 끝나길 기다리며 막힌 프로세스 수라고 돼 있다. 그 숫자를 어디서 갖고 오나 봤더니 `/proc/stat`의 `procs_blocked`다. 이걸 찍는 `fs/proc/stat.c`까지 가면 함수 이름이 `nr_iowait()`다. 커널에서 잠들 때 iowait 표시를 해 놔야 여기에 들어간다.
+
+## read가 리턴을 못 한 데까지
+
+`read(2)` 매뉴얼에 기다린다는 얘기가 오류 항목에 있다.
 
 ```text
 EAGAIN or EWOULDBLOCK
@@ -24,9 +32,9 @@ EAGAIN or EWOULDBLOCK
        marked nonblocking (O_NONBLOCK), and the read would block.
 ```
 
-파일 디스크립터(fd)에 `O_NONBLOCK`이 붙어 있으면, 읽을 데이터가 없을 때 `read`는 기다리지 않고 `EAGAIN`을 돌려준다. 붙어 있지 않으면 "read would block" 상황에서 정말로 block한다. 막을지 말지는 커널이 fd 플래그 하나를 보고 정한다.
+읽을 게 없어서 기다려야 하는데 소켓에 `O_NONBLOCK`을 켜 놨으면 `read`가 바로 실패하고 `errno`에 `EAGAIN`이나 `EWOULDBLOCK`이 들어간다. 자바에서 `SocketChannel.configureBlocking(false)` 해 놓고 읽을 게 없을 때 `read`가 0을 돌려주는 경우다. ( 소켓이 닫혀서 더 읽을 게 없는 경우는 빼고. )
 
-자바 쪽에서는 `SocketChannel.configureBlocking(false)`가 이 플래그를 켠다. 그러면 데이터가 없는 소켓을 읽어도 `read`가 바로 0바이트를 돌려준다. 그럼 평범한 `Socket.getInputStream().read()`는 어느 쪽일까? JDK 25의 `NioSocketImpl`이 읽기 전에 소켓 모드를 정한다.
+평소에 `Socket`으로 읽을 때도 저걸 켜나 싶어서 JDK 25의 `NioSocketImpl`을 봤다. `implRead`에서 읽기 직전에 이 메서드를 부른다. 중간에 `assert` 한 줄은 뺐다.
 
 ```java
 private void configureNonBlockingIfNeeded(FileDescriptor fd, boolean timed)
@@ -40,11 +48,9 @@ private void configureNonBlockingIfNeeded(FileDescriptor fd, boolean timed)
 }
 ```
 
-타임아웃을 걸지 않았고 플랫폼 스레드라면 소켓을 blocking 그대로 둔다. 그 상태에서 네이티브 메서드 `SocketDispatcher.read0`이 커널의 `read`를 부르고, 데이터가 없으면 커널이 스레드를 재운다.
+처음 만든 소켓으로 플랫폼 스레드가 타임아웃도 안 주고 읽으면 `if` 안에 들어갈 일이 없다. 그대로 `tryRead`에서 [`SocketDispatcher.read0`](https://github.com/openjdk/jdk/blob/jdk-25%2B36/src/java.base/unix/native/libnio/ch/SocketDispatcher.c)을 거쳐 리눅스의 `read`를 부른다. DB에서 아직 한 바이트도 안 보냈으니 수신 큐가 비어 있다.
 
-## 커널은 어디서 재울까
-
-리눅스에서 TCP 소켓의 `read`는 `tcp_recvmsg`까지 내려가 수신 큐를 본다. 큐가 비었으면 `net/core/sock.c`의 `sk_wait_data`로 들어간다.
+TCP 쪽 `tcp_recvmsg`를 따라 내려가면 `sk_wait_data`를 부르는 데가 나온다. [리눅스 6.12의 `net/core/sock.c`](https://github.com/torvalds/linux/blob/v6.12/net/core/sock.c)에서 일부만 가져왔다.
 
 ```c
 int sk_wait_data(struct sock *sk, long *timeo, const struct sk_buff *skb)
@@ -59,7 +65,9 @@ int sk_wait_data(struct sock *sk, long *timeo, const struct sk_buff *skb)
 }
 ```
 
-`add_wait_queue`가 이 스레드를 소켓의 대기 큐에 건다. 그다음 `sk_wait_event`가 수신 큐의 마지막 패킷이 아까 본 것과 달라졌는지 본다. 같으면 새 데이터가 없다는 뜻이다. 이 매크로는 `include/net/sock.h`에 있다.
+여기서 큐가 두 개 나온다. `sk_receive_queue`에 들어가는 건 DB가 보내 준 데이터고, `add_wait_queue`로 `sk_sleep(sk)` 쪽에 등록한 건 지금 읽고 있는 스레드다. 데이터가 오면 깨워 달라고.
+
+이미 비어 있는 걸 보고 왔는데 바로 밑에서 `skb_peek_tail`로 수신 큐 끝을 또 본다. 그사이 들어오면 잘 필요가 없으니까. 저 비교식을 넘겨받은 `include/net/sock.h`의 `sk_wait_event`가 소켓 락을 놓고 나서 `__condition` 자리에 대입해 실행한다.
 
 ```c
 #define sk_wait_event(__sk, __timeo, __condition, __wait)		\
@@ -74,9 +82,13 @@ int sk_wait_data(struct sock *sk, long *timeo, const struct sk_buff *skb)
 		...
 ```
 
-조건이 거짓이면 `wait_woken(..., TASK_INTERRUPTIBLE, ...)`을 부른다. `wait_woken`은 현재 스레드의 상태를 `TASK_INTERRUPTIBLE`로 바꾸고 스케줄러에 CPU를 돌려준다. 스케줄러는 실행 큐에서 다른 스레드를 골라 이 코어에 올린다. blocking이라는 말이 가리키는 건 결국 이 `if (!__rc)` 한 줄이다. 데이터가 있으면 복사하고 돌아가고, 없으면 잔다.
+여전히 비었다. `if (!__rc)`에 걸려 `wait_woken`으로 들어간다. 여기서 자기 상태를 `TASK_INTERRUPTIBLE`로 바꾸고 그새 깨우러 온 쪽도 없으면 `schedule_timeout`을 부른다. 이제 스케줄러가 다른 스레드에 CPU를 줄 수 있다.
 
-깨우는 쪽은 같은 파일의 `sock_def_readable`이다. TCP가 받은 세그먼트를 수신 큐에 붙인 뒤 `sk->sk_data_ready(sk)`를 부르는데, 일반 소켓에서 이 함수 포인터가 `sock_def_readable`이다.
+[`io_schedule_prepare`](https://github.com/torvalds/linux/blob/v6.12/kernel/sched/core.c)에서처럼 `current->in_iowait = 1`을 해 주는 데가 없다. 소켓에서 이렇게 자는 스레드가 천 개라고 `b`가 천이 될 리가 없었다. 다른 I/O 대기가 없으면 0이다. `wa`는 CPU가 놀면서 I/O를 기다린 시간의 비율인데 이쪽도 저 소켓 대기를 세 주지 않는다.
+
+## 깨운 다음에도 read 안에 있다
+
+TCP에서 데이터를 받아 수신 큐에 넣고 `sk->sk_data_ready(sk)`를 부른다. 보통의 TCP 소켓이면 저기 들어 있는 함수가 `sock_def_readable`이다.
 
 ```c
 void sock_def_readable(struct sock *sk)
@@ -89,17 +101,13 @@ void sock_def_readable(struct sock *sk)
 }
 ```
 
-대기 큐에 자는 스레드가 있으면 깨운다. 깨어난 스레드는 바로 달리지 않고 실행 큐에 들어간다. 스케줄러가 CPU를 주면 `wait_woken`에서 돌아와 조건을 다시 보고, 이번에는 데이터가 있으니 커널 버퍼의 바이트를 사용자 버퍼로 복사한다. 그제야 `read()`가 반환된다.
+`wq->wait`가 아까 스레드를 넣어 둔 쪽이다. 그림에서 A가 DB 응답을 기다리던 스레드고, 그동안 B가 CPU를 쓰고 있다.
 
-![스레드 A가 read(fd 7)로 커널에 들어가 tcp_recvmsg에서 수신 큐가 비어 있는 것을 본다. sk_wait_data가 스레드를 소켓 대기 큐에 걸고 TASK_INTERRUPTIBLE로 재운다. 스케줄러는 CPU를 스레드 B에 준다. NIC 인터럽트와 softirq가 패킷을 수신 큐에 붙이면 sock_def_readable이 스레드 A를 깨워 실행 큐로 옮긴다. CPU를 다시 받은 스레드 A가 데이터를 사용자 버퍼로 복사하고 read()가 반환된다.](./read-sleep-wake.svg)
+![fd 7에서 한 바이트를 기다리는 A가 소켓 대기 큐에서 잠든다. 데이터가 도착하고 CPU를 다시 배정받은 뒤에야 A의 read가 1을 돌려준다.](./read-sleep-wake.svg)
 
-그러니까 blocking에서 멈추는 건 CPU가 아니다. 그 스레드의 진행이 멈춘다. CPU는 그 스레드를 기다려 주지 않고 다른 일을 한다.
+`wake_up`으로 A를 깨운 데서부터 맨 밑의 `read() = 1`까지가 좀 남았다. 일단 실행할 수 있게 됐으니 CPU를 받아야 하고, `wait_woken`에서 돌아와 소켓 락을 다시 잡고 수신 큐를 본다. 이번엔 데이터가 있으니 사용자 버퍼에 한 바이트를 복사해 주고 `read`가 끝난다. DB 응답이 그 한 바이트로 끝날 리도 없으니 드라이버에서 다음 `read`를 또 부를 수 있다.
 
-## 세 도구의 답은 왜 갈릴까
-
-### jstack이 RUNNABLE이라고 하는 이유
-
-`Thread.State.RUNNABLE`의 JDK 소스 주석은 이렇다.
+자는 동안 자바 코드에선 `db.query` 안에 있고 덤프에선 계속 `RUNNABLE`이다. `Thread.State` 소스에 그 뒷말이 있었다.
 
 ```text
 Thread state for a runnable thread.  A thread in the runnable
@@ -108,87 +116,59 @@ be waiting for other resources from the operating system
 such as processor.
 ```
 
-JVM이 상태를 바꾸는 건 자기가 아는 대기뿐이다. 모니터 락을 기다리면 BLOCKED, `wait()`나 `park()`면 WAITING이다. 네이티브 메서드 `read0` 안에서 커널이 재운 건 JVM의 상태 기계 밖의 일이라 RUNNABLE로 남는다. 예전 덤프에서 `socketRead0`을 찾았다면 JDK 25에서는 `SocketDispatcher.read0`을 보면 된다.
+자바에서 모니터를 얻으려고 기다리면 `BLOCKED`, 기한 없이 `Object.wait()`나 `LockSupport.park()`로 기다리면 `WAITING`이다. 저 예제에선 네이티브 메서드에 들어간 뒤에 커널에서 재웠다. 리눅스가 A에다 `TASK_INTERRUPTIBLE`이라고 써 놓을 때 자바 스레드 상태까지 고쳐 주진 않는다.
 
-그래서 스레드 덤프의 RUNNABLE을 CPU를 쓰는 중이라는 뜻으로 읽으면 안 된다. 스택 맨 위가 네이티브 I/O 메서드인지 같이 본다. JDK 25의 `jstack`은 스레드마다 `cpu=`로 누적 CPU 시간을 찍으니, 시간 간격을 두고 두 번 떠서 이 값이 늘지 않는다면 자고 있는 것이다.
+## 같은 스레드를 리눅스에서 찾기
 
-### /proc은 커널의 상태를 그대로 보여 준다
-
-리눅스는 스레드마다 `/proc/<pid>/task/<tid>/` 아래에 상태를 둔다. `jstack` 출력에서 스레드 이름 옆 대괄호나 `nid=`에 찍힌 번호가 `tid`다.
+플랫폼 스레드라 `jstack`에서 `nid=`를 찾으면 된다. `0x`가 붙었으면 10진수로 바꾼 게 리눅스 스레드 번호다. 같은 PID 네임스페이스에서 JVM의 프로세스 번호를 `PID`, 이 번호를 `TID`에 넣어 두고 본다.
 
 ```bash
-grep State /proc/<pid>/task/<tid>/status   # State: S (sleeping) 이 나와야 한다
-cat /proc/<pid>/task/<tid>/wchan           # 잠든 커널 함수. 소켓 read라면 wait_woken
-cat /proc/<pid>/task/<tid>/stack           # 커널 호출 스택. root 권한이 필요하다
+t=/proc/$PID/task/$TID
+grep State "$t/status"
+cat "$t/wchan"
+cat "$t/stack"
 ```
 
-`S`가 `TASK_INTERRUPTIBLE`이다. `stack`을 읽을 수 있다면 아래에서부터 시스템 콜 진입, `vfs_read`, `sock_read_iter`, `tcp_recvmsg`, `sk_wait_data`, `wait_woken` 순서로 위 소스의 경로가 그대로 보여야 한다. 컨테이너 안이라면 기본 권한으로는 `stack`이 거부될 수 있다.
+아까 그림에서 B가 돌고 A는 자고 있을 때라면 A의 `State`가 `S (sleeping)`다. `wchan`에 `wait_woken`이 보인다고 다 DB 쿼리를 기다리는 건 아니다. 커널 스택에 `sk_wait_data`, `tcp_recvmsg`가 있는지, 자바 쪽 `read0` 밑에는 어느 드라이버가 있는지까지 봐야겠다. 커널 설정이나 권한에 따라 `wchan`이 0이거나 `stack`을 못 읽을 수도 있다.
 
-시스템 콜 단위로 보려면 `strace -tt -T -e trace=read -p <tid>`를 붙인다. `read(` 뒤에서 멈춰 있다가 데이터가 오면 반환값과 함께 걸린 시간이 꺾쇠 안에 찍힌다. 다만 `strace`는 ptrace로 대상 스레드를 멈춰 세우는 도구라서, 붙이고 떼는 순간 잠든 `read`를 흔들 수 있다. `status`의 문맥 교환 횟수 같은 값은 `strace`를 붙이기 전에 읽어 둔다.
+`jstack`을 두 번 떠서 같은 스레드의 `cpu=`를 빼면 그동안 쓴 CPU 시간이 나온다. 하나도 안 늘었으면 자고 있었을 수도 있고, 기껏 깨워 놨는데 CPU 차례가 안 왔을 수도 있다. 뒤의 경우엔 리눅스에서 `R`로 잡힌다. 로드 애버리지에도 실행 대기 중인 쪽은 들어가고 소켓에서 자는 `S`는 빠진다. 디스크를 기다릴 때 흔히 보는 `D`는 자는 중에도 로드를 올릴 수 있다.
 
-macOS에서는 이 경로가 막힌다. `strace`가 없고, 대신 떠오르는 `dtruss`는 DTrace 기반이라 root 권한이 필요하고, 시스템 무결성 보호(SIP)가 켜져 있으면 그마저 제한된다. 권한 없이 쓸 수 있는 건 `sample <pid>`다. 스레드별 사용자 공간 스택을 모아 주는데, 기다리는 스레드라면 맨 끝이 `libsystem_kernel.dylib`의 `read`에서 끝나야 한다. 커널 안쪽은 보이지 않는다. 그리고 `sample`이 찍는 숫자는 그 스택이 샘플에 잡힌 횟수라서, 자고 있는 스레드든 일하는 스레드든 같은 값이 나올 수 있다. CPU 사용량으로 읽으면 안 된다. 커널 경로까지 보려면 리눅스에서 보는 편이 낫다.
-
-### vmstat의 b는 왜 0일까
-
-`vmstat(8)` 매뉴얼에도 `b`는 I/O가 끝나기를 기다리며 막힌 프로세스 수라고 돼 있다. 여기까지만 보면 소켓에서 자는 스레드도 들어갈 것 같다.
-
-이 값의 출처를 따라가면 `/proc/stat`의 `procs_blocked`다. 커널의 `fs/proc/stat.c`는 이 줄에 `nr_iowait()`를 찍고, `nr_iowait`는 `io_schedule`처럼 iowait 표시를 하고 잠든 태스크만 센다. 소켓 대기는 위에서 본 대로 `wait_woken`으로 `TASK_INTERRUPTIBLE`이 될 뿐 이 표시를 하지 않는다. 그래서 네트워크를 기다리는 스레드는 몇 개가 있든 `b`에도 `wa`에도 잡히지 않는다. `b`가 오르는 건 주로 디스크 I/O를 기다리는 경우다.
-
-로드 애버리지도 비슷하다. `kernel/sched/loadavg.c`는 실행 중인 태스크에 `nr_uninterruptible`을 더해 센다. 시그널로도 깨울 수 없는 `D` 상태는 CPU를 쓰지 않아도 로드를 올리지만, 소켓에서 자는 `S`는 올리지 않는다.
-
-소켓 대기를 찾을 때는 `b` 대신 `/proc`의 상태와 `wchan`을 본다. 여러 스레드를 한 번에 세려면 이렇게 돈다.
+스레드가 많으면 대기 위치가 같은 것끼리 세 볼 수 있다.
 
 ```bash
-for t in /proc/<pid>/task/*; do cat $t/wchan; echo; done | sort | uniq -c | sort -rn | head
+for t in /proc/"$PID"/task/*; do
+    cat "$t/wchan"
+    echo
+done | sort | uniq -c | sort -rn | head
 ```
 
-소켓 `read`에서 자는 스레드가 많다면 `wait_woken`이 위에 몰려 있어야 한다. 소켓에 타임아웃을 걸었다면 `NioSocketImpl`이 소켓을 non-blocking으로 바꾸고 `poll`로 기다리니, 그때는 `poll` 계열 함수 이름이 보일 것이다.
+타임아웃을 줬다면 아까 `timed`가 참이라 소켓을 non-blocking으로 바꾼다. 이때는 플랫폼 스레드가 `poll`에서 남은 시간만큼 기다릴 수 있다. `wait_woken`만 골라 세면 이쪽도 빼먹는다.
 
-## 그럼 왜 기본이 blocking일까
+`read` 한 번이 얼마 만에 돌아오나 보려면 `strace -tt -T -e trace=read -p "$TID"`로 반환값 옆의 시간을 본다. 붙이고 떼면서 대상 스레드를 세울 수 있으니 문맥 교환 횟수까지 볼 거면 `status`부터 읽는다.
 
-non-blocking `read`가 0을 돌려주면 다음 질문이 생긴다. 그럼 언제 다시 읽나? 계속 다시 부르면 기다리는 내내 시스템 콜을 버린다. 제대로 하려면 "읽을 수 있게 되면 알려 달라"고 커널에 등록하고, 알림이 오면 어느 연결의 어느 단계였는지 꺼내 이어 가야 한다. 연결마다 상태를 손으로 들고 다니는 코드가 된다.
+맥에서 `sample <pid>`로 볼 수 있는 건 사용자 쪽 스택까지다. `libsystem_kernel.dylib`의 `read`가 여러 번 잡혀도 그 횟수로 CPU를 얼마나 썼는지는 모른다. `dtruss`는 권한이 필요하고 SIP 때문에 제한도 있다. 위 리눅스 경로는 소스를 읽고 적은 거라 실제 서버에서 채집한 덤프는 없다.
 
-blocking `read`는 그 일을 커널과 스레드 스택에 맡긴다. 어디까지 읽었는지는 스택에 그대로 있고, 코드는 위에서 아래로 읽힌다.
+## db.query 다음 줄
 
-```java
-String request = readLine(in);     // 요청을 다 받을 때까지 잔다
-Row row = db.query(request);       // DB 응답이 올 때까지 잔다
-write(out, render(row));
-```
+처음 코드에서 `Row row`를 어디에다 보관할지는 생각할 일도 없었다. `db.query`가 끝나면 바로 다음 줄에서 `render(row)` 하면 된다. 그 한 줄을 기다려 주느라 요청을 맡은 스레드 하나가 그동안 다른 요청을 못 받는다.
 
-대가는 기다리는 연결 하나에 스레드 하나다.
+톰캣 10.1에서 별도 Executor 없이 기본 `maxThreads` 200을 쓴다고 치자. 200개가 다 DB 응답을 기다리면 CPU가 남아도 201번째 요청을 맡을 스레드가 없다. 요청마다 딱 1초씩 스레드를 잡고 있고 다른 데서는 하나도 안 밀려야 초당 200건이다. DB 커넥션도 200개를 내줄 수 있다는 가정까지 들어가 있다.
 
-## 기다리는 스레드는 무엇을 잡고 있을까
+풀을 키우면 플랫폼 스레드마다 스택도 더 잡는다. `java -XX:+PrintFlagsFinal -version | grep ThreadStackSize`로 본 크기에 200을 곱해도 물리 메모리를 그만큼 쓰고 있다는 뜻은 아니다. `-XX:NativeMemoryTracking=summary`로 띄웠다면 `jcmd "$PID" VM.native_memory summary`의 Thread에서 예약한 주소 공간(`reserved`)하고 실제로 쓸 수 있게 잡은 양(`committed`)을 따로 볼 수 있다.
 
-자는 스레드는 CPU를 쓰지 않지만 공짜는 아니다. OS 스레드마다 스택을 예약하고, 크기는 `ThreadStackSize`가 정한다. 기본값은 플랫폼마다 다르니 `java -XX:+PrintFlagsFinal -version | grep ThreadStackSize`로 본다. 예약은 가상 주소 공간이라 실제로 쓰는 물리 메모리는 그보다 작다. 자는 스레드는 스택을 깊이 쓰지 않으니 커밋된 양이 예약보다 훨씬 적을 수 있다. `-XX:NativeMemoryTracking=summary`를 켜고 `jcmd <pid> VM.native_memory summary`의 Thread 항목에서 `reserved`와 `committed`를 나눠 보면 내 서비스의 값이 나온다.
+아까 소켓에 `O_NONBLOCK`을 켜면 읽을 게 없다고 바로 돌아온다. 그렇다고 `read`를 계속 부르고 있을 거면 차라리 자는 게 낫겠다. 여러 소켓을 걸어 놓고 그중 읽을 게 생긴 것만 알려 달라고 할 수 있는 게 리눅스의 `epoll`이다.
 
-메모리보다 먼저 부딪히는 건 스레드 수 상한이다. 톰캣 문서는 `maxThreads`를 동시에 처리할 수 있는 요청의 최대 수라고 설명하고, 기본값은 200이다. 요청 하나가 DB 응답을 blocking `read`로 기다리는 동안 그 요청의 스레드는 위의 `wait_woken`에 있다. 201번째 요청은 CPU가 놀고 있어도 스레드가 날 때까지 기다린다. 요청 하나가 1초 동안 DB를 기다린다면 이 서버는 초당 200건이 상한이고, 그 이상 들어온 요청은 앞 요청의 `read()`가 끝나기를 줄 서서 기다린다.
+![네 연결 중 fd 6으로만 데이터가 들어왔다. 왼쪽은 6번을 맡은 스레드가 깨어나고 오른쪽은 epoll_wait에서 기다리던 루프가 6번을 읽는다.](./pool-vs-epoll.svg)
 
-### epoll은 무엇을 바꿀까
+오른쪽도 잔다. 다만 `epoll_wait`에서 자던 스레드 하나가 네 연결을 다 맡았다. `sock_def_readable`이 이번에는 epoll 쪽을 깨운다. 자바 NIO의 `Selector`가 리눅스에서 이걸 쓴다.
 
-`epoll(7)`은 fd 여러 개를 한 번에 지켜보다가 준비된 fd만 알려 준다. 소켓마다 `O_NONBLOCK`을 걸어 두고 스레드 하나가 `epoll_wait`에서 잔다. 데이터가 들어오면 같은 `sock_def_readable`이 이번에는 epoll 쪽을 깨운다. 깨어난 스레드는 준비된 소켓만 읽는다. 커널에서 자는 스레드가 연결 수가 아니라 이벤트 루프 수만큼으로 줄어든다. Java NIO의 `Selector`가 리눅스에서 epoll을 쓰고, Netty의 이벤트 루프가 그 위에 있다.
+Netty에서 이렇게 이벤트 루프를 써도 6번 데이터를 읽고 나서 맨 위에 쓴 `db.query`를 그 자리에서 그대로 부르면 DB가 응답할 때까지 5번, 7번, 8번도 못 읽는다. 쿼리를 다른 데 맡기고 나중에 결과를 받으려면 그게 몇 번 요청이었고 어디까지 처리했는지 챙겨 놔야 한다.
 
-![왼쪽 blocking 스레드 풀에서는 연결마다 스레드가 하나씩 read()에서 잠들어 있고 데이터가 온 연결의 스레드만 깨어난다. 오른쪽 epoll 이벤트 루프에서는 네 연결이 epoll 인스턴스에 등록돼 있고 루프 스레드 하나가 epoll_wait에서 자다가 데이터가 온 연결만 읽는다.](./pool-vs-epoll.svg)
+맨 위 코드 그대로 가상 스레드에서 돌리면 `configureNonBlockingIfNeeded`의 `isVirtual()`에 걸린다. 읽을 게 없으면 JDK가 소켓을 폴러에 등록하고 가상 스레드를 `park`한다. 이때는 기한 없이 기다리면 자바에서도 `WAITING`이다. 가상 스레드를 돌리던 OS 스레드(캐리어)는 다른 일을 할 수 있다. 데이터가 와서 폴러가 깨워 주면 가상 스레드가 다시 `read`부터 해 본다.
 
-대신 "어디까지 읽었는지"를 스택이 아니라 코드가 들고 다녀야 한다. 그리고 이벤트 루프에서 blocking 호출을 하나라도 하면, 그 루프가 맡은 연결이 모두 같이 멈춘다. 스레드 풀이었다면 요청 하나만 멈췄을 일이다.
+일반 파일도 이렇게 되면 좋겠는데 `O_NONBLOCK`을 줘도 디스크를 기다릴 수 있고 `epoll_ctl`에서 등록을 거절할 수도 있다. 파일 I/O로 캐리어가 붙들리면 스케줄러가 잠깐 스레드를 더 쓰기도 한다. 네이티브 코드 안에서 기다리느라 가상 스레드가 캐리어에서 못 내려오는 경우도 있다. JEP 444에 같이 나오던 `synchronized` 때문에 못 내려오는 문제는 JDK 24에서 풀렸다. 디스크 대기가 `b`에 잡히는 과정하고 `io_uring`까지는 못 봤다.
 
-일반 파일은 이 방식에 들어오지 못한다. `epoll_ctl(2)`은 일반 파일이나 디렉터리를 등록하면 `EPERM`이 날 수 있다고 적고, `open(2)`은 `O_NONBLOCK`이 일반 파일에는 효과가 없다고 적는다. 디스크를 읽는 스레드는 플래그와 상관없이 기다린다.
-
-### 가상 스레드는 두 쪽을 어떻게 다 가질까
-
-코드는 blocking으로 쓰고, 커널 대기는 epoll로 한다. 위 `configureNonBlockingIfNeeded`에서 가상 스레드면 소켓을 non-blocking으로 바꾸던 조건이 그 출발점이다. `read`가 `EAGAIN`으로 돌아오면 가상 스레드는 소켓을 폴러에 등록하고 park하면서 캐리어 OS 스레드에서 내려온다. 비어 있는 캐리어는 다른 가상 스레드를 돌린다. 커널에서 자는 건 폴러 스레드뿐이다. 데이터가 오면 폴러가 가상 스레드를 unpark하고, 가상 스레드는 아무 캐리어에나 다시 올라가 `read`를 부른다. `Thread.getState()`도 이때는 RUNNABLE이 아니라 WAITING을 돌려준다. JVM이 아는 `park`로 기다리기 때문이다.
-
-캐리어를 놓지 못하는 경우도 있다. JEP 444는 `synchronized` 안에서 blocking하는 경우와 네이티브 메서드 안에서 blocking하는 경우에 가상 스레드가 캐리어에 고정(pinned)된다고 적었다. `synchronized` 쪽은 JDK 24의 JEP 491에서 풀렸다. 파일 I/O는 앞에서 본 대로 epoll로 기다릴 수 없어서, JEP 444는 이때 캐리어가 붙잡히고 스케줄러가 플랫폼 스레드를 잠시 늘려 메운다고 설명한다.
-
-## 운영에서는 어떻게 판단할까
-
-동시에 기다리는 요청 수가 스레드 풀 크기보다 충분히 작다면 blocking I/O는 문제가 아니다. 코드가 읽기 쉽고, 스택 트레이스가 그대로 디버깅 도구가 된다. 동시 접속이 수십에서 수백인 내부 서비스라면 톰캣 기본 200으로 충분한 경우가 많다.
-
-신경 써야 하는 신호는 이런 모양이다. CPU 사용률은 낮은데 응답 시간이 늘고, 스레드 덤프를 떠 보면 대부분이 RUNNABLE에 스택 맨 위가 `read0`이며, 톰캣의 활성 스레드 수가 `maxThreads`에 붙어 있다. 이때 `vmstat`의 `b`와 `wa`는 조용하다는 걸 기억해야 한다. 디스크 대기 지표만 보고 "I/O 대기는 없다"고 결론 내리면 네트워크 대기를 통째로 놓친다.
-
-풀 크기를 늘리는 건 쉬운 대신 스레드마다 스택 메모리와 컨텍스트 스위치를 더 치른다. epoll 기반 이벤트 루프로 바꾸면 스레드는 줄지만 코드를 콜백이나 리액티브로 다시 써야 하고, 루프 안에 blocking 라이브러리가 하나라도 섞이면 전체가 멈춘다. JDK 21 이상이라면 가상 스레드가 코드 모양을 유지한 채 대기 비용을 줄이는 선택지다. 다만 가상 스레드도 1초 걸리는 DB를 0.5초로 만들지는 않는다. 실제 DB 앞에는 커넥션 풀이 있어서, 스레드 상한이 사라지면 이번에는 그 풀이 줄을 세운다.
-
-소켓 대기가 `b`에 잡히지 않는다는 건 소스로 따라갔지만, 디스크 대기로 `b`가 오르는 모습과 `io_uring`이 파일 I/O의 대기를 어떻게 바꾸는지는 아직 읽지 못했다.
+가상 스레드로 바꿔도 처음 계산에서 마음대로 늘려 놓은 게 하나 남았다. DB 커넥션을 200개나 쓸 수 있다고 했다. 20개만 빌려 쓸 수 있으면 200개가 다 `read0`에서 기다릴 수가 없다. 스무 개가 응답을 기다리는 동안 나머지 180개는 커넥션을 얻어야 `read`라도 한 번 해 볼 수 있다.
 
 ## 참고한 1차 자료
 

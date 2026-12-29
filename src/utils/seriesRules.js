@@ -41,7 +41,7 @@ const SERIES_RULES = [
   {
     id: "under-the-jvm",
     name: "JVM 아래를 읽다",
-    tagline: "소켓에서 데이터를 기다리느라 자고 있는 스레드가 왜 jstack에는 RUNNABLE로 나올까? 자바 코드 한 줄이 어떻게 실행되는지 JVM과 CPU, 리눅스 커널까지 따라간다.",
+    tagline: "소켓에서 자는 스레드가 RUNNABLE이고, 한 번 부른 main을 C1이 두 번 컴파일했다. 『자바 최적화』를 읽다가 헷갈린 대목을 자바 코드와 GC 로그, 리눅스 소스에서 찾아봤다.",
     indexSlug: "/books/under-the-jvm/",
     // 옛 주소 /books/keyword-study/04-deep-dive/, 05-blocking-io/ 는 키워드 시리즈 쪽 리다이렉트가 이쪽으로 보낸다.
     slugs: [

@@ -1,6 +1,6 @@
 {
-  "sha256": "178d01f38c9720685099dca066d7dccb4b96351f1def530c38f9ff0f9a0fd0fb",
-  "before": "표가 없어졌나 확인하겠다고 내가 그 표를 들고 있으니.",
-  "after": "그래서 표 대신 [약한 참조](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/WeakReference.html)를 하나 만들어서 돌려받았다.",
-  "reason": "GC 후에 표를 출력하려고 main에 남겨 둔 참조 하나가 결과를 바꾼다. sell의 반환형을 바꾸면 참조가 비었는지 확인하면서도 표를 계속 살려 두지는 않는다."
+  "sha256": "69cbd4b501576d5628ed53697e01d72a63df852d57c7d3a122684f142e964a76",
+  "before": "그런데 위에서 봤던 두 줄이 통째로 없어졌다.",
+  "after": "맨 처음 봤던 `false`하고 글자만 같다.",
+  "reason": "두 실행에서 같은 false를 찍어도 두 번째 실행에만 수집 로그가 없다. 약한 참조가 아직 남은 이유를 따지기 전에 GC를 했는지부터 구분했다."
 }
