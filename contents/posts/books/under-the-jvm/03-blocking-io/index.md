@@ -1,6 +1,6 @@
 ---
 title: "blocking I/O는 왜 blocking이 될까"
-description: "소켓 read()에서 데이터를 기다리는 스레드를 jstack은 RUNNABLE이라고 하고, 커널은 S로 재워 두고, vmstat의 b는 0이라고 한다. 누가 재우고 누가 깨우는지, 왜 세 도구의 답이 갈리는지, 그 대기에 무엇을 치르는지 리눅스 커널 소스와 JDK 소스로 따라간 노트."
+description: "소켓 read()에서 데이터가 오기를 기다리는데 jstack에는 RUNNABLE, 리눅스의 /proc에는 S로 나온다. 이 스레드가 아무리 많아도 vmstat의 b가 0일 수 있다."
 date: 2026-12-08
 update: 2026-12-08
 tags:
@@ -10,14 +10,9 @@ tags:
   - 가상 스레드
 ---
 
-소켓 `read()`에서 데이터를 기다리는 스레드를 세 군데에 물으면 답이 셋이다. `jstack`은 RUNNABLE, 리눅스의 `/proc`은 `S (sleeping)`, `vmstat`의 `b` 칸은 0이다. 내 노트에는 이렇게 적혀 있었다.
+소켓에서 데이터가 오길 기다리는 것도 I/O 대기니까 `vmstat`의 `b`에 잡힐 줄 알았다. 그런데 `read()`에서 자는 스레드가 수천 개여도 `b`는 0일 수 있다.
 
-```text
-blocking I/O: read() 시스템 콜이 커널에서 데이터 올 때까지 스레드를 sleep(대기 큐)시킴.
-증명: vmstat의 b(I/O 대기로 막힌 프로세스)와 wa. 스레드 덤프에서 RUNNABLE인데 socketRead0에 있는 스레드.
-```
-
-첫 줄은 맞다. 둘째 줄의 `vmstat` 부분은 소켓 대기에는 틀렸다. 왜 틀렸는지 알려면 첫 줄의 "재운다"가 커널 안에서 정확히 무엇인지부터 봐야 했다.
+게다가 리눅스에서 `/proc`을 열어 보면 `S (sleeping)`인 스레드가 `jstack`에는 `RUNNABLE`로 나온다. 자바에서 `read()`를 부른 다음 어디서 잠들길래 JVM은 자고 있는 줄도 모를까?
 
 ## 막기로 정한 건 JVM이 아니다
 
@@ -64,7 +59,7 @@ int sk_wait_data(struct sock *sk, long *timeo, const struct sk_buff *skb)
 }
 ```
 
-`add_wait_queue`가 이 스레드를 소켓의 대기 큐에 건다. 노트에 적은 "대기 큐"가 이것이다. 그다음 `sk_wait_event`가 수신 큐의 마지막 패킷이 아까 본 것과 달라졌는지 본다. 같으면 새 데이터가 없다는 뜻이다. 이 매크로는 `include/net/sock.h`에 있다.
+`add_wait_queue`가 이 스레드를 소켓의 대기 큐에 건다. 그다음 `sk_wait_event`가 수신 큐의 마지막 패킷이 아까 본 것과 달라졌는지 본다. 같으면 새 데이터가 없다는 뜻이다. 이 매크로는 `include/net/sock.h`에 있다.
 
 ```c
 #define sk_wait_event(__sk, __timeo, __condition, __wait)		\
@@ -113,7 +108,7 @@ be waiting for other resources from the operating system
 such as processor.
 ```
 
-JVM이 상태를 바꾸는 건 자기가 아는 대기뿐이다. 모니터 락을 기다리면 BLOCKED, `wait()`나 `park()`면 WAITING이다. 네이티브 메서드 `read0` 안에서 커널이 재운 건 JVM의 상태 기계 밖의 일이라 RUNNABLE로 남는다. 노트의 "RUNNABLE인데 socketRead0에 있는 스레드"는 맞았다. JDK 25에서는 메서드 이름이 `SocketDispatcher.read0`으로 바뀌었을 뿐이다.
+JVM이 상태를 바꾸는 건 자기가 아는 대기뿐이다. 모니터 락을 기다리면 BLOCKED, `wait()`나 `park()`면 WAITING이다. 네이티브 메서드 `read0` 안에서 커널이 재운 건 JVM의 상태 기계 밖의 일이라 RUNNABLE로 남는다. 예전 덤프에서 `socketRead0`을 찾았다면 JDK 25에서는 `SocketDispatcher.read0`을 보면 된다.
 
 그래서 스레드 덤프의 RUNNABLE을 CPU를 쓰는 중이라는 뜻으로 읽으면 안 된다. 스택 맨 위가 네이티브 I/O 메서드인지 같이 본다. JDK 25의 `jstack`은 스레드마다 `cpu=`로 누적 CPU 시간을 찍으니, 시간 간격을 두고 두 번 떠서 이 값이 늘지 않는다면 자고 있는 것이다.
 
@@ -135,7 +130,7 @@ macOS에서는 이 경로가 막힌다. `strace`가 없고, 대신 떠오르는 
 
 ### vmstat의 b는 왜 0일까
 
-노트에서 틀린 줄이 여기다. `vmstat(8)` 매뉴얼은 `b`를 I/O가 끝나기를 기다리며 막힌 프로세스 수라고 설명한다. 이름만 보면 소켓 대기도 들어갈 것 같다.
+`vmstat(8)` 매뉴얼에도 `b`는 I/O가 끝나기를 기다리며 막힌 프로세스 수라고 돼 있다. 여기까지만 보면 소켓에서 자는 스레드도 들어갈 것 같다.
 
 이 값의 출처를 따라가면 `/proc/stat`의 `procs_blocked`다. 커널의 `fs/proc/stat.c`는 이 줄에 `nr_iowait()`를 찍고, `nr_iowait`는 `io_schedule`처럼 iowait 표시를 하고 잠든 태스크만 센다. 소켓 대기는 위에서 본 대로 `wait_woken`으로 `TASK_INTERRUPTIBLE`이 될 뿐 이 표시를 하지 않는다. 그래서 네트워크를 기다리는 스레드는 몇 개가 있든 `b`에도 `wa`에도 잡히지 않는다. `b`가 오르는 건 주로 디스크 I/O를 기다리는 경우다.
 
