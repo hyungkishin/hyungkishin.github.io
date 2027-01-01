@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 392" width="460" height="392" role="img" aria-labelledby="title">
+  <title id="title">집 와이파이에서 맥북이 폰의 대시보드를 여는 과정</title>
+  <style>
+    text {font: 600 18px Pretendard, sans-serif; text-anchor:middle; fill:#233857}
+    .code {font: 16px Menlo,monospace}
+    .req {fill:#2055be}
+    .res {fill:#08745d}
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .dot {animation: send 5s ease-in-out infinite}
+      .reply {animation: receive 5s ease-in-out infinite}
+      @keyframes send {0%,10% {opacity:0} 15% {opacity:1} 40%,100% {transform:translateY(87px);opacity:0}}
+      @keyframes receive {0%,55% {opacity:0} 60% {opacity:1} 90%,100% {transform:translateY(-87px);opacity:0}}
+    }
+  </style>
+  <rect width="460" height="392" rx="18" fill="white"/>
+  <rect x="25" y="15" width="410" height="73" rx="12" fill="#f3f6fb" stroke="#ccd6e7"/>
+  <text x="230" y="44">맥북 브라우저</text>
+  <text class="code" x="230" y="70">http://192.168.1.20:8800/</text>
+  <path d="M112 89V180m-7-9 7 9 7-9" fill="none" stroke="#2055be" stroke-width="2.5"/>
+  <path d="M348 181V90m-7 9 7-9 7 9" fill="none" stroke="#08745d" stroke-width="2.5"/>
+  <circle cx="112" cy="91" r="6" class="dot req" opacity="0"/>
+  <circle cx="348" cy="178" r="6" class="reply res" opacity="0"/>
+  <text class="req" x="61" y="141">GET /</text>
+  <text x="230" y="141">집 와이파이</text>
+  <text class="res" x="399" y="141">HTML</text>
+  <rect x="14" y="184" width="432" height="191" rx="22" fill="#f6f9ff" stroke="#b3c6e5"/>
+  <text x="230" y="219">삼성 폰 안의 Homedroid 프로세스</text>
+  <rect x="30" y="241" width="164" height="107" rx="12" fill="#e3edff"/>
+  <text class="req" x="112" y="284">8800번 포트</text>
+  <text class="code" x="112" y="314">accept()</text>
+  <path d="M202 295H258m-9-7 9 7-9 7" stroke="#607590" stroke-width="2.5" fill="none"/>
+  <rect x="266" y="241" width="164" height="107" rx="12" fill="#dcf6ef"/>
+  <text class="res" x="348" y="284">대시보드</text>
+  <text class="code" x="348" y="314">page(r)</text>
+</svg>
